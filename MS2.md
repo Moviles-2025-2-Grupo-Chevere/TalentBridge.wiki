@@ -14,11 +14,13 @@ In the end, we collectively decided that we would focus on the first and last pr
 
 ## Basic Information Questions
 
-1. What is your name?
-2. How old are you?
-3. What do you do?
-3.1 Study: What is your major and semester?
-3.2 Work: In what area do you work, for how long?
+> What is your name?
+> How old are you?
+> What do you do?
+> Study: What is your major and semester?
+> Work: In what area do you work, for how long?
+
+
 
 
 
