@@ -14,11 +14,60 @@ In the end, we collectively decided that we would focus on the first and last pr
 
 ## Basic Information Questions
 
-> What is your name?
-> How old are you?
-> What do you do?
-> Study: What is your major and semester?
-> Work: In what area do you work, for how long?
+- What is your name?
+- How old are you?
+- What do you do?
+  - Study: What is your major and semester?
+  - Work: In what area do you work, for how long?
+
+## Questions regarding both problems
+
+- Do you believe you have experience, either working on a company, developing a personal project, working with a professor, or on a student initiative?   
+
+  **Yes:**
+  - What was it/were they?
+  - For how long?
+  - Did you use certain technical tools?
+  - What have you learned from it that’s relevant in your field?
+
+  **No:**
+  - Do you consider it important to do so? Why?
+  - What would you like to do?
+  - Which do you think could help you best to build solid work experience?
+
+## Questions regarding multidisplinary collaboration
+
+- Have any of your classmates or colleagues invited or recommended you for a personal, professional, or class-related project?  
+- Have you ever wanted to collaborate on a project but didn’t know who to reach out to?  
+- Would you participate in projects from different areas of expertise that need the intake of your field of study?  
+- If someone from another field wanted to contact you for a project, how would you like them to reach out?  
+- Have you ever needed people from other fields to develop a project? Was it easy?  
+- Would you do it for free if it was a specific task? Or would you expect payment? And how — charge by the hour, the amount of work of the task?  
+- If there were a platform to connect with students from other majors, what features would be most useful to you?  
+- How would you like credit or recognition for participating? (grades, certificates, portfolio, money, experience)  
+
+## Questions regarding Job experience
+
+- Where do you usually look for job opportunities? (platforms, contacts, social media)  
+- Have you ever tried applying for jobs and been dismissed?  
+
+  **Yes:**
+  - Were you able to get an interview or a psychotechnical or technical test? 
+  - Have you had any issues related to experience, age, skills gap, unfamiliarity with technology tools? Or are there any other constraints?
+
+  **No:**
+  - Have you always passed? What do you think could have helped you to get acceptance? 
+  - Or what has stopped you from doing it? Worried about experience, not receiving a response, having to face an interview? 
+
+- Which skill or experience do you think would have the biggest impact on your employability right now?  
+- Have you ever improved your profile by learning new skills just for a job?  
+- What would make you feel more confident when applying?  
+ 
+## Closing Questions
+
+- If you could change one thing about how students find jobs or connect for projects, what would it be?  
+- Imagine there’s a perfect tool to help you get job opportunities and project collaborations — what would it look like?  
+
 
 
 
