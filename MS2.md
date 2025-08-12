@@ -12,7 +12,9 @@ In the end, we collectively decided that we would focus on the first and last pr
 
 # Interviews
 
-## Basic Information Questions
+## Questions
+
+### Basic Information
 
 - What is your name?
 - How old are you?
@@ -20,7 +22,7 @@ In the end, we collectively decided that we would focus on the first and last pr
   - Study: What is your major and semester?
   - Work: In what area do you work, for how long?
 
-## Questions regarding both problems
+### regarding both problems
 
 - Do you believe you have experience, either working on a company, developing a personal project, working with a professor, or on a student initiative?   
 
@@ -35,7 +37,7 @@ In the end, we collectively decided that we would focus on the first and last pr
   - What would you like to do?
   - Which do you think could help you best to build solid work experience?
 
-## Questions regarding multidisplinary collaboration
+### regarding multidisplinary collaboration
 
 - Have any of your classmates or colleagues invited or recommended you for a personal, professional, or class-related project?  
 - Have you ever wanted to collaborate on a project but didn’t know who to reach out to?  
@@ -46,7 +48,7 @@ In the end, we collectively decided that we would focus on the first and last pr
 - If there were a platform to connect with students from other majors, what features would be most useful to you?  
 - How would you like credit or recognition for participating? (grades, certificates, portfolio, money, experience)  
 
-## Questions regarding Job experience
+### regarding Job experience
 
 - Where do you usually look for job opportunities? (platforms, contacts, social media)  
 - Have you ever tried applying for jobs and been dismissed?  
@@ -63,11 +65,40 @@ In the end, we collectively decided that we would focus on the first and last pr
 - Have you ever improved your profile by learning new skills just for a job?  
 - What would make you feel more confident when applying?  
  
-## Closing Questions
+### Closing 
 
 - If you could change one thing about how students find jobs or connect for projects, what would it be?  
 - Imagine there’s a perfect tool to help you get job opportunities and project collaborations — what would it look like?  
 
+## Responses
+
+| Interviewer     | Interviewee | Summary | Audio file / Transcription |
+|-----------------|-------------|---------|----------------------------|
+| Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
+| Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
+| Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
+| Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
+| Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
+
+## Summary 
+
+Blah Blah 
+
+# What-How-Why Method
+
+## What
+
+## Why 
+
+## How
+
+# Journey Maps
+
+## one
+## TWO
+
+
+# Brainstorm process
 
 
 
