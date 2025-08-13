@@ -199,3 +199,75 @@ Offline capabilities: Poder ver el perfil. Que haga cache de la ultima conexion.
 Other apps: Whatsapp para hacer autenticación. 
 External hardware: NFC's
 
+Translation:
+
+# Brainstorm Process
+
+## Session 1 – Problem: Connecting Students for Multidisciplinary Projects
+- There’s a need for something that can connect students.
+- People need projects where they can develop the knowledge they already have.
+- Connections should include a history of past projects worked on.
+- Soft skills should be considered for each person.
+- Information should be accessible anywhere.
+- Concern: This problem might not have been experienced by many people.
+- Could help with networking and enhancing resumes.
+- Past issue: Difficulty finding community management volunteers without pay.
+- Problem: When people join, they often don’t understand the project context.
+- Need for clarity:
+  - Clearly explain what the project is about and what’s needed.
+  - Show the required responsibilities.
+  - Even if the project is in another field, specify the needs.
+- Searches should not be informal — clearly state specific expectations.
+- Should be skill-based rather than degree-based.
+- Must specify the reward — even if not money, could be resume-building or experience.
+- Employers could give reviews or certificates.
+- Should include an announcement functionality.
+- Tags for time, skills, and field of study.
+- Include both people who already know and those who want to learn.
+- Scope: Entire university.
+
+---
+
+## Session 2 – Problem: Lack of Job Opportunities for Engineering Students
+- Students struggle to find jobs in their field.
+- Example: Electrical engineering graduates often end up making websites.
+- Civil engineering graduates also struggle to find jobs.
+- Job offers are not easy to find.
+- University job fairs often focus on industrial and systems engineering, leaving others out.
+- Many opportunities are located outside the city.
+- Need companies to specify:
+  - What exactly they want.
+  - The programs or tools they use.
+  - Skills required (e.g., not just “Python” but also “Pandas,” “SciPy,” etc.).
+- Consider the recruiters’ perspective — what do they want?
+- Facilitate international connections.
+- Companies should explain clearly what they do (e.g., not just “make models”).
+- Could differentiate from LinkedIn with clearer requirements.
+- Many companies only hire from certain universities — allow filtering by university (“Uniandino helps Uniandino” – Daniel “The Classist” Triviño).
+
+---
+
+# Technical Features Brainstorm
+
+## Session 1
+- **Camera:** Profile picture.
+- **GPS:** Location/area.
+- **NFC:** Resume transfer by tapping phones.
+- **Notifications:** Yes (obvious).
+- **Touch Gestures:** Any kind of interaction.
+- **Microphone:** Yes (obvious).
+- **Offline Capabilities:** View profile; cache the last connection.
+- **Integration with Other Apps:** WhatsApp for authentication.
+- **External Hardware:** NFC.
+
+## Session 2
+- (Same as Session 1 — features repeated)
+- **Camera:** Profile picture.
+- **GPS:** Location/area.
+- **NFC:** Resume transfer by tapping phones.
+- **Notifications:** Yes (obvious).
+- **Touch Gestures:** Any kind of interaction.
+- **Microphone:** Yes (obvious).
+- **Offline Capabilities:** View profile; cache the last connection.
+- **Integration with Other Apps:** WhatsApp for authentication.
+- **External Hardware:** NFC.
