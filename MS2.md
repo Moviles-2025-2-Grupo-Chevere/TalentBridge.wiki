@@ -249,26 +249,30 @@ Translation:
 ---
 
 # Technical Features Brainstorm
+H -> High
+L -> Low
+E -> Effort
+I -> Impact
 
 ## Session 1
-- **Camera:** Profile picture.
-- **GPS:** Location/area.
-- **NFC:** Resume transfer by tapping phones.
-- **Notifications:** Yes (obvious).
-- **Touch Gestures:** Any kind of interaction.
-- **Microphone:** Yes (obvious).
-- **Offline Capabilities:** View profile; cache the last connection.
-- **Integration with Other Apps:** WhatsApp for authentication.
-- **External Hardware:** NFC.
+- **Camera:** Profile picture. LE-LI
+- **GPS:** Location/area. HE-MHI
+- **NFC:** Resume transfer by tapping phones. HE-LI
+- **Push Notifications:** Yes (obvious). ME-HI
+- **Touch Gestures:** Any kind of interaction. ME-LI
+- **Microphone:** Yes (obvious). HE-MLI
+- **Offline Capabilities:** View profile; cache the last connection. HE-HI
+- **Integration with Other Apps:** WhatsApp for authentication. Email. HE-HI
+- **External Hardware:** NFC. HE-MI
 
 ## Session 2
-- (Same as Session 1 — features repeated)
-- **Camera:** Profile picture.
-- **GPS:** Location/area.
-- **NFC:** Resume transfer by tapping phones.
-- **Notifications:** Yes (obvious).
-- **Touch Gestures:** Any kind of interaction.
-- **Microphone:** Yes (obvious).
-- **Offline Capabilities:** View profile; cache the last connection.
-- **Integration with Other Apps:** WhatsApp for authentication.
-- **External Hardware:** NFC.
+- **Camera:** Profile picture. LE-LI
+- **GPS:** Location/area. HE-MHI
+- **NFC:** Resume transfer by tapping phones. HE-LI
+- **Push Notifications:** Yes (obvious). ME-HI
+- **Touch Gestures:** Any kind of interaction. ME-LI
+- **Microphone:** Yes (obvious). HE-MLI
+- **Offline Capabilities:** View profile; cache the last connection. HE-HI
+- **Integration with Other Apps:** WhatsApp for authentication. Email. HE-HI
+- **External Hardware:** NFC. HE-MI
+
