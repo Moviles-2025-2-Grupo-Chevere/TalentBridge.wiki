@@ -132,6 +132,17 @@ Si y que la búsqueda no sea informal. Volvemos a lo mismo, que se diga específ
 
 Si y que no se limite a las carreras, que sea quizás más de habilidades
 
+Si y hace falta especificar la recompensa. Puede no ser dinero pero quizás hoja de vida o experiencia. 
+
+Si y que el empleador de un review... un certificado
+
+Si y que haya una funcionalidad de anuncios
+
+Si y etiquetas con tiempo y habilidades y carrera
+
+Si y que no sea sólo quien sabe pero quien quiere aprender
+
+
 
 
 
