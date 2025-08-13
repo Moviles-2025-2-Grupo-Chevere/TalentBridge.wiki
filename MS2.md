@@ -100,8 +100,37 @@ Blah Blah
 
 # Brainstorm process
 
+Session 1: 
 
+Problem: 
 
+Connecting students for multidisciplinary projects
+
+hacer falta algo con lo que pueda conectar 
+
+esa gente necesita proyectos en los que pueda desarrolar los conocimientos que ya tiene
+
+La gente con la que uno conecta debería poder tener un historial de los pryectos trabajados
+
+Se debería tener en cuenta las habilidades blandas de cada persona
+
+Si y debería estar todo accesible en todo lado
+
+Si pero a Trivi le da miedo que este problema no haya pasado a muchas personas
+
+Si y serviría para hacer contactos y enlarguecer la hoja de vida
+
+Si y les ha pasado que quería tener community management y tuvimos mucho problemas encontrando gente que quisiera hacerlo sin pago
+
+Si y cuando la gente se presenta no entienden el contexto del proyecto
+
+Si y sería necesario hacer super claro de que es el proyecto y que se necesita
+
+Si y mostrar que responsabilidades se requieren. Puede que el proyecto sea de un area diferente pero igual se requieren son las necesidades
+
+Si y que la búsqueda no sea informal. Volvemos a lo mismo, que se diga específicamente que te piden que hagas!
+
+Si y que no se limite a las carreras, que sea quizás más de habilidades
 
 
 
