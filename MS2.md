@@ -142,6 +142,36 @@ Si y etiquetas con tiempo y habilidades y carrera
 
 Si y que no sea sólo quien sabe pero quien quiere aprender
 
+Si y en toda la universidad
+
+Session 2:
+
+"Lack of job opportunities for engineering students"
+
+No encuentran trabajos en su area
+
+Si y todos mis amigos de ing elec terminan haciendo paginas web
+
+Si y civil no lograron 
+
+Si y las ofertas no son faciles de encontrar. En las ferias de universidades no muestran esos proyectos, pero son mas enfocados a industrial y sistemas
+
+Si y muchas oportunidades son fuera de la ciudad
+
+Si y hace falta saber específicamente qué es lo que quiere la empresa... que programas o cosas particulares usa. Que se evalúen esas habilidades.
+
+Si y que las ofertas especifiquen que piden. No sólo Python... pero si piden Pandas, o Scipy o así.
+
+Si pero esto es lo que vemos como gente que quiere ser reclutada... ¿qué quieren los reclutadores? 
+
+Si y conectar gente internacional
+
+Si y hace falta que las empresas especifiquen que hacen. No sólo es hacer modelos... digan bien que piden. Asi se puede diferenciar de linkedin
+
+Si y hay muchas empresas que sólo contratan gente de universidad. Que puedan filtrarlo en la universidad. "Uniandino ayuda uniandio" - Daniel "El Clasista" Triviño
+
+
+
 
 
 
