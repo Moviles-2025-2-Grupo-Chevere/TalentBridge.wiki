@@ -174,5 +174,28 @@ Si y hay muchas empresas que sólo contratan gente de universidad. Que puedan fi
 
 
 
+Session 1:
 
+Camera: Perfil
+GPS: Zona
+NFC: Hoja de vida tocando el celular
+Notificaciones: Duh
+Touch gestures: Cualquier vaina
+Microphone: Duh
+Offline capabilities: Poder ver el perfil. Que haga cache de la ultima conexion.
+Other apps: Whatsapp para hacer autenticación. 
+External hardware: NFC's
+
+
+Session 2: 
+
+Camera: Perfil
+GPS: Zona
+NFC: Hoja de vida tocando el celular
+Notificaciones: Duh
+Touch gestures: Cualquier vaina
+Microphone: Duh
+Offline capabilities: Poder ver el perfil. Que haga cache de la ultima conexion.
+Other apps: Whatsapp para hacer autenticación. 
+External hardware: NFC's
 
