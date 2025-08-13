@@ -225,6 +225,7 @@ Translation:
 - Tags for time, skills, and field of study.
 - Include both people who already know and those who want to learn.
 - Scope: Entire university.
+- Have 2 views: one for people looking for projects and project leaders looking for people.
 
 ---
 
