@@ -86,11 +86,15 @@ Blah Blah
 
 # What-How-Why Method
 
-## What
+***David Cuevas***
 
-## Why 
+| SITUATION | WHAT? | HOW? | WHY? | WHO? |
+|-----------|-------|------|------|------|
+| 1 | A student is trying to contact someone from another faculty for a project. | They are asking their contacts and checking on Instagram Accounts. | They need a skill outside of their field for the project. | A systems engineer student who needs a humanities student for a project. |
+| 2 | Students are searching for potential job offers online. | They are using LinkedIn and Computrabajo. | These are accessible and popular platforms for company scouting. | Recently graduated engineering students without work experience. |
+| 3 | A group is scouting members to organize a student initiative activity. | They are asking their contacts and checking on Instagram Accounts. | They need students who are passionate for a specific field and are willing to work without pay. | Sinfonía, a student initiative of robotics and AI. |
+| 4 | A student is preparing for a job interview by learning a new programming language. | They assume they must learn a language but are not sure of the applications they need to focus on. They took an introductory course to the language. | The interview summary mentioned the language. | Recently graduated engineering students without work experience. |
 
-## How
 
 # Journey Maps
 
