@@ -72,7 +72,7 @@ In the end, we collectively decided that we would focus on the first and last pr
 
 ## Responses
 
-|| Interviewer     | Interviewee                             | Summary | Audio and Transcript |
+| Interviewer     | Interviewee                             | Summary | Audio and Transcript |
 |-----------------|-----------------------------------------|---------|----------------------|
 | Mariana Ortega  | Sebastian Franco, Economist, Thomas Murray | Sebastián, 24, works in finance and is completing a master’s in economics. He has six months of experience in quantitative finance and two years in capital market infrastructure analysis, using R, LaTeX, and company tools. He searches for opportunities through connections, LinkedIn, and STP but has faced frequent rejections. | [Audio Link](https://uniandes-my.sharepoint.com/f/g/personal/d_trivino_uniandes_edu_co/EnCNhnRABc0M4jctNQHlI95c8hR6RDQ?e=fE1Tzk) |
 
