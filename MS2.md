@@ -202,5 +202,5 @@ I -> Impact
 - **External Hardware:** NFC. HE-MI
 
 
-<img width="2640" height="2608" alt="Impact Effort Matrix (Copy)" src="https://github.com/user-attachments/assets/e9f013c9-348a-4315-be42-ac4cd74d6104" />
+<img alt="Impact Effort Matrix (Copy)" src="https://github.com/user-attachments/assets/e9f013c9-348a-4315-be42-ac4cd74d6104" />
 
