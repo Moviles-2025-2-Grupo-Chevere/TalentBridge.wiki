@@ -111,6 +111,15 @@ Blah Blah
 | 3 | Networks through personal contacts, LinkedIn, and CTP | Connects with people and searches online | Believes networking increases chances of being hired | Professional with a strategic approach to job hunting |
 | 4 | Writes tailored résumés for job prospects | Focuses on persuasive résumé introduction and standout skills | Alignment with job requirements and to stand out from other candidates | Sebastián, aiming to refine presentation of his experience |
 
+Federico Melo - Interviewed by David Fuquen
+| SITUATION | WHAT? | HOW? | WHY? | WHO? |
+|-----------|-------|------|------|------|
+| 1 | A project within a university wants to get students to join their initiative | They send emails and paste posters around campus | They need a student from a different academic background than the project’s main field | A university project team |
+| 2 | A student gets invited to join a project | Personal recommendations from friends or professors | Professors and peers recognize the student’s skills and suitability | Student and recommending peers/professors |
+| 3 | A project team needs specialized skills like UX or web design | Search for candidates or use AI to fill the role | Couldn’t find qualified candidates within budget or network | Project team and potential external collaborators |
+| 4 | A platform connects students from different majors | Uses skill tags and filtering to match candidates | To quickly find only qualified applicants and save time in recruitment | Students seeking opportunities and teams seeking talent |
+
+
 
 # Journey Maps
 
@@ -191,4 +200,6 @@ I -> Impact
 - **Offline Capabilities:** View profile; cache the last connection. HE-HI
 - **Integration with Other Apps:** WhatsApp for authentication. Email. HE-HI
 - **External Hardware:** NFC. HE-MI
+
+
 
