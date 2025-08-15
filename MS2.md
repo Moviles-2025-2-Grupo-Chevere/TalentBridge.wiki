@@ -72,9 +72,10 @@ In the end, we collectively decided that we would focus on the first and last pr
 
 ## Responses
 
-| Interviewer     | Interviewee | Summary | Audio and Transcript |
-|-----------------|-------------|---------|----------------------------|
-| Mariana Ortega    | Sebastian Franco <br> Economist <br> Thomas Murray | Sebastián, 24, works in finance and is completing a master’s in economics. He has six months of experience in quantitative finance and two years in capital market infrastructure analysis, using R, LaTeX, and company-specific tools. He searches for opportunities through personal connections, LinkedIn, and STP but has faced frequent rejections due to factors like prearranged hiring, mismatched roles, and résumé issues. He values persuasive, tailored résumés and sees networking as key to improving job prospects. | hhttps://uniandes-my.sharepoint.com/:f:/g/personal/d_trivino_uniandes_edu_co/EnCNhnRcdCRDsWgThUO9m-ABc0M4jctNQHHI95c8hR6RDQ?e=eF1Tzk |
+|| Interviewer     | Interviewee                             | Summary | Audio and Transcript |
+|-----------------|-----------------------------------------|---------|----------------------|
+| Mariana Ortega  | Sebastian Franco, Economist, Thomas Murray | Sebastián, 24, works in finance and is completing a master’s in economics. He has six months of experience in quantitative finance and two years in capital market infrastructure analysis, using R, LaTeX, and company tools. He searches for opportunities through connections, LinkedIn, and STP but has faced frequent rejections. | [Audio Link](https://uniandes-my.sharepoint.com/f/g/personal/d_trivino_uniandes_edu_co/EnCNhnRABc0M4jctNQHlI95c8hR6RDQ?e=fE1Tzk) |
+
 | Mariana Ortega    | Julian Mondragon <br> System Engineering Student <br> Universidad de los Andes | Julián Mondragón, 20, is a seventh-semester systems engineering student with experience as a tutor, in mentoring, and developing websites using React, Tailwind, Bootstrap, and Node.js. Although he hasn’t applied for formal jobs, he looks for opportunities on LinkedIn and aims to gain more experience and improve his portfolio. Open to multidisciplinary projects, he prefers to be contacted in person or via job apps, expects at least hourly pay, and values tools that match interests and working styles. | https://uniandes-my.sharepoint.com/:f:/g/personal/d_trivino_uniandes_edu_co/Eg649lWUDahFsJVMV3J8xkIBLE6-hBSRZD_6RdFVhIj9jg?e=PBvy8N |
 | Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
 | Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
