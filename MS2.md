@@ -119,6 +119,15 @@ Federico Melo - Interviewed by David Fuquen
 | 3 | A project team needs specialized skills like UX or web design | Search for candidates or use AI to fill the role | Couldn’t find qualified candidates within budget or network | Project team and potential external collaborators |
 | 4 | A platform connects students from different majors | Uses skill tags and filtering to match candidates | To quickly find only qualified applicants and save time in recruitment | Students seeking opportunities and teams seeking talent |
 
+Andrés Lozano - Interviewed by Juan Diego Lozano
+
+| SITUATION | WHAT? | HOW? | WHY? | WHO? |
+|-----------|-------|------|------|------|
+| 1 | The interviewee explains he has no prior experience in collaborative projects | Responds calmly but shows interest in the topic | Believes young people have good ideas, and working on them would be a great experience | Andrés Lozano, 29 years old, software developer with 3 years of experience |
+| 2 | Says he is open to participating in projects from different areas and being contacted via social media or email | Speaks in a relaxed and open manner, showing willingness to collaborate | Values learning from other fields and sees cross-disciplinary work as beneficial | Andrés Lozano, with a background in software development, currently working full-time |
+| 3 | States that in job applications, he is often dismissed without an interview due to lack of experience | Answers matter-of-factly but with slight frustration over the process | Believes companies should conduct personal interviews to better understand candidates | Mid-career professional, experienced in programming languages and cloud platforms, confident in interviews when relevant experience exists |
+| 4 | Describes an ideal platform for connecting students to jobs or projects, matching by skills and cultural fit | Explains ideas thoughtfully and in detail, showing interest in improving the process | Thinks compatibility in culture and work style is as important as technical expertise | Software developer interested in innovation and student learning improvement |
+
 
 
 # Journey Maps
