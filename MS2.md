@@ -72,9 +72,9 @@ In the end, we collectively decided that we would focus on the first and last pr
 
 ## Responses
 
-| Interviewer     | Interviewee | Summary | Audio file / Transcription |
+| Interviewer     | Interviewee | Summary | Link |
 |-----------------|-------------|---------|----------------------------|
-| Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
+| Mariana Ortega    | Sebastian Franco <br> Economist <br> Thomas Murray | Described the biggest issue regarding hiring, is normally not getting through the CV  | http://link-to-audio-or-transcription.com |
 | Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
 | Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
 | Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
