@@ -95,6 +95,22 @@ Blah Blah
 | 3 | A group is scouting members to organize a student initiative activity. | They are asking their contacts and checking on Instagram Accounts. | They need students who are passionate for a specific field and are willing to work without pay. | Sinfonía, a student initiative of robotics and AI. |
 | 4 | A student is preparing for a job interview by learning a new programming language. | They assume they must learn a language but are not sure of the applications they need to focus on. They took an introductory course to the language. | The interview summary mentioned the language. | Recently graduated engineering students without work experience. |
 
+ ***Mariana Ortega***
+
+| SITUATION | WHAT | HOW | WHY | WHO |
+|-----------|------|-----|-----|-----|
+| 1 | Trying to find collaborators from other fields for a web project | Searches his contacts and sends messages through social media and work apps | Needs complementary skills to finish his project on time | Julián, 20, working on his laptop late at night, with diagrams and code open, checking his phone for replies |
+| 2 | He has wanted to collaborate on projects but didn’t know who to contact | Feels limited by lack of connections in other fields | Opportunities are not well promoted or facilitated | Open to interdisciplinary work but facing access challenges |
+| 3 | Needed people from other fields for projects but found it hard to | Faced delays or limitations in project progress | Difficulty networking outside his immediate field | Motivated to work with others but lacking a contact network |
+| 4 | Expect at least hourly pay for contribution or, even for free, | Sets clear expectations for compensation | Time and skills, and sees them as professional services | Aspiring professional establishing work boundaries |
+
+| SITUATION | WHAT | HOW | WHY | WHO |
+|-----------|------|-----|-----|-----|
+| 1 | Preparing for job applications after a series of rejections | Adjusts his résumé, rewriting the introduction and highlighting relevant skills | Improve his chances after realizing his résumé may have had errors or lacked | 24, sitting at his desk with both his laptop and printed copies of résumés, reviewing job |
+| 2 | He has applied for many jobs but faced frequent rejections | Feels frustrated after sending applications that don’t progress | Due to prearrange of hires, mismatched roles, high salary expectations, and résumé | Sebastián, determined but aware of barriers in the job market |
+| 3 | Networks through personal contacts, LinkedIn, and CTP | Connects with people and searches online | Believes networking increases chances of being hired | Professional with a strategic approach to job hunting |
+| 4 | Writes tailored résumés for job prospects | Focuses on persuasive résumé introduction and standout skills | Alignment with job requirements and to stand out from other candidates | Sebastián, aiming to refine presentation of his experience |
+
 
 # Journey Maps
 
