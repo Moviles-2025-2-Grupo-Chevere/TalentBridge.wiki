@@ -80,7 +80,7 @@ In the end, we collectively decided that we would focus on the first and last pr
 | David Fuquen    | Federico Melo, Systems Engineering, AI Engineer,  Canals AI | Ferrico Melo Barrero, 22, is a software engineer, university professor, and consultant.
 Most of his project work came through personal recommendations, and he was usually paid on hourly contracts.
 Finding interdisciplinary talent, like UX designers, was difficult and sometimes replaced with AI.
-He values platforms with clear requirements and skill filters to connect students across fields. | https://uniandes-my.sharepoint.com/:f:/r/personal/d_trivino_uniandes_edu_co/Documents/CollegeSemesters/2025-2/Moviles/Entrevistas/David%20Fuquen?csf=1&web=1&e=fXZ7iz |
+He values platforms with clear requirements and skill filters to connect students across fields. | [ Audio and Transcript Link ](https://uniandes-my.sharepoint.com/:f:/r/personal/d_trivino_uniandes_edu_co/Documents/CollegeSemesters/2025-2/Moviles/Entrevistas/David%20Fuquen?csf=1&web=1&e=fXZ7iz) |
 | Name Surname    | Name Surname <br> (Role/Position) <br> Organization | Short summary of the interview | http://link-to-audio-or-transcription.com |
 
 ## Summary 
