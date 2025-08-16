@@ -247,3 +247,5 @@ I -> Impact
 
 <img alt="Impact Effort Matrix (Copy)" src="https://github.com/user-attachments/assets/e9f013c9-348a-4315-be42-ac4cd74d6104" />
 
+# 7. Proposed solution Video
+[Url to the solution video](https://uniandes-my.sharepoint.com/personal/d_trivino_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fd%5Ftrivino%5Funiandes%5Fedu%5Fco%2FDocuments%2FCollegeSemesters%2F2025%2D2%2FMoviles%2FEntrevistas%2FVideo%20of%20solution%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ecc21e007%2D9dd4%2D4c9d%2D980a%2D518a49a21510)
