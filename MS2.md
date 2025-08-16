@@ -87,7 +87,7 @@ In the end, we collectively decided that we would focus on the first and last pr
 
 # What-How-Why Method
 
-***David Cuevas***
+***David Cuevas*** Interviewed by Maria Paula Murillo
 
 | SITUATION | WHAT? | HOW? | WHY? | WHO? |
 |-----------|-------|------|------|------|
@@ -96,7 +96,7 @@ In the end, we collectively decided that we would focus on the first and last pr
 | 3 | A group is scouting members to organize a student initiative activity. | They are asking their contacts and checking on Instagram Accounts. | They need students who are passionate for a specific field and are willing to work without pay. | Sinfonía, a student initiative of robotics and AI. |
 | 4 | A student is preparing for a job interview by learning a new programming language. | They assume they must learn a language but are not sure of the applications they need to focus on. They took an introductory course to the language. | The interview summary mentioned the language. | Recently graduated engineering students without work experience. |
 
- ***Mariana Ortega***
+Interviews by ***Mariana Ortega***
 
 | SITUATION | WHAT | HOW | WHY | WHO |
 |-----------|------|-----|-----|-----|
