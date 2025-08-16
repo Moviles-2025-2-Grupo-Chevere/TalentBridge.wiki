@@ -83,7 +83,7 @@ In the end, we collectively decided that we would focus on the first and last pr
 | Manuela Lizcano    | Juan Andres Ospina, Physics and Mathematics student | Juan Andrés Ospina is a 23-year-old double major in Physics and Mathematics at Universidad de los Andes. During the time he has spent at school, Juan Andrés has worked on a couple of projects with one of his professors during the seminars he attends. With the proposal idea, he considers it a great opportunity to work with multidisciplinary groups in order to work on complex and challenging projects. Though he has not yet pursued jobs, he sees project experience and demonstrable technical skills as key to future opportunities and emphasizes continuous learning to build confidence in his fields of interest.  | [ Audio and Transcript Link ](https://uniandes-my.sharepoint.com/:f:/r/personal/d_trivino_uniandes_edu_co/Documents/CollegeSemesters/2025-2/Moviles/Entrevistas/Manuela%20Lizcano?csf=1&web=1&e=GT8pqX) |
 
 ## Summary 
-
+ [ Interviews Summary ](https://uniandes-my.sharepoint.com/:v:/r/personal/d_trivino_uniandes_edu_co/Documents/CollegeSemesters/2025-2/Moviles/Entrevistas/Summary%20of%20Interviews.mp4?csf=1&web=1&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=CTQjpz) 
 
 # What-How-Why Method
 
