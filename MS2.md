@@ -202,6 +202,14 @@ Juan Andrés Ospina - Interviewed by Manuela Lizcano
 
 ---
 
+---
+Solution derived from the brainstorm
+
+We propose a centralized digital platform that connects students from different faculties to collaborate on multidisciplinary projects. The platform would allow users to search for collaborators using skill-based filters, view detailed profiles with portfolios and past project experience, and communicate through integrated tools to simplify role negotiation. It would also provide quick project setup templates to speed up the initial stages, include recognition systems such as ratings or badges to motivate participation, and even suggest matches based not only on technical skills but also on collaboration style and cultural fit, ensuring more effective and compatible teamwork.
+
+
+
+---
 # Technical Features Brainstorm
 H -> High
 L -> Low
