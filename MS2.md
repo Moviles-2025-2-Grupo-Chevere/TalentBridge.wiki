@@ -152,11 +152,11 @@ Juan Andrés Ospina - Interviewed by Manuela Lizcano
 
 # Journey Maps
 
-## one
+## Journey Map 1
 #### Path that someone needs to follow to find colleagues 
 <img width="662" height="711" alt="image" src="https://github.com/user-attachments/assets/6e9dfec9-9107-46e1-a888-602c3dc9f80b" />
 
-## TWO
+## Journey Map 2
 #### Path that someone needs to follow to find projects 
 
 <img width="666" height="711" alt="image" src="https://github.com/user-attachments/assets/dc6cabaf-2980-4d27-aa42-9625ed888c39" />
