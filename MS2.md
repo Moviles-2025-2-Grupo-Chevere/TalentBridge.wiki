@@ -209,9 +209,17 @@ Link for the Canva with the Journey Maps: https://www.canva.com/design/DAGwJCgU8
 
 ---
 
-## Solution derived from the brainstorm
+# 6. Solution derived from the brainstorm
 
 We propose a centralized digital platform that connects students from different faculties to collaborate on multidisciplinary projects. The platform would allow users to search for collaborators using skill-based filters, view detailed profiles with portfolios and past project experience, and communicate through integrated tools to simplify role negotiation. It would also provide quick project setup templates to speed up the initial stages, include recognition systems such as ratings or badges to motivate participation, and even suggest matches based not only on technical skills but also on collaboration style and cultural fit, ensuring more effective and compatible teamwork.
+
+The process we followed to arrive to this point was:
+
+* Check out all the problems proposed by the teacher team and other students and give feedback to them
+* Propose our own problem ideas and pitch them between ourselves. This helped shape and marinate these ideas.
+* Interview peers and friends to validate whether our problem ideas are real and a solution to these might be impactful.
+* Abstract what we learned until now into artefacts like the journey maps.
+* We began imagining how such a solution might look like in the form of a mobile app.
 
 
 
