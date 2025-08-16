@@ -131,12 +131,12 @@ Andrés Lozano - Interviewed by Juan Diego Lozano
 
 Sara Angarita - Interviewed by Daniel Triviño
 
-| SITUATION | WHAT? | HOW? | WHY? | WHO? |
-|-----------|-------|------|------|------|
-|1|||||
-|2|||||
-|3|||||
-|4|||||
+| Situation | What?| How? | Why? | Who? |
+|-----------|----------------------|-----------------------------|----------------------------|----------------|
+| 1. Job not related to studies | Sara studied electronic engineering but works in data quality for a bank. | She verifies financial data correctness as part of a consulting company. | Could not find opportunities directly related to electronic engineering. | Sara (graduate), consulting company, bank. |
+| 2. Difficulty finding jobs | After graduation, Sara struggled to find a job in her field. | Limited connections; friends were still studying; mostly searched on LinkedIn. | Few job offers for electronic engineers in Colombia; high expectations for big companies. | Sara, her family, classmates, electronic engineering graduates. |
+| 3. Career shift | Sara is moving from electronic engineering to data engineering. | Learning new skills and preparing for a career change. | Found data engineering more interesting and with better opportunities. | Sara. |
+| 4. Lack of networking platform | Graduates have a small chat group but not all engineers are active. | Messages about job needs often go unnoticed; not all graduates included. | Hard to network or find opportunities through informal channels. | Electronic engineering graduates from Universidad de los Andes. |
 
 
 Juan Andrés Ospina - Interviewed by Manuela Lizcano
