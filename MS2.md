@@ -161,6 +161,7 @@ Juan Andrés Ospina - Interviewed by Manuela Lizcano
 <img width="666" height="711" alt="image" src="https://github.com/user-attachments/assets/dc6cabaf-2980-4d27-aa42-9625ed888c39" />
 
 
+Link for the Canva with the Journey Maps: https://www.canva.com/design/DAGwJCgU8Ck/sJjWMu2ojbHnATwoGHdB9Q/edit
 # Brainstorm Process
 
 ## Session 1 – Problem: Connecting Students for Multidisciplinary Projects
