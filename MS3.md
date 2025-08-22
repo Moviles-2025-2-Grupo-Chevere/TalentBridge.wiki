@@ -55,6 +55,13 @@ After the brainstorming session, the team debated about which problem to choose.
 
 # Persona
 
+<p align="center">
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/c0ff0491-ff46-4a35-bd48-abaacaaa75cd" />
+</p>
+
+
+
+
 # Description of the solution chossen
 
 After thorough consideration, trying to understand the problem and the users suffering from it, we have decided to create an application that takes into account the perspective of the main two types of users we found in our interviews:
