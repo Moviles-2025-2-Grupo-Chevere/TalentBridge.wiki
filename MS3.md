@@ -65,7 +65,7 @@ Our mobile application will be able to unite them in a single platform, allowing
 
 Whitin this profile view, users will be able to add their contact information (name, email, home university, academic year, current location and a brief description of their interests and studies. More importantly, user will be able to add their skills... as specific as they might be. For example, a skill might be Python (knowing how to use this programming language) or it might be more specific, like Pandas (knowing how to use this Python library in particular). A skill might be Virtual Prototyping for Architecture (knowing how to model virtually) or it might more specific, like Autodesk (being able to use this particular software for modeling). This skills will be visible for recruiters and other students, so that they can see if the user's skills are useful for their particular needs. Additionally, users will be able to add their experience, so that recruiters and other students see if they have worked in similar tasks. A protype for said view can be found below.
 
-<img alt="image" src="https://github.com/user-attachments/assets/ed046766-8ad0-4af7-a410-a29735405c67" />
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/ed046766-8ad0-4af7-a410-a29735405c67" />
 
 
 
