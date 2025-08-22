@@ -1,6 +1,6 @@
 # Brainstorming process
 
-During our brainstorm process, we performed a "Yes And" activity. We started understanding the issues we were thinking about and expanding on them with our own struggles or from those around us. It was quite productive, as we ended up diving deep and understanding the issues we were trying to understand and afterwards solve. The brainstorming activity was divided in two sessions. The main points we came up with for both of them can be found in the table below.
+During our brainstorming process, we performed a "Yes And" activity. We started understanding the issues we were thinking about and expanding on them with our own struggles and from those around us. It was quite productive, as we ended up diving deep and understanding the issues we were trying to understand and afterwards solve. The brainstorming activity was divided in two sessions. The main points that we came up with for both of them can be found in the table below.
 
 
 |Session 1| Session 2|
@@ -21,10 +21,9 @@ During and off the class session, the team applied the convergence and divergenc
 
 > The key is follow the divergence-convergence pattern. Divergence is a simple but powerful tool in creative thinking, as it allows people to explore a wide search space without limitations (like in a brainstorming session) (taken from the course book).
 
-We took turns intervening on the ideas given. We focused on building upon the previous ideas, coming up with "diverging" paths of thinking. For that, we began our contributions with "Yes, and", and sometimes with "Yes, but". A rough summary of the transcript (the original is in the [previous](https://github.com/Moviles-2025-2-Grupo-Chevere/Grupo-Chevere-API/wiki/MS2#brainstorm-process) entry of the wiki) of our first brainstorming session is as follows:
+We took turns intervening on the ideas given. We focused on building upon the previous ideas, coming up with "diverging" paths of thinking. For that, we began our contributions with "Yes, and", and sometimes with "Yes, but". A rough summary of the transcript (the original is in the [previous](https://github.com/Moviles-2025-2-Grupo-Chevere/Grupo-Chevere-API/wiki/MS2#brainstorm-process) entry of the wiki) of our first brainstorming session is the one shown in the section above.
 
-After the class brainstorm session, the team debated (brainstormed) about which problem to choose. We had already narrowed it down to the problems outlined above. After giving it thought, we realized that the problem about a lack of job opportunities called for a solution that would be basically a knockoff linkedin. On the other hand, the other problem (connecting Students for Multidisciplinary Projects) allowed for thinking a more niche and targeted solution, allowing us to be more innovative. 
-
+After the brainstorming session, the team debated about which problem to choose. We had already narrowed it down to the problems outlined above. After careful consideration, we realized that the problem about a lack of job opportunities had a lot of already popular alternatives like LinkedIn or ZipRecruiter. On the other hand, we realized the other problem (connecting Students for Multidisciplinary Projects) hasn't been tackled just yet and is sitll open for solutions. It allows as to have an unexplored market and a more targeted ans specific solution. Hence, allowing us to be innovative in the field and quite possibly more impactful.
 
 # Empathy Maps
 
