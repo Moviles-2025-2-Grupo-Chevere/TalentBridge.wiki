@@ -26,5 +26,8 @@
 
 # Description of the solution chossen
 
-After thorough consideration, trying to understand the problem and the users suffering from it, we have decided to create an application that unifies projects and people looking for projects in a single place. By doing so, we can solve FALTA TERMINAR
+After thorough consideration, trying to understand the problem and the users suffering from it, we have decided to create an application that takes into account the perspective of the main two types of users we found in our interviews: 
+1. People leading projects or research (students or professors) looking for students with the necessary skills and experience to work in their project.
+2. Students trying to find projects to either gain experience or trying to get monetary value out of it.    
 
+Our mobile application will be able to 
