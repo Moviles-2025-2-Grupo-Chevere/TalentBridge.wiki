@@ -50,8 +50,50 @@ After the class brainstorm session, the team debated (brainstormed) about which 
 
 # Description of the solution chossen
 
-After thorough consideration, trying to understand the problem and the users suffering from it, we have decided to create an application that takes into account the perspective of the main two types of users we found in our interviews: 
-1. People leading projects or research (students or professors) looking for students with the necessary skills and experience to work in their project.
-2. Students trying to find projects to either gain experience or trying to get monetary value out of it.    
+After thorough consideration, trying to understand the problem and the users suffering from it, we have decided to create an application that takes into account the perspective of the main two types of users we found in our interviews:
 
-Our mobile application will be able to 
+Recruiters leading projects or research (students or professors) looking for students with the necessary skills and experience to work in their project.
+Students trying to find projects to either gain experience or trying to get monetary value out of it.
+Our mobile application will be able to unite them in a single platform, allowing students to find their perfect match with a project and vice versa. To do so, we will have 4 main views: 
+
+1. Profile view
+2. Students list view
+3. Projects list view
+4. Create a Project view
+
+1. Profile view
+
+Whitin this profile view, users will be able to add their contact information (name, email, home university, academic year, current location and a brief description of their interests and studies. More importantly, user will be able to add their skills... as specific as they might be. For example, a skill might be Python (knowing how to use this programming language) or it might be more specific, like Pandas (knowing how to use this Python library in particular). A skill might be Virtual Prototyping for Architecture (knowing how to model virtually) or it might more specific, like Autodesk (being able to use this particular software for modeling). This skills will be visible for recruiters and other students, so that they can see if the user's skills are useful for their particular needs. Additionally, users will be able to add their experience, so that recruiters and other students see if they have worked in similar tasks. A protype for said view can be found below.
+
+<img alt="image" src="https://github.com/user-attachments/assets/ed046766-8ad0-4af7-a410-a29735405c67" />
+
+
+
+2. Students list view
+
+Within this view, recruiters and other students will be able view a list of all students possibly looking for projects. This list will be filterable by the Major of the Student (in case a student from a particular major is needed), by Skills (in case a particular set of skills is needed) and by University (in case the student has to be from an specific university). This view in particular tackles the issue in which recruiters have a hard time looking for students for their projects. A prototype for said view can be found below.
+
+<img width="892" height="1541" alt="image" src="https://github.com/user-attachments/assets/258b7f62-9d2f-4f59-be36-f704a27e2a9b" />
+
+<img width="924" height="1528" alt="image" src="https://github.com/user-attachments/assets/ab172ef1-2477-4572-a2b1-8a4220550e65" />
+
+3. Projects list view
+
+Within this view, students will be able to view a list of all the projects in which they might be interested. Said projects will be filterable by type of payment (either paid with money or with experience), required skills (necessary skills needed to work in the project), and university in which the project is being held. This view in particular tackles the issue in which students have a hard time finding projects that match their skills and the type of payment they are looking for. A prototype for said view can be found below.
+
+<img width="888" height="1530" alt="image" src="https://github.com/user-attachments/assets/ed06083b-67c7-4c5f-8199-133f3e736762" />
+
+<img width="892" height="1490" alt="image" src="https://github.com/user-attachments/assets/27d4496d-8749-4cde-ab4a-002e80fa1a3f" />
+
+
+
+4. Create a project view. 
+
+Within this view, recruiters will be able to create their offer for a certain project. They can add basic information like Project Title, Company or Organization leading the project, a description for the project, duration for said project and expected team size. More importantly they can add the required skills for said project and the compensation (payment or experience) they are willing to give. Once this project is created, it will be posted in the projects list view stated beforehand. A prototype for said view can be found below.
+
+<img width="890" height="1512" alt="image" src="https://github.com/user-attachments/assets/91cf2857-712b-4e01-a65f-46b1b97f897f" />
+<img width="867" height="1510" alt="image" src="https://github.com/user-attachments/assets/20399a9b-8071-498c-9432-508a87f62285" />
+
+
+
+With this application we hope to solve the issues previously explained. On the one hand, we believe this will be the solution for students struggling to find projects, as it will show available projects with the required skills and the proposed payment. On the other hand, it will be the solution for project leaders or professors that can't seem to find students interested or skillful enough for their particular necessities, by making their project visible and helping them find students with the skills they require. 
