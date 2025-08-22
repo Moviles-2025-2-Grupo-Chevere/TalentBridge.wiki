@@ -29,19 +29,27 @@ After the class brainstorm session, the team debated (brainstormed) about which 
 # Empathy Maps
 
 ## Perspective: Student who wants to publish a project and find collaborators from other specialties. 
+<p align="center">
 <img class="center" width="500" alt="image" src="https://github.com/user-attachments/assets/8ea73115-4c56-4676-9921-989d48d4fc1f" />
+</p>
 
+<p align="center">
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/ef19b89d-4ed3-4cbc-a7c6-11bb8ec32cd4" />
+</p>
 
+<p align="center">
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/9c58a4b8-d88c-4e5f-8ba5-2a9be175e6c5" />
-
+</p>
 ## Perspective: Student that is looking for jobs or projects in order to get more experience.
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/12b3593e-b8e3-4874-8e6e-17297dc6ad68" />
 
+<p align="center">
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/12b3593e-b8e3-4874-8e6e-17297dc6ad68" />
+</p>
 
 ## Perspective: Student that is looking for jobs or projects as a way to gain money.
+<p align="center">
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/bcd4e313-5ac5-471b-9eb2-b4c7821685bd" />
-
+</p>
 
 
 
@@ -64,36 +72,39 @@ Our mobile application will be able to unite them in a single platform, allowing
 1. Profile view
 
 Whitin this profile view, users will be able to add their contact information (name, email, home university, academic year, current location and a brief description of their interests and studies. More importantly, user will be able to add their skills... as specific as they might be. For example, a skill might be Python (knowing how to use this programming language) or it might be more specific, like Pandas (knowing how to use this Python library in particular). A skill might be Virtual Prototyping for Architecture (knowing how to model virtually) or it might more specific, like Autodesk (being able to use this particular software for modeling). This skills will be visible for recruiters and other students, so that they can see if the user's skills are useful for their particular needs. Additionally, users will be able to add their experience, so that recruiters and other students see if they have worked in similar tasks. A protype for said view can be found below.
-
+<p align="center">
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/ed046766-8ad0-4af7-a410-a29735405c67" />
-
+</p>
 
 
 2. Students list view
 
 Within this view, recruiters and other students will be able view a list of all students possibly looking for projects. This list will be filterable by the Major of the Student (in case a student from a particular major is needed), by Skills (in case a particular set of skills is needed) and by University (in case the student has to be from an specific university). This view in particular tackles the issue in which recruiters have a hard time looking for students for their projects. A prototype for said view can be found below.
 
+<p align="center">
 <img width="500"  alt="image" src="https://github.com/user-attachments/assets/258b7f62-9d2f-4f59-be36-f704a27e2a9b" />
-
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/ab172ef1-2477-4572-a2b1-8a4220550e65" />
+</p>
 
 3. Projects list view
 
 Within this view, students will be able to view a list of all the projects in which they might be interested. Said projects will be filterable by type of payment (either paid with money or with experience), required skills (necessary skills needed to work in the project), and university in which the project is being held. This view in particular tackles the issue in which students have a hard time finding projects that match their skills and the type of payment they are looking for. A prototype for said view can be found below.
 
+<p align="center">
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/ed06083b-67c7-4c5f-8199-133f3e736762" />
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/27d4496d-8749-4cde-ab4a-002e80fa1a3f" />
-
+</p>
 
 
 4. Create a project view. 
 
 Within this view, recruiters will be able to create their offer for a certain project. They can add basic information like Project Title, Company or Organization leading the project, a description for the project, duration for said project and expected team size. More importantly they can add the required skills for said project and the compensation (payment or experience) they are willing to give. Once this project is created, it will be posted in the projects list view stated beforehand. A prototype for said view can be found below.
 
+<p align="center">
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/91cf2857-712b-4e01-a65f-46b1b97f897f" />
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/20399a9b-8071-498c-9432-508a87f62285" />
-
+</p>
 
 
 With this application we hope to solve the issues previously explained. On the one hand, we believe this will be the solution for students struggling to find projects, as it will show available projects with the required skills and the proposed payment. On the other hand, it will be the solution for project leaders or professors that can't seem to find students interested or skillful enough for their particular necessities, by making their project visible and helping them find students with the skills they require. 
