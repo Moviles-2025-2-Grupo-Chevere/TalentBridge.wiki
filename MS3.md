@@ -10,6 +10,19 @@ learned to select one idea (i.e., converge and divergence strategies). Include t
 process that you used to choose the idea for the semester. It must be clear that
 you used one of the techniques taught in class
 
+**Answer**
+
+During and off the class session, the team applied the convergence and divergence process: 
+
+> The key is follow the divergence-convergence pattern. Divergence is a simple but powerful tool in creative thinking, as it allows people to explore a wide search space without limitations (like in a brainstorming session) (taken from the course book).
+
+We took turns intervening on the ideas given. We focused on building upon the previous ideas, coming up with "diverging" paths of thinking. For that, we began our contributions with "Yes, and", and sometimes with "Yes, but". A rough transcript of our first brainstorming session is as follows:
+
+|Session 1| Session 2|
+|---|---|
+|||
+
+
 # Empathy Maps
 
 ## Perspective: Student who wants to publish a project and find collaborators from other specialties. 
