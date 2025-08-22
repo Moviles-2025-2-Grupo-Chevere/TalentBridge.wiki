@@ -61,9 +61,8 @@ After the brainstorming session, the team debated about which problem to choose.
 </p>
 
 ## Omar Pérez-Persona Hypothesis
-
 <p align="center">
-<img width="1522" height="1636" alt="Persona map drawio" src="https://github.com/user-attachments/assets/d6e80aac-d62f-4ffc-99be-d9350dbcdae7" />
+<img width="500" height="1636" alt="persona drawio" src="https://github.com/user-attachments/assets/35036443-f613-4470-b504-06a45ce4e986" />
 </p>
 
 # Description of the solution chossen
