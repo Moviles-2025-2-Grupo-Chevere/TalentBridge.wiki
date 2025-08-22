@@ -55,6 +55,7 @@ After the brainstorming session, the team debated about which problem to choose.
 
 # Persona
 
+## Sara Angarita Persona Hypothesis
 <p align="center">
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/c0ff0491-ff46-4a35-bd48-abaacaaa75cd" />
 </p>
