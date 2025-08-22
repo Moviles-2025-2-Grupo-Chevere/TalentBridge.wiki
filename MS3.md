@@ -29,7 +29,7 @@ After the class brainstorm session, the team debated (brainstormed) about which 
 # Empathy Maps
 
 ## Perspective: Student who wants to publish a project and find collaborators from other specialties. 
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/8ea73115-4c56-4676-9921-989d48d4fc1f" />
+<img align="center" width="500" alt="image" src="https://github.com/user-attachments/assets/8ea73115-4c56-4676-9921-989d48d4fc1f" />
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/ef19b89d-4ed3-4cbc-a7c6-11bb8ec32cd4" />
 
