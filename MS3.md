@@ -24,3 +24,5 @@
 
 # Description of the solution chossen
 
+After thorough consideration, trying to understand the problem and the users suffering from it, we have decided to 
+
