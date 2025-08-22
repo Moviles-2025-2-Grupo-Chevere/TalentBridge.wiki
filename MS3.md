@@ -11,6 +11,14 @@
 
 <img width="662" height="830" alt="image" src="https://github.com/user-attachments/assets/9c58a4b8-d88c-4e5f-8ba5-2a9be175e6c5" />
 
+## Perspective: Student that is looking for jobs or projects in order to get more experience.
+<img width="994" height="1379" alt="image" src="https://github.com/user-attachments/assets/7d0bbc97-78c9-4d28-b880-43c078e76de3" />
+
+## Perspective: Student that is looking for jobs or projects as a way to gain money.
+<img width="1229" height="1381" alt="image" src="https://github.com/user-attachments/assets/b65c2ead-9d4b-4a24-86c8-425eaf93763f" />
+
+
+
 
 # Persona
 
