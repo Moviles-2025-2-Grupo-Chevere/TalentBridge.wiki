@@ -67,6 +67,14 @@ After the brainstorming session, the team debated about which problem to choose.
 
 </p>
 
+## David Cuevas-Persona Hypothesis
+<p align="center">
+
+<img width="500" height="624" alt="image" src="https://github.com/user-attachments/assets/5029d109-f252-4b7f-a0d4-ae42f2bee906" />" />
+
+</p>
+
+
 # Description of the solution chossen
 
 After thorough consideration, trying to understand the problem and the users suffering from it, we have decided to create an application that takes into account the perspective of the main two types of users we found in our interviews:
