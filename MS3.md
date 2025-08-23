@@ -70,7 +70,7 @@ After the brainstorming session, the team debated about which problem to choose.
 ## David Cuevas-Persona Hypothesis
 <p align="center">
 
-<img width="500" height="624" alt="image" src="https://github.com/user-attachments/assets/5029d109-f252-4b7f-a0d4-ae42f2bee906" />" />
+<img width="500" height="624" alt="image" src="https://github.com/user-attachments/assets/5029d109-f252-4b7f-a0d4-ae42f2bee906" />
 
 </p>
 
