@@ -12,7 +12,6 @@
 
 ## Type 1 (1)
 
-1. (Type 1) 5. What percentage of students experience loading times longer than 5 seconds when opening the dashboard?
 1. (Type 1)Using the data of the last 10 days, how long does the app take to open for users with Android phones with 3 GB RAM o less and which of the screens caused most often for the app to close?
 1. (Type 1) 8. In the last 7 days, which onboarding step (download, registration, first login) shows the highest drop-off rate?
 1. (Type 1) Which sing-up, sing-in and browsing steps have the longest user pauses?
@@ -32,6 +31,11 @@
 ## Type 4 (1)
 
 1. (Type 4) By semester, what are the top 3 missing skills in each major?
+
+## Type 5 (1)
+
+
+1. (Type 1) What percentage of students experience loading times longer than 5 seconds when opening the dashboard?
 
 # 6. VD Map 
 
