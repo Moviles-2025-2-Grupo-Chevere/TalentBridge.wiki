@@ -6,7 +6,7 @@ Solution: A mobile app in which students are able to show off their experience a
 
 # 2. Analytics Persona
 
-<img width="1521" height="1636" alt="Diseño sin título" src="https://github.com/user-attachments/assets/3dbead75-330d-4d15-967b-06e4afc1f884" />
+<img width="500" alt="image" src= src="https://github.com/user-attachments/assets/3dbead75-330d-4d15-967b-06e4afc1f884" />
 
 
 # 3. Problem-Alternative-Solutions (12)
