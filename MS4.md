@@ -8,6 +8,22 @@ Solution: A mobile app in which students are able to show off their experience a
 
 # 3. Problem-Alternative-Solutions (12)
 
+1. 
+
+- Problem: As a recruiter, I struggle to find students with the exact skills I need for my projects.
+
+- Alternatives: I’ve tried LinkedIn, bulletin boards, and recommendations, but none let me filter students precisely for my project.
+
+- Solution: A unified app, in which I can instantly search student profiles by skills making it easy to find the right match.
+
+2. 
+
+- Problem: As a student, I often can’t find projects that fit my skills, job boards and university boards just don’t cut it.
+
+- Alternatives: I’ve asked professors and checked sites, but opportunities are either hidden, outdated, or not relevant.
+
+- Solution: A unified app, I can browse projects filtered by skills, and university, so I quickly find the ones that are right for me.
+
 # 4. Context canvas for the selected problem
 ![Context Canvas](https://github.com/user-attachments/assets/8b4c54d3-491e-4176-adcc-28e67e9e961c)
 
