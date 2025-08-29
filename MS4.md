@@ -57,6 +57,8 @@ Solution: A mobile app in which students are able to show off their experience a
 1. (Type 5) What percentage of students experience loading times longer than 5 seconds when opening the dashboard?
 
 # 6. VD Map 
+![Visualization](https://github.com/user-attachments/assets/adeaaff9-dfa9-46c8-8f4f-60c21dc638fc)
+
 
 It must display all the 10
 business questions (previously defined). The data sources used must be
