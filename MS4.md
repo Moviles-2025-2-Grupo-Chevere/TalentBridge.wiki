@@ -8,8 +8,6 @@ Solution: A mobile app in which students are able to show off their experience a
 
 # 3. Problem-Alternative-Solutions (12)
 
-# Problems, Alternatives, Solutions (PAS)
-
 - **Problem:** As a professor leading a research project, I waste weeks sending emails trying to find a student who knows *data visualization with Python*.  
 - **Alternatives:** I’ve asked around my department and posted on a university board, but responses are slow and unfocused.  
 - **Solution:** With a unified app, I could filter students who specifically list “Python + Pandas” and reach them directly in minutes.  
