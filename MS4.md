@@ -1,5 +1,9 @@
 # 1. Brief description of the problem and the solution
 
+Problem: It is difficult for students to find work or projects to work in during the undergrad. Likewise, it is hard for professors and project leaders to find students that are willing to work in their projects and that have the necessary skills and experience.
+
+Solution: A mobile app in which students are able to show off their experience and skills, while browsing for projects that might be of their interest. By the same token, it is an app in which professors and project leaders are able to publish their project with the needed skills and browse the students to find a suitable candidate.
+
 # 2. Analytics Persona
 
 # 3. Problem-Alternative-Solutions (12)
