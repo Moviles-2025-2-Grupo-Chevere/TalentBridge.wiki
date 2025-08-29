@@ -8,21 +8,78 @@ Solution: A mobile app in which students are able to show off their experience a
 
 # 3. Problem-Alternative-Solutions (12)
 
-1. 
+# Problems, Alternatives, Solutions (PAS)
 
-- Problem: As a recruiter, I struggle to find students with the exact skills I need for my projects.
+- **Problem:** As a professor leading a research project, I waste weeks sending emails trying to find a student who knows *data visualization with Python*.  
+- **Alternatives:** I’ve asked around my department and posted on a university board, but responses are slow and unfocused.  
+- **Solution:** With a unified app, I could filter students who specifically list “Python + Pandas” and reach them directly in minutes.  
 
-- Alternatives: I’ve tried LinkedIn, bulletin boards, and recommendations, but none let me filter students precisely for my project.
+---
 
-- Solution: A unified app, in which I can instantly search student profiles by skills making it easy to find the right match.
+- **Problem:** As a PhD student running a project, I need a small team with mixed skills (design + coding), but I can’t track who has both.  
+- **Alternatives:** I keep spreadsheets of interested students, but they quickly become outdated.  
+- **Solution:** An app where students update their own profiles would let me build balanced teams faster.  
 
-2. 
+---
 
-- Problem: As a student, I often can’t find projects that fit my skills, job boards and university boards just don’t cut it.
+- **Problem:** As a recruiter, I want students from my own university to comply with funding requirements, but filtering them is impossible.  
+- **Alternatives:** I’ve relied on department secretaries to send lists, but they’re incomplete.  
+- **Solution:** With an app that filters by university, I could instantly see only eligible candidates.  
 
-- Alternatives: I’ve asked professors and checked sites, but opportunities are either hidden, outdated, or not relevant.
+---
 
-- Solution: A unified app, I can browse projects filtered by skills, and university, so I quickly find the ones that are right for me.
+- **Problem:** As a project leader, I often end up with students who look skilled on paper but lack experience in similar projects.  
+- **Alternatives:** I’ve interviewed blindly, hoping to discover this, but it wastes both sides’ time.  
+- **Solution:** An app that shows student experience up front would help me choose based on proven work.  
+
+---
+
+- **Problem:** As a recruiter, I need to offer unpaid roles in exchange for experience, but it’s hard to find students motivated by that.  
+- **Alternatives:** When I advertise roles, most applicants ask only about money.  
+- **Solution:** An app where projects are tagged as “experience-based” would connect me only with students who value that model.  
+
+---
+
+- **Problem:** As a professor, I sometimes need students with very niche skills, like “Autodesk for Architecture,” and it’s impossible to know who has them.  
+- **Alternatives:** I ask colleagues or send broad calls, but they rarely reach the right student.  
+- **Solution:** A unified app with specific skill filters would let me find even the most niche talent directly.  
+
+---
+
+- **Problem:** As a computer science student, I want a project where I can apply machine learning, but I never see such opportunities posted clearly.  
+- **Alternatives:** I’ve checked LinkedIn and job boards, but they’re filled with full-time positions, not student projects.  
+- **Solution:** An app with project filters by skill would let me focus only on relevant opportunities.  
+
+---
+
+- **Problem:** As a student short on money, I want paid projects, but most boards don’t specify compensation.  
+- **Alternatives:** I email professors asking if roles are funded, but half the time they’re not.  
+- **Solution:** An app that separates “paid” and “experience-based” roles would save me time and effort.  
+
+---
+
+- **Problem:** As a design student, I’d love to collaborate outside my field, but I rarely hear about cross-disciplinary projects.  
+- **Alternatives:** I rely on my faculty announcements, which only share design opportunities.  
+- **Solution:** A unified app showing projects across all majors would let me join unique collaborations.  
+
+---
+
+- **Problem:** As a third-year student, I want projects that align with my level, but I keep seeing opportunities asking for seniors or graduates.  
+- **Alternatives:** I waste time applying and getting rejected for being “too junior".  
+- **Solution:** An app where projects specify academic year requirements would help me target the right ones.  
+
+---
+
+- **Problem:** As an international student, I sometimes need projects I can do remotely, but most postings don’t specify location.  
+- **Alternatives:** I ask friends or professors, but I only hear about local projects.  
+- **Solution:** An app with filters for location and remote work would help me find accessible opportunities.  
+
+---
+
+- **Problem:** As a student eager to gain portfolio-worthy experience, I get stuck in small, informal tasks that don’t really show my skills.  
+- **Alternatives:** I take whatever projects I hear about, but they don’t help me grow.  
+- **Solution:** An app highlighting structured projects with clear skill requirements would let me build a stronger portfolio.  
+
 
 # 4. Context canvas for the selected problem
 ![Context Canvas](https://github.com/user-attachments/assets/8b4c54d3-491e-4176-adcc-28e67e9e961c)
