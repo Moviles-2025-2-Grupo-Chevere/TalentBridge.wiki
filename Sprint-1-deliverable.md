@@ -1,6 +1,13 @@
 # Sprint 1 deliverable
 
 ### 1. Selected problem, solution, revenue model, and value proposal
+Problem: It is difficult for students to find work or projects to work in during the undergrad. Likewise, it is hard for professors and project leaders to find students that are willing to work in their projects and that have the necessary skills and experience.
+
+Solution: A mobile app in which students are able to show off their experience and skills, while browsing for projects that might be of their interest. By the same token, it is an app in which professors and project leaders are able to publish their project with the needed skills and browse the students to find a suitable candidate.
+
+Revenue Model: The app will remain free to ensure accessibility for both students and professors, while generating revenue through targeted ads and sponsorships from companies offering courses, internships, or tools relevant to students, as well as through voluntary donations from users and institutions who value the platform’s role in connecting talent with opportunities.
+
+Value proposal: Our mobile application connects undergraduate students with professors and project leaders by providing a dedicated space where students can showcase their skills and experience, while easily discovering projects that match their interests; at the same time, professors and project leaders can publish opportunities, specify required skills, and efficiently find motivated candidates, creating a win–win environment that fosters collaboration, practical learning, and academic growth.
 
 ### 2. Problem-Alternative-Solutions (12)
 
