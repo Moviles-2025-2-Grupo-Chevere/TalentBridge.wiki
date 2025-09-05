@@ -13,7 +13,7 @@
 1. (Type 2) What proportion of students check their notifications daily versus weekly?
 2. (Type 2) How many students haven’t logged into the app in the last 30 days, and what majors do they belong to?
 3. (Type 2) What is the average session length for first-time users versus returning users?
-4,  (Type 2) On average, how many days have passes since students last updated their portfolios in the app?
+4.  (Type 2) On average, how many days have passes since students last updated their portfolios in the app?
 
 ## Type 3 (3)
 
