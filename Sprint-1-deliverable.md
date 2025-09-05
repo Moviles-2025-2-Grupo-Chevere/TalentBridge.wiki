@@ -33,6 +33,10 @@
 1. (Type 5) What percentage of students experience loading times longer than 5 seconds when opening the dashboard?
 2. (Type 5) If we enable one-tap apply, do applications and matches increase without increasing errors or instability?
 
+### 7. Visualization Data Map
+
+![vis-data-map](https://github.com/user-attachments/assets/1a2a4996-3869-4a61-9aad-1a3adbe64f0e)
+
 
 ### 9. QS quality scenarios 
 
