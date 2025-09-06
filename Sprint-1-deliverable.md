@@ -528,5 +528,5 @@ Manuela Lizcano
 
 
 # Ethics video
-[Link to video](https://youtu.be/DYQvsEklPOo)
+[Link to video](https://youtu.be/Yc8Bn8D-5so)
 
