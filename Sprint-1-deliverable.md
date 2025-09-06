@@ -169,6 +169,209 @@ Value proposal: Our mobile application connects undergraduate students with prof
 
 ![vis-data-map](https://github.com/user-attachments/assets/1a2a4996-3869-4a61-9aad-1a3adbe64f0e)
 
+### 8. FS functional scenario
+
+### Functional Scenario 1: Register with gmail
+**Persona:** Sara, 19, first-year engineering student  
+**Goal:** Create an account with her gmail 
+**Execution Context:** iPhone 13, iOS 17, campus Wi-Fi, no session  
+
+**Flow:**  
+1. Sara taps **“Register with Gmail.”**  
+   → System shows registration form.  
+2. Sara enters her Gmail.  
+   → System validates format and domain.  
+3. Sara taps **“Sign up.”**  
+   → System sends confirmation email and logs her in.  
+
+---
+
+### Functional Scenario 2: Create and publish a student profile
+**Persona:** Sara, 19, engineering student  
+**Goal:** Showcase skills and experience  
+**Execution Context:** Android 12, dorm, logged in  
+
+**Flow:**  
+1. Sara goes to **“My Profile → Edit.”**  
+   → System shows profile form.  
+2. She selects skills and uploads her CV.  
+   → System saves entries.  
+3. She writes a short bio.  
+   → System validates text.  
+4. Sara taps **“Save Profile.”**  
+   → System makes her profile visible.  
+
+---
+
+### Functional Scenario 3: Search projects by skill
+**Persona:** Sara, 19  
+**Goal:** Find machine learning projects  
+**Execution Context:** iPhone 12, library, 4G  
+
+**Flow:**  
+1. Sara searches “Machine Learning.”  
+   → System returns matching projects.  
+2. She opens one project.  
+   → System loads full description.  
+3. Sara taps **“Save.”**  
+   → System stores the project in her list. 
+
+---
+
+### Functional Scenario 4: View students who marked project as Interested
+**Persona:** Omar Pérez, 26, PhD student  
+**Goal:** See students interested in his project  
+**Execution Context:** Galaxy S21, office, evening  
+
+**Flow:**  
+1. Omar opens his project dashboard.  
+   → System shows stats with interest count.  
+2. He taps **“Interested Students.”**  
+   → System displays student profiles.  
+3. Omar opens Sara’s profile.  
+   → System shows her details and CV.   
+
+---
+
+### Functional Scenario 5: Post a research project
+**Persona:** Omar Pérez, 26  
+**Goal:** Publish a project requiring coders  
+**Execution Context:** Laptop, web client, office  
+
+**Flow:**  
+1. Omar clicks **“Create Project.”**  
+   → System shows project form.  
+2. He fills in title, skills, and details.  
+   → System validates and saves info.  
+3. Omar taps **“Publish.”**  
+   → System makes project visible to students.  
+
+### Functional Scenario 6: Post a initiative project
+**Persona:** David Cuevas, 21  
+**Goal:** Publish a project requiring designers
+**Execution Context:** Laptop, web client, office  
+
+**Flow:**  
+1. David goes to his profile.  
+   → System shows his profiles and projects.  
+2. David clicks his initiative project.  
+   → System open the project page and check his role.  
+3. David clicks on **"Create new offer"**.
+   → System shows offer from.  
+2. He fills in title, skills, and details.  
+   → System validates and saves info.  
+3. David taps **“Publish.”**  
+   → System makes offer visible to students in the name initiative.  
+
+---
+
+### Functional Scenario 7: Share project via WhatsApp
+**Persona:** Omar Pérez, 26  
+**Goal:** Attract more applicants  
+**Execution Context:** Android 13, office Wi-Fi  
+
+**Flow:**  
+1. Omar taps **“Share → WhatsApp.”**  
+   → System opens WhatsApp intent with project link.  
+2. Omar sends link to contacts.  
+   → System logs the share event.  
+
+---
+
+### Functional Scenario 8: Edit and update project
+**Persona:** Omar Pérez, 26  
+**Goal:** Add new required skill to his project  
+**Execution Context:** Office, logged in  
+
+**Flow:**  
+1. Omar taps **“Edit Project.”**  
+   → System shows editable form.  
+2. He adds “Tableau” as a required skill.  
+   → System updates the project details.  
+
+---
+
+### Functional Scenario 9: Filter projects by compensation
+**Persona:** Sara, 19  
+**Goal:** Find only paid projects  
+**Execution Context:** iPhone 13, student dorm  
+
+**Flow:**  
+1. Sara applies filter **“Paid only.”**  
+   → System displays projects with compensation.  
+2. She opens one project.  
+   → System shows stipend details.  
+
+---
+
+### Functional Scenario 10: Browse remote projects
+**Persona:** David Cuevas, 21, international student  
+**Goal:** Find remote-only projects  
+**Execution Context:** MacBook, home Wi-Fi  
+
+**Flow:**  
+1. David applies filter **“Remote.”**  
+   → System displays remote projects.  
+2. David saves two of them as Interested.  
+   → System stores them in his list. 
+
+---
+
+### Functional Scenario 12: One-tap apply to project
+**Persona:** Sara, 19  
+**Goal:** Apply quickly to a project  
+**Execution Context:** iPhone 12, library  
+
+**Flow:**  
+1. Sara taps **“Apply Now.”**  
+   → System submits her application automatically.  
+2. System shows confirmation.  
+
+---
+
+### Functional Scenario 13: Take a photo as profile picture
+**Persona:** Sara, 19, engineering student  
+**Goal:** Add a profile picture using the phone’s camera  
+**Execution Context:** iPhone 13, iOS 17, dorm, logged in  
+
+**Flow:**  
+1. Sara goes to **“My Profile → Edit.”**  
+   → System shows profile editing options.  
+2. Sara taps **“Add Profile Picture.”**  
+   → System offers options: *Take Photo* or *Choose from Gallery.*  
+3. Sara selects **“Take Photo.”**  
+   → System opens the phone’s camera.  
+4. Sara takes a selfie and confirms.  
+   → System previews the picture and asks **“Save as Profile Photo?”**  
+5. Sara taps **“Save.”**  
+   → System uploads the photo and sets it as her profile picture.  
+
+---
+
+### Functional Scenario 14: Multiple device login
+**Persona:** Sara, 19  
+**Goal:** Use app on phone and tablet  
+**Execution Context:** iPhone + iPad, both logged in  
+
+**Flow:**  
+1. Sara logs in on her iPad while session active on iPhone.  
+   → System syncs state across devices.  
+2. System alerts: “Account active on 2 devices.”  
+
+---
+
+### Functional Scenario 15: App language change
+**Persona:** Sara, 19  
+**Goal:** Switch UI language  
+**Execution Context:** Pixel 7, OS set to English  
+
+**Flow:**  
+1. Sara changes device language.  
+   → System reloads UI in English.  
+2. System keeps her data unchanged.  
+
+---
+
 
 ### 9. QS quality scenarios 
 
