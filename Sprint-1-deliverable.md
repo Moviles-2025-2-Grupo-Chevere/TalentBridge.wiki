@@ -276,3 +276,81 @@ Value proposal: Our mobile application connects undergraduate students with prof
 | **App status and context** | A user opens the app on their phone and then on a tablet. |
 | **Changes in the context** | The system detects two active sessions with the same account. |
 | **System reaction** | The app synchronizes the state across devices and alerts the user. |
+
+
+# Team Members Contribution
+
+Throughout the Sprint and MicroSprints, the workload was equally distributed amongst the team members. We believe each member contributed an equally important and relevant part for this Sprint. Below you may find the exact contributions of each member:
+
+David Fuquen:
+- Sprint 1 - Points 2-5 (already done in other MS's) 
+- MS2 - Build the video of the solution prototype 
+- Sprint1 - ethical component
+- MS2 - Interview Summary 
+- MS2 - What-How-Why Method
+- MS3 - Description of the chosen solution
+- Sprint 1 - Point 1
+- MS4 - Do the 12 PAS
+- MS2 - Summarize Technical Features Brainstorm
+- MS2 - Interview
+
+Daniel Triviño:
+- MS2 - What-How-Why Method 
+- MS2 - Build the video of the solution prototype 
+- MS4 - Make Context Canva 
+- Sprint1 - ethical component
+- MS2 - Interview 
+- Sprint 1 - Complete revenue and value proposal 
+- MS4 - Do the business questions 
+- MS3 - Do 2 personas 
+- MS2 - Create one Journey Map 
+- MS2 - Interview Summary 
+
+Mariana Ortega:
+- MS2 - Build the video of the solution prototype
+- Sprint1 - ethical component 
+- Sprint 1 and MS4 Visualization data map 
+- MS2 - Script and make interviews 
+- MS2 - brainstorm process 
+- MS3 - empathy maps 
+- App report - App description and repo structure
+- MS3 - Do 2 empathy maps
+- Check that everything in MS2 is done
+
+Juan Diego Lozano:
+- MS2 - Make the interview
+- MS2 - Interview Summary 
+- MS2 - Identify 4 complete situations for the interview 
+- MS2 - Make one of the journey maps 
+- MS2 - Build the video of the solution prototype 
+- MS3 - Make one of the persona maps 
+- MS4 - Make Context Canva 
+- AppReport - Describe the app (functionalities, revenue model, downloads)
+- Sprint1 - ethical component 
+- Sprint1 - QS quality scenarios 
+
+Maria Paula Murillo:
+- MS2 - Build the video of the solution prototype 
+- Sprint1 - ethical component 
+- MS2 - Interviews 
+- MS2 - Interview Summary 
+- MS2 - What? Why? How? 
+- MS3 - Personas 
+- MS4 - Analytic Persona 
+- MS3 - Do 2 empathy maps
+- Check that everything in MS3 is done
+
+Manuela Lizcano
+- MS2 - Build the video of the solution prototype
+- Sprint1 - ethical component 
+- MS2 - Interview 
+- MS2 - Interview summary 
+- MS3 - Do 2 empathy maps 
+- Sprint 1 - Complete the business questions 
+- MS2 - Edit the video explaining the problem and proposed solution
+- MS3 - Do 2 empathy maps
+- Check that everything in MS4 is done
+
+
+
+
