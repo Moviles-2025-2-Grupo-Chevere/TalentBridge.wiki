@@ -245,7 +245,7 @@ Value proposal: Our mobile application connects undergraduate students with prof
    → System validates and saves info.  
 3. Omar taps **“Publish.”**  
    → System makes project visible to students.  
-
+---
 ### Functional Scenario 6: Post a initiative project
 **Persona:** David Cuevas, 21  
 **Goal:** Publish a project requiring designers
