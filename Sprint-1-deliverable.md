@@ -304,20 +304,7 @@ Value proposal: Our mobile application connects undergraduate students with prof
 
 ---
 
-### Functional Scenario 10: Browse remote projects
-**Persona:** David Cuevas, 21, international student  
-**Goal:** Find remote-only projects  
-**Execution Context:** MacBook, home Wi-Fi  
-
-**Flow:**  
-1. David applies filter **“Remote.”**  
-   → System displays remote projects.  
-2. David saves two of them as Interested.  
-   → System stores them in his list. 
-
----
-
-### Functional Scenario 12: One-tap apply to project
+### Functional Scenario 10: One-tap apply to project
 **Persona:** Sara, 19  
 **Goal:** Apply quickly to a project  
 **Execution Context:** iPhone 12, library  
@@ -329,7 +316,7 @@ Value proposal: Our mobile application connects undergraduate students with prof
 
 ---
 
-### Functional Scenario 13: Take a photo as profile picture
+### Functional Scenario 11: Take a photo as profile picture
 **Persona:** Sara, 19, engineering student  
 **Goal:** Add a profile picture using the phone’s camera  
 **Execution Context:** iPhone 13, iOS 17, dorm, logged in  
@@ -348,19 +335,7 @@ Value proposal: Our mobile application connects undergraduate students with prof
 
 ---
 
-### Functional Scenario 14: Multiple device login
-**Persona:** Sara, 19  
-**Goal:** Use app on phone and tablet  
-**Execution Context:** iPhone + iPad, both logged in  
-
-**Flow:**  
-1. Sara logs in on her iPad while session active on iPhone.  
-   → System syncs state across devices.  
-2. System alerts: “Account active on 2 devices.”  
-
----
-
-### Functional Scenario 15: App language change
+### Functional Scenario 12: App language change
 **Persona:** Sara, 19  
 **Goal:** Switch UI language  
 **Execution Context:** Pixel 7, OS set to English  
@@ -369,9 +344,6 @@ Value proposal: Our mobile application connects undergraduate students with prof
 1. Sara changes device language.  
    → System reloads UI in English.  
 2. System keeps her data unchanged.  
-
----
-
 
 ### 9. QS quality scenarios 
 
