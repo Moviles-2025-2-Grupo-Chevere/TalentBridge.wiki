@@ -352,5 +352,6 @@ Manuela Lizcano
 - Check that everything in MS4 is done
 
 
-
+# Ethics video
+[Link to video](https://youtu.be/aZ3zFnjl4sc)
 
