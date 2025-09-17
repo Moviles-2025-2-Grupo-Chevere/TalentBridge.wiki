@@ -57,7 +57,7 @@ f. 1 functionality that uses external services. (One functionality different for
 
 # Ethics component
 
-[Link to canva](url)
+[Link to canva](https://www.canva.com/design/DAGzMegUH8c/2IoPhs2m2Z5y3aVKSSQcDw/edit?utm_content=DAGzMegUH8c&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 [Link to Youtube Video](url)
 
