@@ -18,18 +18,19 @@
 
 |Platform|View|Responsible|
 |---|---|---|
-|Flutter|1|Mariana|
-|Flutter|2|Mariana|
-|Flutter|3|Mariana|
-|Flutter|4|Daniel|
-|Flutter|5|Daniel|
-|Flutter|6|David|
-|Flutter|7|David|
-|Flutter|8|David|
-|Flutter|9|David|
-|Flutter|10|Mariana|
-|Flutter|11|Daniel|
-|Flutter|12|Daniel|
+|Flutter|1 - login|Mariana|
+|Flutter|2 - sign in|Mariana|
+|Flutter|3 - sign in popup|Mariana|
+|Flutter|4 - student feed|Daniel|
+|Flutter|5 - leader feed|Daniel|
+|Flutter|6 - saved projects|David|
+|Flutter|7 - my profile|David|
+|Flutter|8 - someone else's profile|David|
+|Flutter|9 - initiative profile|David|
+|Flutter|10 - search|Mariana|
+|Flutter|11 - project detail|Daniel|
+|Flutter|12 - apply popup|Daniel|
+|Flutter|13 - credits|Mariana|
 |Kotlin|1||
 |Kotlin|2||
 |Kotlin|3||
