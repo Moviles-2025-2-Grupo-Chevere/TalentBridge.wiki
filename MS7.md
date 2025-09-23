@@ -19,23 +19,6 @@ group.
 ## Kotlin-native Views
 
 
-|Platform|View|Responsible|
-|---|---|---|
-|Kotlin|1|Juan Diego Lozano|
-|Kotlin|2|Juan Diego Lozano|
-|Kotlin|3|Juan Diego Lozano|
-|Kotlin|4|Maria Paula Murillo|
-|Kotlin|5|Maria Paula Murillo|
-|Kotlin|6|Maria Paula Murillo|
-|Kotlin|7|Manuela Lizcano|
-|Kotlin|8|Manuela Lizcano|
-|Kotlin|9|Manuela Lizcano|
-|Kotlin|10|Juan Diego Lozano|
-|Kotlin|11|Maria Paula Murillo|
-|Kotlin|12|Maria Paula Murrillo|
-|Kotlin|13|Manuela Lizcano|
-
-
 1. Login 
 <img width="252" height="527" alt="image" src="https://github.com/user-attachments/assets/a513da89-d142-47dd-a9a8-394b3039f744" />
 
@@ -92,21 +75,6 @@ group.
 
 ## Flutter-native Views
 
-|Platform|View|Responsible|
-|---|---|---|
-|Flutter|1 - login|Mariana|
-|Flutter|2 - sign in|Mariana|
-|Flutter|3 - sign in popup|Mariana|
-|Flutter|4 - student feed|Daniel|
-|Flutter|5 - leader feed|Daniel|
-|Flutter|6 - saved projects|David|
-|Flutter|7 - my profile|David|
-|Flutter|8 - someone else's profile|David|
-|Flutter|9 - initiative profile|David|
-|Flutter|10 - search|Mariana|
-|Flutter|11 - project detail|Daniel|
-|Flutter|12 - apply popup|Daniel|
-|Flutter|13 - credits|Mariana|
 
 1. Login 
 1. Sign in
