@@ -56,7 +56,7 @@ group.
 <img width="250" height="524" alt="image" src="https://github.com/user-attachments/assets/a0cc24bf-a587-4277-92f3-a7532269e350" />
 
 
-10. Search (needs adjustments in design)
+10. Search
 <img width="255" height="524" alt="image" src="https://github.com/user-attachments/assets/c9206564-300d-4728-94cb-f80801105ba5" />
 
 
@@ -77,12 +77,13 @@ group.
 
 
 1. Login 
-![0](https://github.com/user-attachments/assets/8404e785-8c54-4473-85ed-1251c5b728b7)
-![0](https://github.com/user-attachments/assets/e45a00c4-6c95-4f69-a538-e763d01bddcb)
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/8404e785-8c54-4473-85ed-1251c5b728b7" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/e45a00c4-6c95-4f69-a538-e763d01bddcb" />
+
 
 1. Sign up
-![0](https://github.com/user-attachments/assets/e90c1751-e3db-456e-88d5-41aa095634ab)
-![0](https://github.com/user-attachments/assets/b672ac14-1f97-49d0-a87d-7dab408b9288)
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/e90c1751-e3db-456e-88d5-41aa095634ab" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/b672ac14-1f97-49d0-a87d-7dab408b9288" />
 
 1. Sign in popup
 1. Student feed (explore projects)
@@ -94,33 +95,13 @@ group.
 
 1. An initiative / team / 's profile
 
-1. Search (needs adjustments in design) 
+1. Search 
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/2de57a2c-b438-4f34-8120-d31eb3f4d81c" />
 
-![0](https://github.com/user-attachments/assets/2de57a2c-b438-4f34-8120-d31eb3f4d81c)
 
 1. Project detail
 1. Apply popup
 1. Credits
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/51e1f850-f658-41ec-8571-096f76690ae3" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/5b8564ac-d300-4a75-b309-4c095a7d48f8" />
 
-![0](https://github.com/user-attachments/assets/51e1f850-f658-41ec-8571-096f76690ae3)
-![0](https://github.com/user-attachments/assets/5b8564ac-d300-4a75-b309-4c095a7d48f8)
-
-
-
-# MS7 views PLANNING -> ERASE WHEN DONDE ;)
-
-12 views kotlin - 12 views flutter
-
-1. Login 
-1. Sign in
-1. Sign in popup
-1. Student feed (explore projects)
-1. Leader projects feed
-1. Saved Projects
-1. My profile
-1. Someone else's profile
-1. An initiative / team / 's profile
-1. Search (needs adjustments in design)
-1. Project detail
-1. Apply popup
-1. Credits
