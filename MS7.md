@@ -108,31 +108,3 @@ group.
 1. Project detail
 1. Apply popup
 1. Credits
-
-|Platform|View|Responsible|
-|---|---|---|
-|Flutter|1 - login|Mariana|
-|Flutter|2 - sign in|Mariana|
-|Flutter|3 - sign in popup|Mariana|
-|Flutter|4 - student feed|Daniel|
-|Flutter|5 - leader feed|Daniel|
-|Flutter|6 - saved projects|David|
-|Flutter|7 - my profile|David|
-|Flutter|8 - someone else's profile|David|
-|Flutter|9 - initiative profile|David|
-|Flutter|10 - search|Mariana|
-|Flutter|11 - project detail|Daniel|
-|Flutter|12 - apply popup|Daniel|
-|Flutter|13 - credits|Mariana|
-|Kotlin|1||
-|Kotlin|2||
-|Kotlin|3||
-|Kotlin|4||
-|Kotlin|5||
-|Kotlin|6||
-|Kotlin|7||
-|Kotlin|8||
-|Kotlin|9||
-|Kotlin|10||
-|Kotlin|11||
-|Kotlin|12||
