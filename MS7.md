@@ -76,6 +76,11 @@ group.
 ## Flutter-native Views
 
 
+1. Main menu
+
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/68406e12-925f-430e-ba2f-810efe8e1f74" />
+
+
 1. Login 
 <img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/8404e785-8c54-4473-85ed-1251c5b728b7" />
 <img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/e45a00c4-6c95-4f69-a538-e763d01bddcb" />
@@ -87,7 +92,13 @@ group.
 
 1. Sign in popup
 1. Student feed (explore projects)
-1. Leader projects feed
+
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/87634b35-bd70-4226-b5dc-434b4d35de7f" />
+
+1. Leader Users feed
+
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/a4e08cd2-f279-44c7-bf42-1543309e7d48" />
+
 1. Saved Projects
 1. My profile
 1. Someone else's profile
@@ -99,8 +110,10 @@ group.
 <img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/2de57a2c-b438-4f34-8120-d31eb3f4d81c" />
 
 
-1. Project detail
-1. Apply popup
+1. Apply popup  
+
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/da5e22b2-9142-4792-8a95-4b72151233b0" />
+
 1. Credits
 <img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/51e1f850-f658-41ec-8571-096f76690ae3" />
 <img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/5b8564ac-d300-4a75-b309-4c095a7d48f8" />
