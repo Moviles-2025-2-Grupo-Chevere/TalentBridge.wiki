@@ -38,30 +38,54 @@ group.
 
 1. Login 
 <img width="252" height="527" alt="image" src="https://github.com/user-attachments/assets/a513da89-d142-47dd-a9a8-394b3039f744" />
-1. Sign in
+
+
+2. Sign in
 <img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/32e3eac1-365c-48f1-9f9f-71aa39c8137f" />
-1. Sign in popup
+
+
+3. Sign in popup
 <img width="252" height="528" alt="image" src="https://github.com/user-attachments/assets/41733489-92be-4cdb-96ae-bb4cfc78181e" />
-1. Student feed (explore projects)
+
+
+4. Student feed (explore projects)
 <img width="255" height="532" alt="image" src="https://github.com/user-attachments/assets/6045e5db-15f9-495c-8a57-dedba8273bb2" />
 <img width="254" height="528" alt="image" src="https://github.com/user-attachments/assets/18494562-3536-4fcd-b1bc-ac804a04a130" />
-1. Leader projects feed
+
+
+5. Leader projects feed
 <img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/c376fc21-a424-412b-87b0-09e6d03c0af8" />
-1. Saved Projects
+
+
+6. Saved Projects
 <img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/b6920707-bedc-415d-92cb-f5a54299a8de" />
-1. My profile
+
+
+7. My profile
 <img width="256" height="523" alt="image" src="https://github.com/user-attachments/assets/f66f8f86-73b6-4545-9eab-488de637d1a0" />
-1. Someone else's profile
+
+
+8. Someone else's profile
 <img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/4a4aed8b-5124-4e97-9502-d4670ae91945" />
-1. An initiative / team / 's profile
+
+
+9. An initiative / team / 's profile
 <img width="250" height="524" alt="image" src="https://github.com/user-attachments/assets/a0cc24bf-a587-4277-92f3-a7532269e350" />
-1. Search (needs adjustments in design)
+
+
+10. Search (needs adjustments in design)
 <img width="255" height="524" alt="image" src="https://github.com/user-attachments/assets/c9206564-300d-4728-94cb-f80801105ba5" />
-1. Project detail
+
+
+11. Project detail
 <img width="255" height="526" alt="image" src="https://github.com/user-attachments/assets/68db8557-fd1e-45bc-8746-419979b1ffc9" />
-1. Apply popup
+
+
+12. Apply popup
 <img width="253" height="525" alt="image" src="https://github.com/user-attachments/assets/fbe1ec31-cd00-4af0-9917-adbb4917dbfd" />
-1. Credits
+
+
+13. Credits
 <img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/0fe6fd26-4ad2-41bc-9e10-6122c0f26448" />
 
 
