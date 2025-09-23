@@ -90,6 +90,8 @@ group.
 1. Saved Projects
 1. My profile
 1. Someone else's profile
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/46b9a96b-14c2-4090-adca-e9dbbb9a4a5f" />
+
 1. An initiative / team / 's profile
 
 1. Search (needs adjustments in design) 
