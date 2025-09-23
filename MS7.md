@@ -93,6 +93,7 @@ group.
 1. An initiative / team / 's profile
 
 1. Search (needs adjustments in design) 
+
 ![0](https://github.com/user-attachments/assets/2de57a2c-b438-4f34-8120-d31eb3f4d81c)
 
 1. Project detail
