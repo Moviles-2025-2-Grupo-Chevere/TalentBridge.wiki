@@ -42,9 +42,40 @@ Note 2: “You have to do this in order to enable the presentation of the Viva-V
 * > Window: Last 7 days.
 * > Needs events: screen_view with durationMs (or derived from screen_enter/screen_leave).
 
+
+
+
+
 # Item 2
 **2. [Max 5 points] Analytics pipeline (AP).**
 Describe and deliver a diagram of your design of your analytics stack/pipeline. (This is evaluated in the Wiki)
+
+Our analytics stack is designed to collect, store, and analyze events from both mobile apps (Flutter & Kotlin) in order to answer the selected Business Questions.
+
+* Event collection:
+Both apps log events (login, session_start, session_end, screen_view, notification_open, portfolio_update) through a shared Event Logger module.
+Each event is enriched with uid (Firebase Auth), ts (server timestamp), appVersion, and optional metadata (screen, durationMs, device info).
+
+* Data storage:
+Events are written to Firestore (events collection). User profiles are maintained in Firestore users/{uid}, which store derived attributes like lastLoginAt and lastPortfolioUpdateAt. These denormalizations allow efficient queries without complex joins.
+
+* Processing & aggregation:
+Analysis scripts query Firestore (or optionally BigQuery if enabled in future sprints) to compute metrics: proportions, averages, distributions, and Pareto analysis. Events update user profile fields in real time (lastLoginAt, lastPortfolioUpdateAt) for easier aggregation.
+
+* Visualization:
+For this sprint, simple scripts (Python/Notebook) export charts and tables. In later sprints, we will connect Firebase Analytics + BigQuery + Looker Studio for automated dashboards.
+
+* Supporting tools:
+Firebase Performance Monitoring is enabled to capture screen timings, allowing us to extend the pipeline to performance-related BQs.
+
+
+
+
+
+
+
+
+
 
 # Item 3
 **3. [Max 15 points] Architectural design (AD).**
