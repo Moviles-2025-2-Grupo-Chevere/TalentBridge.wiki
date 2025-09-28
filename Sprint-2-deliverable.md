@@ -50,24 +50,64 @@ Note 2: “You have to do this in order to enable the presentation of the Viva-V
 **2. [Max 5 points] Analytics pipeline (AP).**
 Describe and deliver a diagram of your design of your analytics stack/pipeline. (This is evaluated in the Wiki)
 
-Our analytics stack is designed to collect, store, and analyze events from both mobile apps (Flutter & Kotlin) in order to answer the selected Business Questions.
+## Analytics Pipeline (AP)
 
-* Event collection:
-Both apps log events (login, session_start, session_end, screen_view, notification_open, portfolio_update) through a shared Event Logger module.
-Each event is enriched with uid (Firebase Auth), ts (server timestamp), appVersion, and optional metadata (screen, durationMs, device info).
+During Sprint 2, we designed our **Analytics Pipeline (AP)** to collect, store, and analyze app usage data from both **Flutter** and **Kotlin** apps. This design allows us to answer our selected **Business Questions (BQs)** while relying on external services like **Firestore** and **Firebase Performance**.  
 
-* Data storage:
-Events are written to Firestore (events collection). User profiles are maintained in Firestore users/{uid}, which store derived attributes like lastLoginAt and lastPortfolioUpdateAt. These denormalizations allow efficient queries without complex joins.
+The pipeline balances **simplicity** (easy to implement within a sprint) and **scalability** (it can grow into BigQuery + dashboards later).
 
-* Processing & aggregation:
-Analysis scripts query Firestore (or optionally BigQuery if enabled in future sprints) to compute metrics: proportions, averages, distributions, and Pareto analysis. Events update user profile fields in real time (lastLoginAt, lastPortfolioUpdateAt) for easier aggregation.
 
-* Visualization:
-For this sprint, simple scripts (Python/Notebook) export charts and tables. In later sprints, we will connect Firebase Analytics + BigQuery + Looker Studio for automated dashboards.
 
-* Supporting tools:
-Firebase Performance Monitoring is enabled to capture screen timings, allowing us to extend the pipeline to performance-related BQs.
+### Goal
+The goal of our pipeline is to:
+- Capture **reliable user and system events** in a structured way.
+- Link these events with the **Firebase Authentication `uid`** so that every metric can be tied back to a user’s profile without logging personal information.  
+- Store events in a **central repository (Firestore)** where they can be queried for metrics.  
+- Use these events to compute answers to the BQs and present them in **visualizations** (charts, tables) in our deliverables.
 
+This ensures that the data we collect is **actionable, consistent, and privacy-compliant**.
+
+
+### Identity & Privacy
+- Every event includes the **Firebase Auth `uid`** (unique user ID).  
+- We do **not log PII** like names or emails, ensuring compliance with good privacy practices.  
+- A separate `users/{uid}` document keeps academic-related fields (major, GPA, skills, etc.) that are necessary to answer some BQs.  
+
+(This separation allows us to answer questions like *“How many inactive students per major?”* without exposing sensitive info)
+
+
+### Event Taxonomy
+We defined a minimal but complete set of events to answer our BQs. Each has:
+- A **trigger** (when it fires).  
+- **Fields** (what data it logs).  
+- The **BQs** it supports.
+
+| Event               | When it fires | Key fields | Used by BQs |
+|---------------------|---------------|------------|-------------|
+| `login`             | On user sign-in | `device{model,os}`, `appVersion` | Inactive 30d |
+| `session_start`     | App foregrounds | `screen` (optional) | Avg session |
+| `session_end`       | App backgrounds | `screen` (optional) | Avg session |
+| `screen_view`       | When a screen is visible | `screen`, `durationMs` | Pareto 80% |
+| `notification_open` | Notifications opened | `source` | Daily vs Weekly |
+| `portfolio_update`  | Portfolio edited | `section` | Days since update |
+
+
+### Storage Model
+We store data in **Firestore**, which acts as our backend service and satisfies the requirement of using an **external service**.
+
+- **`events` collection**:  
+  - Each document = one event.  
+  - Example: `{ uid, eventName, timestamp, fields }`.  
+- **`users/{uid}` documents**:  
+  - Persistent fields like major, skills, lastLoginAt, lastPortfolioUpdateAt.  
+  - Updated whenever relevant events occur.  
+
+This dual model (raw events + derived fields) allows both **historical analysis** (all raw events) and **fast queries** (read `users/{uid}` directly).
+
+
+### Data Flow (Pipeline Diagram)
+
+<img width="1459" height="355" alt="analytics_pipeline_diagram" src="https://github.com/user-attachments/assets/6c928e42-d70e-4094-9de9-5efcaeff1c95" />
 
 
 
