@@ -160,10 +160,11 @@ d. 1 functionality that is considered smart features.
 
 ## e. Feature that enables authentication
 e. 1 functionality that allows users authentication.
+It is done by the authentication of the firebase Console. 
 
 ## f. Feature that uses external service
 f. 1 functionality that uses external services. (One functionality different form authentication should be connected to the backend)
-
+This doen bythe analytics pipeline, and how do we gte the data from it, with firebsa
 # Ethics component
 
 [Link to canva](https://www.canva.com/design/DAGzMegUH8c/2IoPhs2m2Z5y3aVKSSQcDw/edit?utm_content=DAGzMegUH8c&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
