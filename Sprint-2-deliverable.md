@@ -121,6 +121,89 @@ This dual model (raw events + derived fields) allows both **historical analysis*
 **3. [Max 15 points] Architectural design (AD).**
 You should provide a complete architecture design that shows us the Architecture design, architecture, and design patterns and tactics that you are going to use. To show these architecture design choices use as many diagrams as needed. Remember that all the artifacts should have a rationale that helps the reader understand the diagram. A diagram without rationale will not be valid. (This is evaluated in the Wiki)
 
+
+## Architecture Style
+
+We follow a **layered clean architecture** with **MVVM** as the main presentation pattern.  
+Both apps (Flutter & Kotlin) share the **same Firebase backend**, which provides Authentication, Firestore (storage), and Analytics/Performance.  
+
+To decouple UI from backend complexity, we use **Façade services** per platform, but both façades implement the **same API contract**.  
+
+
+## Design Patterns (Final Catalog)
+
+We implement **six design patterns** (one per teammate). Mariana owns the **Façade pattern** and implements it in both apps (Flutter & Kotlin), but it still counts as one pattern type.
+
+| Pattern | Implementation (Flutter) | Implementation (Kotlin) | How we implement | Why it’s necessary |
+|---|---|---|---|---|
+| **Façade (FirebaseService)** | `lib/services/firebase_service.dart` | `core/data/firebase/FirebaseService.kt` | Wrap Firebase Auth + Firestore calls (`signIn`, `signOut`, `logEvent`, `updateLastLogin`, etc.) | Hides SDK complexity; same API across apps; UI/ViewModels never touch SDKs directly. |
+| **MVVM** | `views/*` + `viewmodels/*` | `presentation/ui_screens/*` + `presentation/viewmodel/*` | ViewModels expose state; Views render it. | Separation of concerns; easier to test and debug. |
+| **Use Case (Interactor)** | `lib/domain/usecases/*` | `core/domain/usecases/*` | Each business rule = small class (e.g., `LoginUser`, `LoadProjects`). | Keeps ViewModels thin; makes business logic reusable. |
+| **Repository** | `lib/data/repositories/*` | `core/data/repositories/*` | Defines API to access Firestore data (`ProjectRepository`). | Stable boundary; can swap Firestore for mocks or cache later. |
+| **DTO / Mapper** | `lib/data/dto/*`, `lib/data/mappers/*` | `core/data/dto/*`, `core/data/mappers/*` | Convert Firestore docs → domain models. | Avoids leaking JSON/SDK types into UI. |
+| **Observer / DI** | `lib/services/event_logger.dart`, `lib/di/app_module.dart` | `core/analytics/EventLogger.kt`, `di/AppModule.kt` | Centralized logging of events; DI wires dependencies. | Guarantees telemetry consistency and testability. |
+
+
+
+## Rationale for Each Pattern
+
+- **Façade**: Without it, each app would have Firebase calls spread across UI/VMs. The façade centralizes access, ensures both apps log events the same way, and shields the rest of the code from SDK changes.  
+- **MVVM**: Needed to keep UI simple. Flutter uses `ValueNotifier/Provider`; Kotlin uses `StateFlow`. This gives predictable, lifecycle-safe state.  
+- **Use Cases**: If you let ViewModels hold business rules, they bloat quickly. Isolating rules (e.g., “login user”) means they can be reused or tested alone.  
+- **Repository**: Prevents coupling domain to Firestore. Right now it just forwards calls, but later it can add caching or multiple sources.  
+- **DTO/Mapper**: Firestore docs are just JSON. Mapping them ensures UI/Domain always deal with `Project`, not raw maps.  
+- **Observer/DI**: Event logger guarantees analytics consistency (`screen_view`, `notification_open`). DI wiring (Hilt in Kotlin, simple provider in Flutter) keeps dependencies swappable for testing.  
+
+
+## Minimal Folder Layout
+
+### Flutter
+
+* lib/
+* views/ # UI screens
+* viewmodels/ # MVVM state classes
+* domain/ # use cases, entities
+* data/ # repositories, dto, mappers
+* services/
+* firebase_service.dart # Façade
+* event_logger.dart # Observer
+* di/
+* app_module.dart # DI wiring
+
+
+### Kotlin
+* presentation/
+* ui_screens/
+* viewmodel/ # MVVM state classes
+* core/
+* domain/
+* usecases/
+* entities/
+* data/
+* firebase/
+* FirebaseService.kt # Façade
+* repositories/
+* dto/
+* mappers/
+* analytics/
+* EventLogger.kt # Observer
+* di/
+* AppModule.kt # DI wiring
+
+## Architecture Overview
+<img width="1280" height="1010" alt="architecture_overview (1)" src="https://github.com/user-attachments/assets/470233f7-6097-468b-a961-3184d50e0c22" /> 
+*Shows the layered architecture: Presentation → Domain → Data → Services → Backend.*
+
+
+## Dual Façades, One Backend
+<img width="1434" height="856" alt="dual_facades_backend" src="https://github.com/user-attachments/assets/10897c09-db6c-430d-974e-8877c022090e" />
+*Both apps (Flutter and Kotlin) expose their own Façade, but connect to the same Firebase backend.*
+
+## Pattern Responsibilities Across Layers
+<img width="1434" height="1010" alt="pattern_responsibilities" src="https://github.com/user-attachments/assets/d3d85878-30ea-433a-a8d0-5105ed36f2b9" />
+*Maps each design pattern to its layer and responsibility (Façade, MVVM, Use Cases, Repository, DTO/Mapper, Observer/DI).*
+
+
 # Item 4
 **4. [Max 0 points] List of implemented features (IF).**
 List all the features implemented in this sprint. (This is evaluated in the Wiki) Note 1: You have to do this in order to enable the presentation of the Viva-Voce.”
