@@ -136,8 +136,7 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 | Pattern | Implementation (Flutter) | Implementation (Kotlin) | How we implement | Why it’s necessary |
 |---|---|---|---|---|
-| **Façade (FirebaseService)** | `lib/services/firebase_service.dart` | `core/data/firebase/FirebaseService.kt` | Wrap Firebase Auth + Firestore calls (`signIn`, `signOut`, `logEvent`, `updateLastLogin`, etc.) | Hides SDK complexity; same API across apps; UI/ViewModels never touch SDKs directly. |
-| **MVVM** | `views/*` + `viewmodels/*` | `presentation/ui_screens/*` + `presentation/viewmodel/*` | ViewModels expose state; Views render it. | Separation of concerns; easier to test and debug. |
+| **Façade (FirebaseService)** | `lib/services/firebase_service.dart` (MARIANA) | `core/data/firebase/FirebaseService.kt` | Wrap Firebase Auth + Firestore calls (`signIn`, `signOut`, `logEvent`, `updateLastLogin`, etc.) | Hides SDK complexity; same API across apps; UI/ViewModels never touch SDKs directly. |
 | **Use Case (Interactor)** | `lib/domain/usecases/*` | `core/domain/usecases/*` | Each business rule = small class (e.g., `LoginUser`, `LoadProjects`). | Keeps ViewModels thin; makes business logic reusable. |
 | **Repository** | `lib/data/repositories/*` | `core/data/repositories/*` | Defines API to access Firestore data (`ProjectRepository`). | Stable boundary; can swap Firestore for mocks or cache later. |
 | **DTO / Mapper** | `lib/data/dto/*`, `lib/data/mappers/*` | `core/data/dto/*`, `core/data/mappers/*` | Convert Firestore docs → domain models. | Avoids leaking JSON/SDK types into UI. |
@@ -148,47 +147,11 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 ## Rationale for Each Pattern
 
 - **Façade**: Without it, each app would have Firebase calls spread across UI/VMs. The façade centralizes access, ensures both apps log events the same way, and shields the rest of the code from SDK changes.  
-- **MVVM**: Needed to keep UI simple. Flutter uses `ValueNotifier/Provider`; Kotlin uses `StateFlow`. This gives predictable, lifecycle-safe state.  
 - **Use Cases**: If you let ViewModels hold business rules, they bloat quickly. Isolating rules (e.g., “login user”) means they can be reused or tested alone.  
 - **Repository**: Prevents coupling domain to Firestore. Right now it just forwards calls, but later it can add caching or multiple sources.  
 - **DTO/Mapper**: Firestore docs are just JSON. Mapping them ensures UI/Domain always deal with `Project`, not raw maps.  
 - **Observer/DI**: Event logger guarantees analytics consistency (`screen_view`, `notification_open`). DI wiring (Hilt in Kotlin, simple provider in Flutter) keeps dependencies swappable for testing.  
 
-
-## Minimal Folder Layout
-
-### Flutter
-
-* lib/
-* views/ # UI screens
-* viewmodels/ # MVVM state classes
-* domain/ # use cases, entities
-* data/ # repositories, dto, mappers
-* services/
-* firebase_service.dart # Façade
-* event_logger.dart # Observer
-* di/
-* app_module.dart # DI wiring
-
-
-### Kotlin
-* presentation/
-* ui_screens/
-* viewmodel/ # MVVM state classes
-* core/
-* domain/
-* usecases/
-* entities/
-* data/
-* firebase/
-* FirebaseService.kt # Façade
-* repositories/
-* dto/
-* mappers/
-* analytics/
-* EventLogger.kt # Observer
-* di/
-* AppModule.kt # DI wiring
 
 ## Architecture Overview
 <img width="1280" height="1010" alt="architecture_overview (1)" src="https://github.com/user-attachments/assets/470233f7-6097-468b-a961-3184d50e0c22" /> 
@@ -208,22 +171,152 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 **4. [Max 0 points] List of implemented features (IF).**
 List all the features implemented in this sprint. (This is evaluated in the Wiki) Note 1: You have to do this in order to enable the presentation of the Viva-Voce.”
 
+
+
 # Item 5
 **5. [Max 10 points] Viva Voce – Part 1 (AP and BQ).**
 You should be able to justify and explain the implemented analytics pipeline and X business questions (BQ). (This is evaluated in the Viva-Voce) X = is equal to the number of members in the group. Each of you Should implement one BQ.
+(SAME AS ITEM 1 AND 2) 
+1. What proportion of students check their notifications daily versus weekly? (Type-2) (MARIANA)
+2. How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? (Type-2) (X)
+3. What is the average session length for first-time users versus returning users? (Type-2) (Y)
+4. On average, how many days have passed since students last updated their portfolios in the app? (Type-2) (Z)
+5. Which optional profile fields (LinkedIn link, GPA, skills tags) are left unfilled most often by students? (Type-3) (A)
+6. Which views of the mobile app represent 80% or more of the usage time weekly? (Type-3) (B)
+
 
 # Item 6
 **6. [Max 15 points] Viva Voce – Part 2 (AD implementation and Arguments).**
 Implement X architectural and design patterns in mobile applications. You should be able to justify your design choices by explaining the usage of styles and design patterns in the proposed solutions. (This is evaluated in the Viva-Voce)
 
-X = is equal to the number of members in the group. Each of you should
-implement at least one.
+* Facade Flutter: Mariana Ortega 
+* Facade Kotlin: 
+* Use Cases:   
+* Repository: 
+* DTO/Mapper:
+* Observer/DI: 
+
+
 
 # Item 7
 **7. [Max 15 points] Viva Voce – Part 3 (GUI).**
 Implement X views per platform (following your UI/UX approved designs). You must code them and be able to justify and explain them. (This is evaluated in the Viva-Voce)
 X = is equal to the number of members in the subgroup. Each of you should
 implement at least one view.
+
+## Kotlin-native Views
+
+
+1. Login 
+<img width="252" height="527" alt="image" src="https://github.com/user-attachments/assets/a513da89-d142-47dd-a9a8-394b3039f744" />
+
+
+2. Sign in
+<img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/32e3eac1-365c-48f1-9f9f-71aa39c8137f" />
+
+
+3. Sign in popup
+<img width="252" height="528" alt="image" src="https://github.com/user-attachments/assets/41733489-92be-4cdb-96ae-bb4cfc78181e" />
+
+
+4. Student feed (explore projects)
+<img width="255" height="532" alt="image" src="https://github.com/user-attachments/assets/6045e5db-15f9-495c-8a57-dedba8273bb2" />
+<img width="254" height="528" alt="image" src="https://github.com/user-attachments/assets/18494562-3536-4fcd-b1bc-ac804a04a130" />
+
+
+5. Leader projects feed
+<img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/c376fc21-a424-412b-87b0-09e6d03c0af8" />
+
+
+6. Saved Projects
+<img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/b6920707-bedc-415d-92cb-f5a54299a8de" />
+
+
+7. My profile
+<img width="256" height="523" alt="image" src="https://github.com/user-attachments/assets/f66f8f86-73b6-4545-9eab-488de637d1a0" />
+
+
+8. Someone else's profile
+<img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/4a4aed8b-5124-4e97-9502-d4670ae91945" />
+
+
+9. An initiative / team / 's profile
+<img width="250" height="524" alt="image" src="https://github.com/user-attachments/assets/a0cc24bf-a587-4277-92f3-a7532269e350" />
+
+
+10. Search
+<img width="255" height="524" alt="image" src="https://github.com/user-attachments/assets/c9206564-300d-4728-94cb-f80801105ba5" />
+
+
+11. Project detail
+<img width="255" height="526" alt="image" src="https://github.com/user-attachments/assets/68db8557-fd1e-45bc-8746-419979b1ffc9" />
+
+
+12. Apply popup
+<img width="253" height="525" alt="image" src="https://github.com/user-attachments/assets/fbe1ec31-cd00-4af0-9917-adbb4917dbfd" />
+
+
+13. Credits
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/0fe6fd26-4ad2-41bc-9e10-6122c0f26448" />
+
+
+
+## Flutter-native Views
+
+
+1. Main menu
+
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/68406e12-925f-430e-ba2f-810efe8e1f74" />
+
+
+2. Login 
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/8404e785-8c54-4473-85ed-1251c5b728b7" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/e45a00c4-6c95-4f69-a538-e763d01bddcb" />
+
+
+3. Sign up
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/e90c1751-e3db-456e-88d5-41aa095634ab" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/b672ac14-1f97-49d0-a87d-7dab408b9288" />
+
+
+4. Student feed (explore projects)
+
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/87634b35-bd70-4226-b5dc-434b4d35de7f" />
+
+5. Leader Users feed
+
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/a4e08cd2-f279-44c7-bf42-1543309e7d48" />
+
+6. Saved Projects
+<img width="252" height="529" alt="SavedProject" src="https://github.com/user-attachments/assets/d19fbf0c-91e8-44a0-9ca5-8299502e569b" />
+
+
+7. My profile
+<img width="252" height="529" alt="myprofile1" src="https://github.com/user-attachments/assets/cd4dc0bb-e48b-4902-a3dc-bf8ebd8b4b8f" />
+<img width="252" height="529" alt="my_profile2" src="https://github.com/user-attachments/assets/7c5ef29a-d902-4e31-b281-bbd7a17de421" />
+
+
+
+8. Someone else's profile
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/46b9a96b-14c2-4090-adca-e9dbbb9a4a5f" />
+
+9. An initiative / team / 's profile
+<img width="252" height="529" alt="org_profile1" src="https://github.com/user-attachments/assets/3b4acf56-f486-4436-8a34-cdaaa87df3e2" />
+<img width="252" height="529" alt="org_profile2" src="https://github.com/user-attachments/assets/5463096a-b2a9-4e21-9f91-04cf89ba6384" />
+
+
+10. Search 
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/2de57a2c-b438-4f34-8120-d31eb3f4d81c" />
+
+
+11. Apply popup  
+
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/da5e22b2-9142-4792-8a95-4b72151233b0" />
+
+12. Credits
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/51e1f850-f658-41ec-8571-096f76690ae3" />
+<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/5b8564ac-d300-4a75-b309-4c095a7d48f8" />
+
 
 # Item 8
 **8. [Max 35 points] Viva Voce – Part4 (IF).**
@@ -232,7 +325,7 @@ You must be able to present and justify all the implemented features. (This is e
 ## a. Feature with sensor
 a. 1 functionality that uses at least one sensor in the phone.
 
-## b. Feature with type 2 question
+## b. Feature with type 2 question 
 b. 1 functionality that answers type 2 questions.
 
 ## c. Context aware feature
@@ -241,11 +334,11 @@ c. 1 functionality that is context aware.
 ## d. Smart Feature
 d. 1 functionality that is considered smart features.
 
-## e. Feature that enables authentication
+## e. Feature that enables authentication (MARIANA AND X) 
 e. 1 functionality that allows users authentication.
 It is done by the authentication of the firebase Console. 
 
-## f. Feature that uses external service
+## f. Feature that uses external service (MARIANA) (FIRESTORE)
 f. 1 functionality that uses external services. (One functionality different form authentication should be connected to the backend)
 This doen bythe analytics pipeline, and how do we gte the data from it, with firebsa
 # Ethics component
