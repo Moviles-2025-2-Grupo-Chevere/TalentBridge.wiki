@@ -154,7 +154,8 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 
 ## Architecture Overview
-<img width="1200" height="800" alt="architecture_overview_no_vm" src="https://github.com/user-attachments/assets/eaa502d6-6cc2-4f45-9015-f064f23271f0" />
+<img width="1200" height="800" alt="architecture_overview (2)" src="https://github.com/user-attachments/assets/353d35e0-80f3-4a1c-a967-ebdb98c340e2" />
+
 
 
 
@@ -163,8 +164,9 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 *Both apps (Flutter and Kotlin) expose their own Façade, but connect to the same Firebase backend.*
 
 ## Pattern Responsibilities Across Layers
-<img width="1200" height="800" alt="pattern_responsibilities_no_vm" src="https://github.com/user-attachments/assets/ac0a778c-322f-4349-9bce-ea3c9c5c1155" />
-*Maps each design pattern to its layer and responsibility (Façade, MVVM, Use Cases, Repository, DTO/Mapper, Observer/DI).*
+<img width="1200" height="800" alt="pattern_responsibilities (1)" src="https://github.com/user-attachments/assets/3d424c3f-650a-4f88-a260-de4a97d9cbeb" />
+
+*Maps each design pattern to its layer and responsibility (Façade, Use Cases, Repository, DTO/Mapper, Observer/DI).*
 
 
 # Item 4
