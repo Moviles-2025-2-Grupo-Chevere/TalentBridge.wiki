@@ -179,11 +179,11 @@ List all the features implemented in this sprint. (This is evaluated in the Wiki
 You should be able to justify and explain the implemented analytics pipeline and X business questions (BQ). (This is evaluated in the Viva-Voce) X = is equal to the number of members in the group. Each of you Should implement one BQ.
 (SAME AS ITEM 1 AND 2) 
 1. What proportion of students check their notifications daily versus weekly? (Type-2) (MARIANA)
-2. How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? (Type-2) (X)
-3. What is the average session length for first-time users versus returning users? (Type-2) (Y)
+2. How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? (Type-2) (Maria Paula)
+3. What is the average session length for first-time users versus returning users? (Type-2) (Manuela)
 4. On average, how many days have passed since students last updated their portfolios in the app? (Type-2) (Z)
 5. Which optional profile fields (LinkedIn link, GPA, skills tags) are left unfilled most often by students? (Type-3) (A)
-6. Which views of the mobile app represent 80% or more of the usage time weekly? (Type-3) (B)
+6. Which views of the mobile app represent 80% or more of the usage time weekly? (Type-3) (Juan Diego)
 
 
 # Item 6
