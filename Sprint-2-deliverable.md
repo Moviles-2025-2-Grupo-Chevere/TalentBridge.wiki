@@ -149,6 +149,7 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 - **Repository**: Prevents coupling domain to Firestore. Right now it just forwards calls, but later it can add caching or multiple sources.  
 - **DTO/Mapper**: Firestore docs are just JSON. Mapping them ensures UI/Domain always deal with `Project`, not raw maps.  
 - **Observer/DI**: Event logger guarantees analytics consistency (`screen_view`, `notification_open`). DI wiring (Hilt in Kotlin, simple provider in Flutter) keeps dependencies swappable for testing.  
+- **Singleton**: Certain pieces of state or configuration (e.g., the current sessionId or analytics schema version) must be unique and globally accessible across the app. Using a Singleton ensures there is only one consistent source of truth, simplifies access without complex wiring, and avoids inconsistencies that could arise if multiple instances were created.
 
 
 ## Architecture Overview
