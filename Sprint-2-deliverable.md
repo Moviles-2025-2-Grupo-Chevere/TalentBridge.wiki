@@ -142,8 +142,7 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 | **DTO / Mapper** | `lib/data/dto/*`, `lib/data/mappers/*` | `core/data/dto/*`, `core/data/mappers/*` | Convert Firestore docs → domain models. | Avoids leaking JSON/SDK types into UI. |
 | **Observer / DI** | `lib/services/event_logger.dart`, `lib/di/app_module.dart` | `core/analytics/EventLogger.kt`, `di/AppModule.kt` | Centralized logging of events; DI wires dependencies. | Guarantees telemetry consistency and testability. |
 
-
-
+| Singleton | lib/common/session_manager.dart, lib/common/analytics_config.dart | core/common/SessionManager.kt, core/common/AnalyticsConfig.kt | Implemented as Kotlin object to expose a single global instance (e.g., SessionManager to manage the current session ID, AnalyticsConfig for schema and app version). | Provides a simple way to keep shared state/configuration consistent across the app without extra wiring. Ensures only one active session and centralizes configuration. |
 ## Rationale for Each Pattern
 
 - **Façade**: Without it, each app would have Firebase calls spread across UI/VMs. The façade centralizes access, ensures both apps log events the same way, and shields the rest of the code from SDK changes.  
