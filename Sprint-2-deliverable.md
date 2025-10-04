@@ -4,43 +4,42 @@ List all the business questions that you will implement, in this sprint, with th
 Note 1: “If you received some feedback about it and you had to change some questions, please leave a comment about it.”
 Note 2: “You have to do this in order to enable the presentation of the Viva-Voce.”
 
-1. What proportion of students check their notifications daily versus weekly? (Type-2) (MARIANA)
-* > Metric: # users who opened notifications ≥ 1 time on a given day ÷ total users who opened notifications that week. Complement = users who only opened notifications weekly.
-* > Window: Last 7 days.
-* > Needs events: notification_open.
+1. TODO
+- Metric: 
+- Window: 
+- Needs events: 
+
+
+2. How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? (Type-2) (MARIANA) -> Everytime a user signs into the app, an event is stored in firebase with the used id and the timestamp. The procedure is done similarly when logged in, so we have the information of which user logged at what time. Hence, we are able to see when each user signed up and logged in. 
+- Metric: Count of users with now - lastLoginAt > 30 days, grouped by major.
+- Window: Rolling 30 days.
+- Needs events/data: login event (or maintain users.lastLoginAt). User profile with major.
 
 
 
-2. How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? (Type-2)
-* > Metric: Count of users with now - lastLoginAt > 30 days, grouped by major.
-* > Window: Rolling 30 days.
-* > Needs events/data: login event (or maintain users.lastLoginAt). User profile with major.
+3. What is the average session length for first-time users versus returning users? (Type-2) -> By using a LogOut button, we are able to disconnect from firebase and send an event with a timestamp indicating the closing time for the user. As stated before, we already have the login timestamp for the user, so the session length time is simply the substracion between the closing time and logging time. 
+- Metric: Mean duration of (session_end - session_start) for each cohort.
+- Window: Last 14 days.
+- Needs events: session_start, session_end (or pair of app_foreground/app_background), User cohort flag (first-time vs returning).
 
 
 
-3. What is the average session length for first-time users versus returning users? (Type-2)
-* > Metric: Mean duration of (session_end - session_start) for each cohort.
-* > Window: Last 14 days.
-* > Needs events: session_start, session_end (or pair of app_foreground/app_background), User cohort flag (first-time vs returning).
+4. On average, how many days have passed since students last updated their portfolios in the app? (Type-2) -> Anytime a user changes or updates its portfolio, its information in the firebase will be changed: the url or string in the `portfolio` field will be updated as well as the `lastPortfolioUpdateAt` with the timestamp of said change. 
+- Metric: Average of now - lastPortfolioUpdateAt per user.
+- Window: Last 30 days.
+- Needs events/data: portfolio_update event (or maintain users.lastPortfolioUpdateAt).
 
 
-
-4. On average, how many days have passed since students last updated their portfolios in the app? (Type-2)
-* > Metric: Average of now - lastPortfolioUpdateAt per user.
-* > Window: Last 30 days.
-* > Needs events/data: portfolio_update event (or maintain users.lastPortfolioUpdateAt).
-
-
-5. Which optional profile fields (LinkedIn link, GPA, skills tags) are left unfilled most often by students? (Type-3)
-* > Metric: % of users with empty fields: linkedinUrl, gpa, or skills (each reported separately).
-* > Window: Snapshot (updated weekly).
-* > Needs data: Read from users/{uid}; no extra event if already persisted.
+5. Which optional profile fields (LinkedIn link, GPA, skills tags) are left unfilled most often by students? (Type-3) -> By viewing the current user information in the firebase, we are able to filter out the profile fields that are left out the most. 
+- Metric: % of users with empty fields: linkedinUrl, gpa, or skills (each reported separately).
+- Window: Snapshot (updated weekly).
+- Needs data: Read from users/{uid}; no extra event if already persisted.
 
 
-6. Which views of the mobile app represent 80% or more of the usage time weekly? (Type-3)
-* > Metric:Sum of durationMs per screen, sorted descending; compute cumulative % until reaching ≥ 80%.
-* > Window: Last 7 days.
-* > Needs events: screen_view with durationMs (or derived from screen_enter/screen_leave).
+6. TODO
+- Metric:
+- Window: 
+- Needs events: 
 
 
 
