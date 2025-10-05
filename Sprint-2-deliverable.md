@@ -105,7 +105,7 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 | Pattern | Implementation (Flutter) | Implementation (Kotlin) | How we implement | Why it’s necessary |
 |---|---|---|---|---|
 | **Façade (FirebaseService)** | `lib/services/firebase_service.dart` (MARIANA) | `core/data/firebase/FirebaseService.kt` | Wrap Firebase Auth + Firestore calls (`signIn`, `signOut`, `logEvent`, `updateLastLogin`, etc.) | Hides SDK complexity; same API across apps; UI/ViewModels never touch SDKs directly. |
-| **Use Case (Interactor) (Juan Diego) ** | `lib/domain/usecases/*` | `core/domain/usecases/*` | Each business rule = small class (e.g., `LoginUser`, `LoadProjects`). | Keeps ViewModels thin; makes business logic reusable. |
+| **Use Case (Interactor) (Juan Diego)** | `lib/domain/usecases/*` | `core/domain/usecases/*` | Each business rule = small class (e.g., `LoginUser`, `LoadProjects`). | Keeps ViewModels thin; makes business logic reusable. |
 | **Repository** | `lib/data/repositories/*` | `core/data/repositories/*` | Defines API to access Firestore data (`ProjectRepository`). | Stable boundary; can swap Firestore for mocks or cache later. |
 | **DTO / Mapper (Manuela) ** | `lib/data/dto/*`, `lib/data/mappers/*` | `core/data/dto/*`, `core/data/mappers/*` | Convert Firestore docs → domain models. | Avoids leaking JSON/SDK types into UI. |
 | **Observer / DI** | `lib/services/event_logger.dart`, `lib/di/app_module.dart` | `core/analytics/EventLogger.kt`, `di/AppModule.kt` | Centralized logging of events; DI wires dependencies. | Guarantees telemetry consistency and testability. |
