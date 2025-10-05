@@ -4,42 +4,15 @@ List all the business questions that you will implement, in this sprint, with th
 Note 1: “If you received some feedback about it and you had to change some questions, please leave a comment about it.”
 Note 2: “You have to do this in order to enable the presentation of the Viva-Voce.”
 
-1. TODO
-- Metric: 
-- Window: 
-- Needs events: 
+| No. | Business Question | Type | Rationale | View Implemented In |
+|-----|--------------------|------|------------|----------------------|
+| 1 | **TODO** | – | **Metric:**  <br>**Window:**  <br>**Needs events:**  | – |
+| 2 | How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? | Type-2 | Every time a user signs into the app, an event is stored in Firebase with the user ID and timestamp. By analyzing these login events, we can identify users who haven’t been active in the last 30 days and group them by their major. This is important because it helps us understand which academic groups are becoming less engaged with the platform, allowing us to design targeted communication or reactivation strategies. <br><br> **Metric:** Count of users with `now - lastLoginAt > 30 days`, grouped by major. <br> **Window:** Rolling 30 days. <br> **Needs events/data:** login event (or maintain `users.lastLoginAt`), user profile with major. | Analytics Dashboard |
+| 3 | What is the average session length for first-time users versus returning users? | Type-2 | Using login and logout timestamps (stored in Firebase), we can calculate each user’s session length and segment them into cohorts (first-time vs returning). This question is important because understanding session duration by cohort helps us evaluate the quality of user experience and engagement. If first-time users have short sessions, it may indicate usability issues or weak onboarding. <br><br> **Metric:** Mean duration of `(session_end - session_start)` for each cohort. <br> **Window:** Last 14 days. <br> **Needs events:** `session_start`, `session_end` (or app_foreground/app_background), user cohort flag (first-time vs returning). | Analytics Dashboard |
+| 4 | On average, how many days have passed since students last updated their portfolios in the app? | Type-2 | Each time a user updates their portfolio, Firebase records the update time (`lastPortfolioUpdateAt`). Measuring the average time since the last update allows us to gauge how actively students maintain their professional profiles. This is important because frequent portfolio updates indicate strong engagement and app value perception, while long inactivity may signal disinterest or poor feature visibility. <br><br> **Metric:** Average of `now - lastPortfolioUpdateAt` per user. <br> **Window:** Last 30 days. <br> **Needs events/data:** `portfolio_update` event (or maintain `users.lastPortfolioUpdateAt`). | Profile / Portfolio View |
+| 5 | Which optional profile fields (LinkedIn link, GPA, skills tags) are left unfilled most often by students? | Type-3 | By analyzing user profile data in Firebase, we can detect which optional fields are most frequently left empty. This question is important because it highlights which parts of the user profile may be confusing, undervalued, or not visible enough to users. These insights can guide improvements in onboarding flows, UI design, and user education. <br><br> **Metric:** % of users with empty fields: `linkedinUrl`, `gpa`, or `skills` (each reported separately). <br> **Window:** Snapshot (updated weekly). <br> **Needs data:** Read from `users/{uid}`; no extra event needed if persisted. | Analytics Dashboard |
+| 6 | **TODO** | – | **Metric:**  <br> **Window:**  <br> **Needs events:**  | – |
 
-
-2. How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? (Type-2) (MARIANA) -> Everytime a user signs into the app, an event is stored in firebase with the used id and the timestamp. The procedure is done similarly when logged in, so we have the information of which user logged at what time. Hence, we are able to see when each user signed up and logged in. 
-- Metric: Count of users with now - lastLoginAt > 30 days, grouped by major.
-- Window: Rolling 30 days.
-- Needs events/data: login event (or maintain users.lastLoginAt). User profile with major.
-
-
-
-3. What is the average session length for first-time users versus returning users? (Type-2) -> By using a LogOut button, we are able to disconnect from firebase and send an event with a timestamp indicating the closing time for the user. As stated before, we already have the login timestamp for the user, so the session length time is simply the substracion between the closing time and logging time. 
-- Metric: Mean duration of (session_end - session_start) for each cohort.
-- Window: Last 14 days.
-- Needs events: session_start, session_end (or pair of app_foreground/app_background), User cohort flag (first-time vs returning).
-
-
-
-4. On average, how many days have passed since students last updated their portfolios in the app? (Type-2) -> Anytime a user changes or updates its portfolio, its information in the firebase will be changed: the url or string in the `portfolio` field will be updated as well as the `lastPortfolioUpdateAt` with the timestamp of said change. 
-- Metric: Average of now - lastPortfolioUpdateAt per user.
-- Window: Last 30 days.
-- Needs events/data: portfolio_update event (or maintain users.lastPortfolioUpdateAt).
-
-
-5. Which optional profile fields (LinkedIn link, GPA, skills tags) are left unfilled most often by students? (Type-3) -> By viewing the current user information in the firebase, we are able to filter out the profile fields that are left out the most. 
-- Metric: % of users with empty fields: linkedinUrl, gpa, or skills (each reported separately).
-- Window: Snapshot (updated weekly).
-- Needs data: Read from users/{uid}; no extra event if already persisted.
-
-
-6. TODO
-- Metric:
-- Window: 
-- Needs events: 
 
 
 
@@ -51,7 +24,7 @@ Describe and deliver a diagram of your design of your analytics stack/pipeline. 
 
 ## Analytics Pipeline (AP)
 
-During Sprint 2, we designed our **Analytics Pipeline (AP)** to collect, store, and analyze app usage data from both **Flutter** and **Kotlin** apps. This design allows us to answer our selected **Business Questions (BQs)** while relying on external services like **Firestore** and **Firebase Performance**.  
+During Sprint 2, we designed our **Analytics Pipeline (AP)** to collect, store, and analyze app usage data from both **Flutter** and **Kotlin** apps. This design allows us to answer our selected **Business Questions (BQs)** while relying on external services. In particular, we used Google's Firebase. More specifically, **Firestore** and **Firebase Analytics**.  
 
 The pipeline balances **simplicity** (easy to implement within a sprint) and **scalability** (it can grow into BigQuery + dashboards later).
 
@@ -103,11 +76,12 @@ We store data in **Firestore**, which acts as our backend service and satisfies 
 
 This dual model (raw events + derived fields) allows both **historical analysis** (all raw events) and **fast queries** (read `users/{uid}` directly).
 
+### Visualization
+We enabled the use of Firebase Analytics so that previously defined events could be easily seen in Firebase's built-in Dashboards and live visualizations. Apart from this, the informations stored in the Firestore allows us to create personalized visualizations. 
 
 ### Data Flow (Pipeline Diagram)
 
-<img width="1459" height="355" alt="analytics_pipeline_diagram" src="https://github.com/user-attachments/assets/6c928e42-d70e-4094-9de9-5efcaeff1c95" />
-
+<img width="1459" height="355" alt="analytics_pipeline_diagram" src="https://github.com/user-attachments/assets/a384db5e-8caf-4b5c-afd2-4a797e3107bb" />
 
 
 
@@ -527,6 +501,6 @@ This allows the system to maintain consistent user data, support event tracking,
 
 [Link to canva](https://www.canva.com/design/DAGzMegUH8c/2IoPhs2m2Z5y3aVKSSQcDw/edit?utm_content=DAGzMegUH8c&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
-[Link to Youtube Video](url)
+[Link to Youtube Video](https://youtu.be/LdC0ncQuI_E?si=wlC80MofZtxUi_FS)
 
 # Evidence of agile workflow and gitflow (repository tools)
