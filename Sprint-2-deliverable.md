@@ -217,7 +217,8 @@ implement at least one view.
 You must be able to present and justify all the implemented features. (This is evaluated in the Viva-Voce) You should at least implement per platform:
 
 ## a. Feature with sensor
-a. 1 functionality that uses at least one sensor in the phone.
+
+We implement the use of the camera
 
 ## b. Feature with type 2 question  
 b. 1 functionality that answers type 2 questions.
