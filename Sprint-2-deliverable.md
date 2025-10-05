@@ -145,6 +145,15 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 **4. [Max 0 points] List of implemented features (IF).**
 List all the features implemented in this sprint. (This is evaluated in the Wiki) Note 1: You have to do this in order to enable the presentation of the Viva-Voce.”
 
+1. Functionality that uses at least one sensor in the phone -> In the `My Profile`view, the user is able to add a picture by using the phone's camera.
+2. Functionality that answers type 2 questions -> When signing up and logging in, the timestamp of each action is uploaded to the Firebase services. With that, we are able to see "How many students haven’t logged into the app in the last 30 days, and what majors do they belong to?".
+3. Functionality that is context aware -> Whenever the phone loses internet connection, a layout appears so that the user is aware no information will be stored unless he reconnects back to the network. 
+4. Functionality that is considered smart features -> TODO
+5. Functionality that allows users authentication -> Authentication is achieved using Firebase Authentication. 
+6. Functionality that uses external services. (One functionality different form authentication should be connected to the backend) -> TODO
+
+
+
 
 
 # Item 5
