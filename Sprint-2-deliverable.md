@@ -135,6 +135,29 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 *Maps each design pattern to its layer and responsibility (Façade, Use Cases, Repository, DTO/Mapper, Observer/DI).*
 
+### Diagrmas:
+
+### Use Case (Interactor) in kotlin App:
+
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/07f5efe1-6005-43f7-9775-2468ce262aff" />
+
+## What we use Use Cases for
+
+* GetProfileUseCase — fetch the current user profile.
+* UpdateProfileUseCase — validate & persist profile edits.
+* UploadAvatarUseCase — upload a local image and return a public URL.
+
+## Flow (top-down)
+
+`StudentProfileScreen` (UI) → `ProfileViewModel` → **UseCase** → `ProfileRepository` (domain interface) → data source (Fake or Firebase).
+
+## Why this matters
+
+* **Separation of concerns:** UI doesn’t know about Firebase/Storage.
+* **Testable & reusable:** business rules live in small, single-purpose classes.
+* **Thin ViewModels:** they orchestrate calls and expose `ProfileUiState`.
+* **Swappable data sources:** repository impl can be Fake or Firebase with no UI change.
+
 
 # Item 4
 **4. [Max 0 points] List of implemented features (IF).**
