@@ -95,6 +95,8 @@ You should provide a complete architecture design that shows us the Architecture
 We follow a **layered clean architecture** with **MVVM** as the main presentation pattern.  
 Both apps (Flutter & Kotlin) share the **same Firebase backend**, which provides Authentication, Firestore (storage), and Analytics/Performance.  
 
+![arquitectura](https://github.com/user-attachments/assets/f76a0a38-a06f-4630-8705-6b0b22010b3f)
+
 To decouple UI from backend complexity, we use **Façade services** per platform, but both façades implement the **same API contract**.  
 
 
@@ -107,9 +109,9 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 | **Façade (FirebaseService)** | `lib/services/firebase_service.dart` (MARIANA) | `core/data/firebase/FirebaseService.kt` | Wrap Firebase Auth + Firestore calls (`signIn`, `signOut`, `logEvent`, `updateLastLogin`, etc.) | Hides SDK complexity; same API across apps; UI/ViewModels never touch SDKs directly. |
 | **Use Case (Interactor)** | `lib/domain/usecases/*` | `core/domain/usecases/*` | Each business rule = small class (e.g., `LoginUser`, `LoadProjects`). | Keeps ViewModels thin; makes business logic reusable. |
 | **Repository** | `lib/data/repositories/*` | `core/data/repositories/*` | Defines API to access Firestore data (`ProjectRepository`). | Stable boundary; can swap Firestore for mocks or cache later. |
-| **DTO / Mapper (Manuela) ** | `lib/data/dto/*`, `lib/data/mappers/*` | `core/data/dto/*`, `core/data/mappers/*` | Convert Firestore docs → domain models. | Avoids leaking JSON/SDK types into UI. |
+| **DTO / Mapper ** | `lib/data/dto/*`, `lib/data/mappers/*` | `core/data/dto/*`, `core/data/mappers/*` | Convert Firestore docs → domain models. | Avoids leaking JSON/SDK types into UI. |
 | **Observer / DI (Juan Diego)** | `lib/services/event_logger.dart`, `lib/di/app_module.dart` | `core/analytics/EventLogger.kt`, `di/AppModule.kt` | Centralized logging of events; DI wires dependencies. | Guarantees telemetry consistency and testability. |
-| Singleton (Maria Paula) | lib/common/session_manager.dart, lib/common/analytics_config.dart | core/common/SessionManager.kt, core/common/AnalyticsConfig.kt | Implemented as Kotlin object to expose a single global instance (e.g., SessionManager to manage the current session ID, AnalyticsConfig for schema and app version). | Provides a simple way to keep shared state/configuration consistent across the app without extra wiring. Ensures only one active session and centralizes configuration. |
+| Singleton | lib/common/session_manager.dart, lib/common/analytics_config.dart | core/common/SessionManager.kt, core/common/AnalyticsConfig.kt | Implemented as Kotlin object to expose a single global instance (e.g., SessionManager to manage the current session ID, AnalyticsConfig for schema and app version). | Provides a simple way to keep shared state/configuration consistent across the app without extra wiring. Ensures only one active session and centralizes configuration. |
 ## Rationale for Each Pattern
 
 - **Façade**: Without it, each app would have Firebase calls spread across UI/VMs. The façade centralizes access, ensures both apps log events the same way, and shields the rest of the code from SDK changes.  
@@ -135,7 +137,7 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 *Maps each design pattern to its layer and responsibility (Façade, Use Cases, Repository, DTO/Mapper, Observer/DI).*
 
-### Diagrmas:
+### Diagramas:
 
 ### Use Case (Interactor) in kotlin App:
 
@@ -157,6 +159,16 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 * **Testable & reusable:** business rules live in small, single-purpose classes.
 * **Thin ViewModels:** they orchestrate calls and expose `ProfileUiState`.
 * **Swappable data sources:** repository impl can be Fake or Firebase with no UI change.
+
+### DTO / mappers
+![DTO](https://github.com/user-attachments/assets/53e239b2-f4f6-44ab-a491-e67d5b718722)
+
+
+The architectural pattern of Data Transfer Object (DTO) is a container of data shaped as the backend, in this case, as the data stored in Firestore. UserDTO is a mirror of the fields defined in the Firestore, this information is stored in the data layer and can reference backend. In this layer, there are no business rules. Finally, the User (Domain) is a model used in the UI, which contains the information with no Firebase relation, no nulls, and data normalized. The mapper is built between UserDTO and User as the translator. 
+
+
+
+
 
 
 # Item 4
