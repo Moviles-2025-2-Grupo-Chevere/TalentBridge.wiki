@@ -6,12 +6,13 @@ Note 2: “You have to do this in order to enable the presentation of the Viva-V
 
 | No. | Business Question | Type | Rationale | View Implemented In |
 |-----|--------------------|------|------------|----------------------|
-| 1 | **TODO** | – | **Metric:**  <br>**Window:**  <br>**Needs events:**  | – |
-| 2 | How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? | Type-2 | Every time a user signs into the app, an event is stored in Firebase with the user ID and timestamp. By analyzing these login events, we can identify users who haven’t been active in the last 30 days and group them by their major. This is important because it helps us understand which academic groups are becoming less engaged with the platform, allowing us to design targeted communication or reactivation strategies. <br><br> **Metric:** Count of users with `now - lastLoginAt > 30 days`, grouped by major. <br> **Window:** Rolling 30 days. <br> **Needs events/data:** login event (or maintain `users.lastLoginAt`), user profile with major. | Analytics Dashboard |
-| 3 | What is the average session length for first-time users versus returning users? | Type-2 | Using login and logout timestamps (stored in Firebase), we can calculate each user’s session length and segment them into cohorts (first-time vs returning). This question is important because understanding session duration by cohort helps us evaluate the quality of user experience and engagement. If first-time users have short sessions, it may indicate usability issues or weak onboarding. <br><br> **Metric:** Mean duration of `(session_end - session_start)` for each cohort. <br> **Window:** Last 14 days. <br> **Needs events:** `session_start`, `session_end` (or app_foreground/app_background), user cohort flag (first-time vs returning). | Analytics Dashboard |
+| 1 | How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? | Type-2 | Every time a user signs into the app, an event is stored in Firebase with the user ID and timestamp. By analyzing these login events, we can identify users who haven’t been active in the last 30 days and group them by their major. This is important because it helps us understand which academic groups are becoming less engaged with the platform, allowing us to design targeted communication or reactivation strategies. <br><br> **Metric:** Count of users with `now - lastLoginAt > 30 days`, grouped by major. <br> **Window:** Rolling 30 days. <br> **Needs events/data:** login event (or maintain `users.lastLoginAt`), user profile with major. | Analytics Dashboard |
+| 2 | What is the average session length for first-time users versus returning users? | Type-2 | Using login and logout timestamps (stored in Firebase), we can calculate each user’s session length and segment them into cohorts (first-time vs returning). This question is important because understanding session duration by cohort helps us evaluate the quality of user experience and engagement. If first-time users have short sessions, it may indicate usability issues or weak onboarding. <br><br> **Metric:** Mean duration of `(session_end - session_start)` for each cohort. <br> **Window:** Last 14 days. <br> **Needs events:** `session_start`, `session_end` (or app_foreground/app_background), user cohort flag (first-time vs returning). | Analytics Dashboard |
+| 3 | Which views of the mobile app represent 80% or more of the usage time weekly? | Type-3 | By tracking how long users spend on each view (e.g., Home, Profile, Chat, Portfolio), we can determine which parts of the app account for most of the total usage time. This is important because it helps us identify where users derive the most value and which views may need usability or engagement improvements. Understanding the 80/20 distribution of usage supports better product prioritization and design focus. <br><br> **Metric:** Share (%) of total active session time per view, highlighting those views contributing cumulatively to ≥80% of total usage time. <br> **Window:** Weekly. <br> **Needs events/data:** View enter/exit events (or `screen_view` events with timestamps). | Analytics Dashboard |
 | 4 | On average, how many days have passed since students last updated their portfolios in the app? | Type-2 | Each time a user updates their portfolio, Firebase records the update time (`lastPortfolioUpdateAt`). Measuring the average time since the last update allows us to gauge how actively students maintain their professional profiles. This is important because frequent portfolio updates indicate strong engagement and app value perception, while long inactivity may signal disinterest or poor feature visibility. <br><br> **Metric:** Average of `now - lastPortfolioUpdateAt` per user. <br> **Window:** Last 30 days. <br> **Needs events/data:** `portfolio_update` event (or maintain `users.lastPortfolioUpdateAt`). | Profile / Portfolio View |
 | 5 | Which optional profile fields (LinkedIn link, GPA, skills tags) are left unfilled most often by students? | Type-3 | By analyzing user profile data in Firebase, we can detect which optional fields are most frequently left empty. This question is important because it highlights which parts of the user profile may be confusing, undervalued, or not visible enough to users. These insights can guide improvements in onboarding flows, UI design, and user education. <br><br> **Metric:** % of users with empty fields: `linkedinUrl`, `gpa`, or `skills` (each reported separately). <br> **Window:** Snapshot (updated weekly). <br> **Needs data:** Read from `users/{uid}`; no extra event needed if persisted. | Analytics Dashboard |
-| 6 | **TODO** | – | **Metric:**  <br> **Window:**  <br> **Needs events:**  | – |
+| 6 | Which project topics led to the most accepted matches this semester? | Type-4 | By analyzing match acceptance events linked to project topics, we can identify which areas or themes generate the most successful connections between students and opportunities. This is important because it helps us understand user preferences, guide future project offerings, and align app content with student interests and demand trends. <br><br> **Metric:** Count of accepted matches grouped by project topic, sorted by highest acceptance rate. <br> **Window:** Current academic semester. <br> **Needs events/data:** `match_accepted` event (including project topic metadata) and project dataset. | Analytics Dashboard |
+
 
 
 
@@ -84,12 +85,6 @@ We enabled the use of Firebase Analytics so that previously defined events could
 <img width="1459" height="355" alt="analytics_pipeline_diagram" src="https://github.com/user-attachments/assets/a384db5e-8caf-4b5c-afd2-4a797e3107bb" />
 
 
-
-
-
-
-
-
 # Item 3
 **3. [Max 15 points] Architectural design (AD).**
 You should provide a complete architecture design that shows us the Architecture design, architecture, and design patterns and tactics that you are going to use. To show these architecture design choices use as many diagrams as needed. Remember that all the artifacts should have a rationale that helps the reader understand the diagram. A diagram without rationale will not be valid. (This is evaluated in the Wiki)
@@ -126,17 +121,17 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 
 ## Architecture Overview
-<img width="1200" height="800" alt="architecture_overview (2)" src="https://github.com/user-attachments/assets/353d35e0-80f3-4a1c-a967-ebdb98c340e2" />
+<img width="800" height="600" alt="architecture_overview (2)" src="https://github.com/user-attachments/assets/353d35e0-80f3-4a1c-a967-ebdb98c340e2" />
 
 
 
 
 ## Dual Façades, One Backend
-<img width="1434" height="856" alt="dual_facades_backend" src="https://github.com/user-attachments/assets/10897c09-db6c-430d-974e-8877c022090e" />
+<img width="800" height="600" alt="dual_facades_backend" src="https://github.com/user-attachments/assets/10897c09-db6c-430d-974e-8877c022090e" />
 *Both apps (Flutter and Kotlin) expose their own Façade, but connect to the same Firebase backend.*
 
 ## Pattern Responsibilities Across Layers
-<img width="1200" height="800" alt="pattern_responsibilities (1)" src="https://github.com/user-attachments/assets/3d424c3f-650a-4f88-a260-de4a97d9cbeb" />
+<img width="800" height="600" alt="pattern_responsibilities (1)" src="https://github.com/user-attachments/assets/3d424c3f-650a-4f88-a260-de4a97d9cbeb" />
 
 *Maps each design pattern to its layer and responsibility (Façade, Use Cases, Repository, DTO/Mapper, Observer/DI).*
 
@@ -154,6 +149,8 @@ List all the features implemented in this sprint. (This is evaluated in the Wiki
 
 
 
+
+# **VIVA VOCE**
 
 
 # Item 5
@@ -186,119 +183,6 @@ Implement X architectural and design patterns in mobile applications. You should
 Implement X views per platform (following your UI/UX approved designs). You must code them and be able to justify and explain them. (This is evaluated in the Viva-Voce)
 X = is equal to the number of members in the subgroup. Each of you should
 implement at least one view.
-
-## Kotlin-native Views
-
-
-1. Login 
-<img width="252" height="527" alt="image" src="https://github.com/user-attachments/assets/a513da89-d142-47dd-a9a8-394b3039f744" />
-
-
-2. Sign in
-<img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/32e3eac1-365c-48f1-9f9f-71aa39c8137f" />
-
-
-3. Sign in popup
-<img width="252" height="528" alt="image" src="https://github.com/user-attachments/assets/41733489-92be-4cdb-96ae-bb4cfc78181e" />
-
-
-4. Student feed (explore projects)
-<img width="255" height="532" alt="image" src="https://github.com/user-attachments/assets/6045e5db-15f9-495c-8a57-dedba8273bb2" />
-<img width="254" height="528" alt="image" src="https://github.com/user-attachments/assets/18494562-3536-4fcd-b1bc-ac804a04a130" />
-
-
-5. Leader projects feed
-<img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/c376fc21-a424-412b-87b0-09e6d03c0af8" />
-
-
-6. Saved Projects
-<img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/b6920707-bedc-415d-92cb-f5a54299a8de" />
-
-
-7. My profile
-<img width="256" height="523" alt="image" src="https://github.com/user-attachments/assets/f66f8f86-73b6-4545-9eab-488de637d1a0" />
-
-
-8. Someone else's profile
-<img width="253" height="524" alt="image" src="https://github.com/user-attachments/assets/4a4aed8b-5124-4e97-9502-d4670ae91945" />
-
-
-9. An initiative / team / 's profile
-<img width="250" height="524" alt="image" src="https://github.com/user-attachments/assets/a0cc24bf-a587-4277-92f3-a7532269e350" />
-
-
-10. Search
-<img width="255" height="524" alt="image" src="https://github.com/user-attachments/assets/c9206564-300d-4728-94cb-f80801105ba5" />
-
-
-11. Project detail
-<img width="255" height="526" alt="image" src="https://github.com/user-attachments/assets/68db8557-fd1e-45bc-8746-419979b1ffc9" />
-
-
-12. Apply popup
-<img width="253" height="525" alt="image" src="https://github.com/user-attachments/assets/fbe1ec31-cd00-4af0-9917-adbb4917dbfd" />
-
-
-13. Credits
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/0fe6fd26-4ad2-41bc-9e10-6122c0f26448" />
-
-
-
-## Flutter-native Views
-
-
-1. Main menu
-
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/68406e12-925f-430e-ba2f-810efe8e1f74" />
-
-
-2. Login 
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/8404e785-8c54-4473-85ed-1251c5b728b7" />
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/e45a00c4-6c95-4f69-a538-e763d01bddcb" />
-
-
-3. Sign up
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/e90c1751-e3db-456e-88d5-41aa095634ab" />
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/b672ac14-1f97-49d0-a87d-7dab408b9288" />
-
-
-4. Student feed (explore projects)
-
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/87634b35-bd70-4226-b5dc-434b4d35de7f" />
-
-5. Leader Users feed
-
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/a4e08cd2-f279-44c7-bf42-1543309e7d48" />
-
-6. Saved Projects
-<img width="252" height="529" alt="SavedProject" src="https://github.com/user-attachments/assets/d19fbf0c-91e8-44a0-9ca5-8299502e569b" />
-
-
-7. My profile
-<img width="252" height="529" alt="myprofile1" src="https://github.com/user-attachments/assets/cd4dc0bb-e48b-4902-a3dc-bf8ebd8b4b8f" />
-<img width="252" height="529" alt="my_profile2" src="https://github.com/user-attachments/assets/7c5ef29a-d902-4e31-b281-bbd7a17de421" />
-
-
-
-8. Someone else's profile
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/46b9a96b-14c2-4090-adca-e9dbbb9a4a5f" />
-
-9. An initiative / team / 's profile
-<img width="252" height="529" alt="org_profile1" src="https://github.com/user-attachments/assets/3b4acf56-f486-4436-8a34-cdaaa87df3e2" />
-<img width="252" height="529" alt="org_profile2" src="https://github.com/user-attachments/assets/5463096a-b2a9-4e21-9f91-04cf89ba6384" />
-
-
-10. Search 
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/2de57a2c-b438-4f34-8120-d31eb3f4d81c" />
-
-
-11. Apply popup  
-
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/da5e22b2-9142-4792-8a95-4b72151233b0" />
-
-12. Credits
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/51e1f850-f658-41ec-8571-096f76690ae3" />
-<img width="252" height="529" alt="image" src="https://github.com/user-attachments/assets/5b8564ac-d300-4a75-b309-4c095a7d48f8" />
 
 
 # Item 8
