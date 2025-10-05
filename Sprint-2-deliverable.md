@@ -184,19 +184,19 @@ List all the features implemented in this sprint. (This is evaluated in the Wiki
 **5. [Max 10 points] Viva Voce – Part 1 (AP and BQ).**
 You should be able to justify and explain the implemented analytics pipeline and X business questions (BQ). (This is evaluated in the Viva-Voce) X = is equal to the number of members in the group. Each of you Should implement one BQ.
 (SAME AS ITEM 1 AND 2) 
-1. What proportion of students check their notifications daily versus weekly? (Type-2) (MARIANA)
-2. How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? (Type-2) (Maria Paula)
-3. What is the average session length for first-time users versus returning users? (Type-2) (Manuela)
+1. What proportion of students check their notifications daily versus weekly? (Type-2) (
+2. How many students haven’t logged into the app in the last 30 days, and what majors do they belong to? (Type-2)
+3. What is the average session length for first-time users versus returning users? (Type-2)
 4. On average, how many days have passed since students last updated their portfolios in the app? (Type-2) (Z)
 5. Which optional profile fields (LinkedIn link, GPA, skills tags) are left unfilled most often by students? (Type-3) (A)
-6. Which views of the mobile app represent 80% or more of the usage time weekly? (Type-3) (Juan Diego)
+6. Which views of the mobile app represent 80% or more of the usage time weekly? (Type-3) 
 
 
 # Item 6
 **6. [Max 15 points] Viva Voce – Part 2 (AD implementation and Arguments).**
 Implement X architectural and design patterns in mobile applications. You should be able to justify your design choices by explaining the usage of styles and design patterns in the proposed solutions. (This is evaluated in the Viva-Voce)
 
-* Facade Flutter: Mariana Ortega 
+* Facade Flutter: 
 * Facade Kotlin: 
 * Use Cases:   
 * Repository: 
@@ -219,7 +219,7 @@ You must be able to present and justify all the implemented features. (This is e
 ## a. Feature with sensor
 a. 1 functionality that uses at least one sensor in the phone.
 
-## b. Feature with type 2 question  (MARIANA AND X, Y , Z) 
+## b. Feature with type 2 question  
 b. 1 functionality that answers type 2 questions.
 
 
