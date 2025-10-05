@@ -187,7 +187,7 @@ List all the features implemented in this sprint. (This is evaluated in the Wiki
 
 
 
-# **VIVA VOCE**
+# **VIVA VOCE (Not Wiki)**
 
 
 # Item 5
