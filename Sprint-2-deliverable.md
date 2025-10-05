@@ -137,7 +137,7 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 *Maps each design pattern to its layer and responsibility (Façade, Use Cases, Repository, DTO/Mapper, Observer/DI).*
 
-### Diagramas:
+### Diagrams:
 
 ### Use Case (Interactor) in Kotlin App:
 
@@ -166,6 +166,13 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 
 The architectural pattern of Data Transfer Object (DTO) is a container of data shaped as the backend, in this case, as the data stored in Firestore. UserDTO is a mirror of the fields defined in the Firestore, this information is stored in the data layer and can reference backend. In this layer, there are no business rules. Finally, the User (Domain) is a model used in the UI, which contains the information with no Firebase relation, no nulls, and data normalized. The mapper is built between UserDTO and User as the translator. 
+
+### Singleton / Auth in Kotlin App:
+
+<img width="351" height="211" alt="DiagramaSingeltonFinal drawio" src="https://github.com/user-attachments/assets/b6fa76f6-7dae-4a41-a88b-9d6b6aec384f" />
+
+The diagram illustrates the use of the Singleton pattern through the AuthManager class, which centralizes all Firebase authentication and database operations. By defining AuthManager as a singleton, the application ensures there is only one shared instance managing access to FirebaseAuth and FirebaseFirestore. This design promotes consistency, as all authentication and user-related actions (like registerUser() or logUserToFirestore()) are executed through the same instance. Both LoginScreen and CreateAccountScreen depend on this singleton, avoiding code duplication and maintaining a single source of truth for user authentication and data handling across the app.
+
 
 
 
