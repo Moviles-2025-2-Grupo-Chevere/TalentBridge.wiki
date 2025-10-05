@@ -145,10 +145,6 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 * UpdateProfileUseCase — validate & persist profile edits.
 * UploadAvatarUseCase — upload a local image and return a public URL.
 
-## Flow (top-down)
-
-`StudentProfileScreen` (UI) → `ProfileViewModel` → **UseCase** → `ProfileRepository` (domain interface) → data source (Fake or Firebase).
-
 ## Why this matters
 
 * **Separation of concerns:** UI doesn’t know about Firebase/Storage.
@@ -180,8 +176,8 @@ We used the **Observer pattern** to make the app **context-aware**—reacting to
 
 ## What we observe
 
-* ConnectivityObserver — domain interface exposing `isConnected: Flow<Boolean>`.
-* AndroidConnectivityObserver — Android implementation that wraps `ConnectivityManager` and emits:
+* ConnectivityObserver — domain interface exposing isConnected: Flow<Boolean>.
+* AndroidConnectivityObserver — Android implementation that wraps ConnectivityManager and emits:
 
   * true when the network is validated/available.
   * false when the network is lost/unavailable.
@@ -190,7 +186,7 @@ We used the **Observer pattern** to make the app **context-aware**—reacting to
 
 * **Context-aware UI:** reacts immediately to real Internet availability.
 * **Separation of concerns:** Android networking stays in the observer; UI just reads state.
-* **Lifecycle-safe & reactive:** single source of truth propagated via `Flow/StateFlow`.
+* **Lifecycle-safe & reactive:** single source of truth propagated via Flow/StateFlow.
 * **Testable:** swap a fake observer in unit/UI tests—no platform dependency.
 * **Extensible:** same pattern can observe battery, location, Bluetooth, etc.
 
