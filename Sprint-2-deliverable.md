@@ -139,7 +139,7 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 ### Diagramas:
 
-### Use Case (Interactor) in kotlin App:
+### Use Case (Interactor) in Kotlin App:
 
 <img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/07f5efe1-6005-43f7-9775-2468ce262aff" />
 
@@ -160,7 +160,8 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 * **Thin ViewModels:** they orchestrate calls and expose `ProfileUiState`.
 * **Swappable data sources:** repository impl can be Fake or Firebase with no UI change.
 
-### DTO / mappers
+### DTO / mappers in Kotlin App:
+
 ![DTO](https://github.com/user-attachments/assets/53e239b2-f4f6-44ab-a491-e67d5b718722)
 
 
