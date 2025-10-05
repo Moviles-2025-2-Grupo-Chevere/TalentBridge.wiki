@@ -263,7 +263,8 @@ await _db.collection('events').add({
 
 
 ## c. Context aware feature
-c. 1 functionality that is context aware.
+
+We implement context awareness for network connectivity. 
 
 ## d. Smart Feature
 d. 1 functionality that is considered smart features.
