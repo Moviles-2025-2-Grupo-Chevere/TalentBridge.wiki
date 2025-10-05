@@ -61,6 +61,10 @@ We defined a minimal but complete set of events to answer our BQs. Each has:
 | `singup`     | On user sign-up | `uid`, `ts` | Avg session |
 
 
+### FireBase Analytics
+
+Firebase Analytics in this app works as a background service that automatically tracks key user interactions and app usage, such as screen views, login attempts, and sign-ups. Each time the user performs an important action—like creating an account or successfully logging in—the app can log custom events to Firebase Analytics using simple function calls. These events are stored and visualized in the Firebase console, allowing developers to analyze user behavior, monitor engagement, and understand how people navigate through the app. This helps improve future versions of the app by identifying which features are most used and where users may encounter friction. This tool is used for the 80% usage and portfolio BQs.
+
 ### Storage Model
 We store data in **Firestore**, which acts as our backend service and satisfies the requirement of using an **external service**.
 
