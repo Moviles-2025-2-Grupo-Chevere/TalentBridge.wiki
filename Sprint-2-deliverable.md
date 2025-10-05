@@ -102,14 +102,14 @@ To decouple UI from backend complexity, we use **Façade services** per platform
 
 ## Design Patterns (Final Catalog)
 
-We implement **six design patterns** (one per teammate). Mariana owns the **Façade pattern** and implements it in both apps (Flutter & Kotlin), but it still counts as one pattern type.
+We implement **six design patterns** (one per teammate). 
 
 | Pattern | Implementation (Flutter) | Implementation (Kotlin) | How we implement | Why it’s necessary |
 |---|---|---|---|---|
 | **Façade (FirebaseService)** | `lib/services/firebase_service.dart` | `core/data/firebase/FirebaseService.kt` | Wrap Firebase Auth + Firestore calls (`signIn`, `signOut`, `logEvent`, `updateLastLogin`, etc.) | Hides SDK complexity; same API across apps; UI/ViewModels never touch SDKs directly. |
 | **Use Case (Interactor) (Tactic)** | `lib/domain/usecases/*` | `core/domain/usecases/*` | Each business rule = small class (e.g., `LoginUser`, `LoadProjects`). | Keeps ViewModels thin; makes business logic reusable. |
 | **Repository** | `lib/data/repositories/*` | `core/data/repositories/*` | Defines API to access Firestore data (`ProjectRepository`). | Stable boundary; can swap Firestore for mocks or cache later. |
-| **DTO / Mapper ** | `lib/data/dto/*`, `lib/data/mappers/*` | `core/data/dto/*`, `core/data/mappers/*` | Convert Firestore docs → domain models. | Avoids leaking JSON/SDK types into UI. |
+| **DTO / Mapper** | `lib/data/dto/*`, `lib/data/mappers/*` | `core/data/dto/*`, `core/data/mappers/*` | Convert Firestore docs → domain models. | Avoids leaking JSON/SDK types into UI. |
 | **Observer / DI** | `lib/services/event_logger.dart`, `lib/di/app_module.dart` | `core/analytics/EventLogger.kt`, `di/AppModule.kt` | Centralized logging of events; DI wires dependencies. | Guarantees telemetry consistency and testability. |
 | Singleton | lib/common/session_manager.dart, lib/common/analytics_config.dart | core/common/SessionManager.kt, core/common/AnalyticsConfig.kt | Implemented as Kotlin object to expose a single global instance (e.g., SessionManager to manage the current session ID, AnalyticsConfig for schema and app version). | Provides a simple way to keep shared state/configuration consistent across the app without extra wiring. Ensures only one active session and centralizes configuration. |
 ## Rationale for Each Pattern
@@ -166,6 +166,13 @@ The diagram illustrates the use of the Singleton pattern through the AuthManager
 We applied the Observer pattern to make the app context-aware of connectivity without coupling the UI to Android APIs. A small domain interface, ConnectivityObserver, exposes isConnected: Flow<Boolean>. Its Android implementation, AndroidConnectivityObserver, wraps ConnectivityManager and emits true when the network is validated/available and false when it’s lost or unavailable. The ConnectivityViewModel converts that flow to a StateFlow, so Compose simply collects it and reacts (showing a snackbar/dialog) while remaining oblivious to platform details.
 
 
+### Repository (Simplified)
+
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/0b703405-d72d-46a1-a09b-d4feda919308" />
+
+The ProfileStorage class, which serves as a single access point for managing profile image data. Acting as a lightweight repository, ProfileStorage abstracts the data operations away from the MyProfile widget, providing a clear separation between the *presentation* and *data* layers. The repository stores the profile image path in a *static in-memory field*, meaning the data exists only during the app session and is lost when the app is closed.
+
+The *presentation layer*, represented by the MyProfile StatefulWidget, interacts only with ProfileStorage to *read, **save, or **clear* the image path — without knowing where or how the data is stored. This encapsulation allows future scalability, such as replacing the in-memory storage with persistent storage (e.g., SharedPreferences, SQLite, or Firebase) without changing the UI logic. The repository is also used alongside external services like ImagePicker, which handles photo capture and selection, completing a simple yet effective separation of concerns.
 
 # Item 4
 **4. [Max 0 points] List of implemented features (IF).**
