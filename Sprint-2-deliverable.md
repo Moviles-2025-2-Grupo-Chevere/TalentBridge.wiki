@@ -58,7 +58,7 @@ We defined a minimal but complete set of events to answer our BQs. Each has:
 | Event               | When it fires | Key fields | Used by BQs |
 |---------------------|---------------|------------|-------------|
 | `login`             | On user log-in | `uid`, `ts` | Inactive 30d |
-| `singup`     | On user sign-up | `uid`, `ts` | Avg session |
+| `singup`     | On user sign-up | `uid`, `ts` | Avg session, Profile Field, Project Topics |
 
 
 ### FireBase Analytics
