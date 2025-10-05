@@ -267,7 +267,7 @@ c. 1 functionality that is context aware.
 ## d. Smart Feature
 d. 1 functionality that is considered smart features.
 
-## e. Feature that enables authentication (MARIANA AND X) 
+## e. Feature that enables authentication 
 e. 1 functionality that allows users authentication.
 
 ### **Purpose**
@@ -302,7 +302,7 @@ By delegating authentication to Firebase, the system achieves:
 - Seamless integration with Firestore and other Firebase services.  
 
 
-## f. Feature that uses external service (MARIANA) (FIRESTORE)
+## f. Feature that uses external service (FIRESTORE)
 f. 1 functionality that uses external services. (One functionality different form authentication should be connected to the backend)
 
 **External Service: Firebase Firestore**
