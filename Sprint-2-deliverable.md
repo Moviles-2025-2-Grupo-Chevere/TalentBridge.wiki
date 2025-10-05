@@ -148,9 +148,9 @@ List all the features implemented in this sprint. (This is evaluated in the Wiki
 1. Functionality that uses at least one sensor in the phone -> In the `My Profile`view, the user is able to add a picture by using the phone's camera.
 2. Functionality that answers type 2 questions -> When signing up and logging in, the timestamp of each action is uploaded to the Firebase services. With that, we are able to see "How many students haven’t logged into the app in the last 30 days, and what majors do they belong to?".
 3. Functionality that is context aware -> Whenever the phone loses internet connection, a layout appears so that the user is aware no information will be stored unless he reconnects back to the network. 
-4. Functionality that is considered smart features -> TODO
+4. Functionality that is considered smart features -> Within the search for students, project leaders are able to search them based on their skills. That is, the user (project leader) is able to type in a set of skills in the search bar and as a result the list of students will be ordered based on the similarities between the expected skills and the actual skills from the students. In other words, we are able to filter the wanted skills based on semantical similarities.
 5. Functionality that allows users authentication -> Authentication is achieved using Firebase Authentication. 
-6. Functionality that uses external services. (One functionality different form authentication should be connected to the backend) -> TODO
+6. Functionality that uses external services. (One functionality different form authentication should be connected to the backend) -> This is the same functionality as that exposed in the fourth numeral. We are getting the skills of the students and their information from the actual database. 
 
 
 
