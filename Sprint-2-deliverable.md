@@ -171,25 +171,7 @@ The diagram illustrates the use of the Singleton pattern through the AuthManager
 
 <img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/af3a447d-7c8e-4b60-b4b9-cabb064b361c" />
 
-
-We used the **Observer pattern** to make the app **context-aware**—reacting to **Internet connectivity** changes without coupling the UI to Android APIs.
-
-## What we observe
-
-* ConnectivityObserver — domain interface exposing isConnected: Flow<Boolean>.
-* AndroidConnectivityObserver — Android implementation that wraps ConnectivityManager and emits:
-
-  * true when the network is validated/available.
-  * false when the network is lost/unavailable.
-
-## Why this matters
-
-* **Context-aware UI:** reacts immediately to real Internet availability.
-* **Separation of concerns:** Android networking stays in the observer; UI just reads state.
-* **Lifecycle-safe & reactive:** single source of truth propagated via Flow/StateFlow.
-* **Testable:** swap a fake observer in unit/UI tests—no platform dependency.
-* **Extensible:** same pattern can observe battery, location, Bluetooth, etc.
-
+We applied the Observer pattern to make the app context-aware of connectivity without coupling the UI to Android APIs. A small domain interface, ConnectivityObserver, exposes isConnected: Flow<Boolean>. Its Android implementation, AndroidConnectivityObserver, wraps ConnectivityManager and emits true when the network is validated/available and false when it’s lost or unavailable. The ConnectivityViewModel converts that flow to a StateFlow, so Compose simply collects it and reacts (showing a snackbar/dialog) while remaining oblivious to platform details.
 
 
 
