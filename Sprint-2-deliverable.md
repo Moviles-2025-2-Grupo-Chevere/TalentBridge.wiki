@@ -218,7 +218,7 @@ You must be able to present and justify all the implemented features. (This is e
 
 ## a. Feature with sensor
 
-We implement the use of the camera
+We implement the use of the camera for the profile photo of the user
 
 ## b. Feature with type 2 question  
 b. 1 functionality that answers type 2 questions.
