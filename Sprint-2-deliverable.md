@@ -102,11 +102,11 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 | Pattern | Implementation (Flutter) | Implementation (Kotlin) | How we implement | Why it’s necessary |
 |---|---|---|---|---|
-| **Façade (FirebaseService)** | `lib/services/firebase_service.dart` (MARIANA) | `core/data/firebase/FirebaseService.kt` | Wrap Firebase Auth + Firestore calls (`signIn`, `signOut`, `logEvent`, `updateLastLogin`, etc.) | Hides SDK complexity; same API across apps; UI/ViewModels never touch SDKs directly. |
-| **Use Case (Interactor)** | `lib/domain/usecases/*` | `core/domain/usecases/*` | Each business rule = small class (e.g., `LoginUser`, `LoadProjects`). | Keeps ViewModels thin; makes business logic reusable. |
+| **Façade (FirebaseService)** | `lib/services/firebase_service.dart` | `core/data/firebase/FirebaseService.kt` | Wrap Firebase Auth + Firestore calls (`signIn`, `signOut`, `logEvent`, `updateLastLogin`, etc.) | Hides SDK complexity; same API across apps; UI/ViewModels never touch SDKs directly. |
+| **Use Case (Interactor) (Tactic)** | `lib/domain/usecases/*` | `core/domain/usecases/*` | Each business rule = small class (e.g., `LoginUser`, `LoadProjects`). | Keeps ViewModels thin; makes business logic reusable. |
 | **Repository** | `lib/data/repositories/*` | `core/data/repositories/*` | Defines API to access Firestore data (`ProjectRepository`). | Stable boundary; can swap Firestore for mocks or cache later. |
 | **DTO / Mapper ** | `lib/data/dto/*`, `lib/data/mappers/*` | `core/data/dto/*`, `core/data/mappers/*` | Convert Firestore docs → domain models. | Avoids leaking JSON/SDK types into UI. |
-| **Observer / DI (Juan Diego)** | `lib/services/event_logger.dart`, `lib/di/app_module.dart` | `core/analytics/EventLogger.kt`, `di/AppModule.kt` | Centralized logging of events; DI wires dependencies. | Guarantees telemetry consistency and testability. |
+| **Observer / DI** | `lib/services/event_logger.dart`, `lib/di/app_module.dart` | `core/analytics/EventLogger.kt`, `di/AppModule.kt` | Centralized logging of events; DI wires dependencies. | Guarantees telemetry consistency and testability. |
 | Singleton | lib/common/session_manager.dart, lib/common/analytics_config.dart | core/common/SessionManager.kt, core/common/AnalyticsConfig.kt | Implemented as Kotlin object to expose a single global instance (e.g., SessionManager to manage the current session ID, AnalyticsConfig for schema and app version). | Provides a simple way to keep shared state/configuration consistent across the app without extra wiring. Ensures only one active session and centralizes configuration. |
 ## Rationale for Each Pattern
 
@@ -135,7 +135,7 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 ### Diagrams:
 
-### Use Case (Interactor) in Kotlin App:
+### Use Case (Interactor) tactic in Kotlin App:
 
 <img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/07f5efe1-6005-43f7-9775-2468ce262aff" />
 
@@ -171,6 +171,28 @@ The diagram illustrates the use of the Singleton pattern through the AuthManager
 
 
 
+### Observer for Context Awareness (Connectivity)
+
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/af3a447d-7c8e-4b60-b4b9-cabb064b361c" />
+
+
+We used the **Observer pattern** to make the app **context-aware**—reacting to **Internet connectivity** changes without coupling the UI to Android APIs.
+
+## What we observe
+
+* ConnectivityObserver — domain interface exposing `isConnected: Flow<Boolean>`.
+* AndroidConnectivityObserver — Android implementation that wraps `ConnectivityManager` and emits:
+
+  * true when the network is validated/available.
+  * false when the network is lost/unavailable.
+
+## Why this matters
+
+* **Context-aware UI:** reacts immediately to real Internet availability.
+* **Separation of concerns:** Android networking stays in the observer; UI just reads state.
+* **Lifecycle-safe & reactive:** single source of truth propagated via `Flow/StateFlow`.
+* **Testable:** swap a fake observer in unit/UI tests—no platform dependency.
+* **Extensible:** same pattern can observe battery, location, Bluetooth, etc.
 
 
 
