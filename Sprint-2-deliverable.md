@@ -325,8 +325,47 @@ You must be able to present and justify all the implemented features. (This is e
 ## a. Feature with sensor
 a. 1 functionality that uses at least one sensor in the phone.
 
-## b. Feature with type 2 question 
+## b. Feature with type 2 question  (MARIANA AND X, Y , Z) 
 b. 1 functionality that answers type 2 questions.
+
+
+
+### **Feature Name:** Event Logging System  
+
+#### **Purpose**
+This feature automatically records key user actions — such as sign-ins, sign-ups, and portfolio updates — inside a Firestore collection called **`events`**.  
+It enables the analysis of **how users interact with the application over time**, supporting *Type 2 business questions*, which aim to **understand user behavior and system-usage dynamics**.  
+
+#### **Technical Description**
+Each time a user performs an action (e.g., registering, logging in, updating their portfolio), the app triggers the function:
+
+```dart
+await _db.collection('events').add({
+  'uid': uid,
+  'type': type,
+  'ts': FieldValue.serverTimestamp(),
+  'meta': meta,
+});
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## c. Context aware feature
 c. 1 functionality that is context aware.
@@ -336,11 +375,154 @@ d. 1 functionality that is considered smart features.
 
 ## e. Feature that enables authentication (MARIANA AND X) 
 e. 1 functionality that allows users authentication.
-It is done by the authentication of the firebase Console. 
+
+### **Purpose**
+The authentication feature enables **secure user access and session management** within the TalentBridge Flutter application.  
+It allows users to create accounts and sign in using their **email and password**, handled entirely through **Firebase Authentication**.  
+This ensures a simple, reliable, and scalable login system without the need to manage sensitive credentials manually.
+
+
+### **Implementation**
+The authentication workflow is managed by the **`FirebaseService`** class, which acts as the façade between the app and Firebase.  
+It provides high-level methods such as:
+- `signUp(email, password, displayName)` – registers a new user in Firebase Auth and creates a corresponding entry in the Firestore `users` collection with default fields.  
+- `signIn(email, password)` – authenticates the user and updates their last login timestamp.  
+- `signOut()` – securely ends the session.  
+
+These methods are consumed by the **Login** and **Signup** views, forming part of the app’s **presentation layer**.  
+Error handling is implemented through Firebase’s standardized exception codes, providing clear feedback to the user (e.g., invalid email, weak password, or existing account).
+
+
+### **Security**
+All credentials are managed by Firebase Authentication, ensuring compliance with Google’s **security and privacy standards**.  
+Passwords are **hashed and stored securely**, and all communication between the app and Firebase occurs over **HTTPS**.  
+Authentication sessions are validated using Firebase’s built-in **ID tokens**, which expire automatically and are refreshed securely.
+
+
+
+### **Summary**
+The authentication feature provides the foundation for user identity and access control within the application.  
+By delegating authentication to Firebase, the system achieves:
+- Strong data protection and privacy guarantees,  
+- Reduced backend complexity, and  
+- Seamless integration with Firestore and other Firebase services.  
+
 
 ## f. Feature that uses external service (MARIANA) (FIRESTORE)
 f. 1 functionality that uses external services. (One functionality different form authentication should be connected to the backend)
-This doen bythe analytics pipeline, and how do we gte the data from it, with firebsa
+
+**External Service: Firebase Firestore**
+
+### **Overview**
+
+The app integrates **Firebase Firestore** as its main external cloud service.  
+Firestore is a **NoSQL, real-time database** that provides automatic synchronization, offline support, and serverless scalability — eliminating the need for a traditional backend.
+
+Firestore is used to:
+- Store and manage user data (e.g., profiles, visibility, majors, etc.).
+- Log user events for analytics.
+- Support the analytic pipeline used to answer business questions.
+
+
+
+### **What is Firestore**
+
+**Firestore (Cloud Firestore)** is part of the **Google Firebase** ecosystem.  
+It stores information in **collections** and **documents** following a JSON-like structure.
+
+| Feature | Description |
+|----------|-------------|
+| **NoSQL Structure** | Data is stored in flexible documents and collections. |
+| **Real-Time Sync** | Changes in Firestore instantly propagate to all clients. |
+| **Offline Access** | Data is cached locally and synced automatically when online. |
+| **Security Rules** | Permissions are managed with Firebase Authentication and Firestore Rules. |
+| **Serverless Architecture** | Scales automatically depending on traffic and usage. |
+
+
+
+### **Firestore in the App Architecture**
+
+Firestore is connected to the app through a custom service layer (`firebase_service.dart`) that handles all interactions with the database.  
+The architecture separates responsibilities as follows:
+
+| Layer | Description | Firestore Role |
+|--------|--------------|----------------|
+| **Frontend (Flutter)** | Handles user interface and inputs (Login, Signup, Portfolio, etc.). | Triggers Firestore reads/writes. |
+| **Service Layer** | The logic layer that connects Flutter with Firebase (`firebase_service.dart`). | Executes all CRUD operations and logs events. |
+| **Backend (Firestore)** | Cloud database managed by Firebase. | Stores user profiles, activity logs, and analytical data. |
+
+
+
+### **Data Model**
+
+Two main collections are used in Firestore:
+
+#### **`users` Collection**
+Stores all user profiles with default values to prevent null errors.
+
+```json
+{
+  "id": "uid",
+  "displayName": "username",
+  "email": "email@gmail.com",
+  "headline": "",
+  "major": "",
+  "isPublic": true,
+  "linkedin": "",
+  "location": "",
+  "mobileNumber": "",
+  "photoUrl": "",
+  "skillsOrTopics": [],
+  "projects": [],
+  "updatedPortfolio": "",
+  "description": ""
+}
+```
+
+#### **`events` Collection**
+
+Tracks user activity and feeds the analytic pipeline. (login and sign up for the app)
+```json
+{
+  "uid": "user_id",
+  "type": "signup",
+  "ts": "timestamp",
+  "meta": {}
+}
+```
+
+
+### Purpose in the Analytic Pipeline
+
+Firestore serves as the data source for the analytic pipeline, which enables answering business questions about user behavior and engagement.
+
+* users → provides demographic and academic data (e.g., majors, public profiles).
+
+* events → provides dynamic data (e.g., logins, portfolio updates, signups).
+
+This structured data supports metrics such as:
+
+* Number of logins per week.
+
+* Frequency of portfolio updates.
+
+* Distribution of majors or skills among users.
+
+* Percentage of public vs. private profiles.
+
+
+### **Security**
+Firestore is secured through Firebase Authentication and controlled by access rules.  
+Each user can only access their own document in the `users` collection.  
+The app also uses temporary public rules for testing, configured to expire automatically after a set date.  
+All data is encrypted **in transit** and **at rest**, ensuring protection and ethical handling of user information.
+
+
+### **Summary**
+Firestore acts as the project’s **core external service**, linking the front-end Flutter application with a reliable, serverless backend.  
+Its document-oriented model provides scalability, fast queries, and real-time updates.  
+This allows the system to maintain consistent user data, support event tracking, and feed structured data into the analytics pipeline that enables business insight generation.
+
 # Ethics component
 
 [Link to canva](https://www.canva.com/design/DAGzMegUH8c/2IoPhs2m2Z5y3aVKSSQcDw/edit?utm_content=DAGzMegUH8c&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
