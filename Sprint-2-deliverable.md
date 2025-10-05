@@ -57,12 +57,8 @@ We defined a minimal but complete set of events to answer our BQs. Each has:
 
 | Event               | When it fires | Key fields | Used by BQs |
 |---------------------|---------------|------------|-------------|
-| `login`             | On user sign-in | `device{model,os}`, `appVersion` | Inactive 30d |
-| `session_start`     | App foregrounds | `screen` (optional) | Avg session |
-| `session_end`       | App backgrounds | `screen` (optional) | Avg session |
-| `screen_view`       | When a screen is visible | `screen`, `durationMs` | Pareto 80% |
-| `notification_open` | Notifications opened | `source` | Daily vs Weekly |
-| `portfolio_update`  | Portfolio edited | `section` | Days since update |
+| `login`             | On user log-in | `uid`, `ts` | Inactive 30d |
+| `singup`     | On user sign-up | `uid`, `ts` | Avg session |
 
 
 ### Storage Model
