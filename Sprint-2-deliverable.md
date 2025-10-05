@@ -137,20 +137,8 @@ We implement **six design patterns** (one per teammate). Mariana owns the **Faç
 
 ### Use Case (Interactor) tactic in Kotlin App:
 
-<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/07f5efe1-6005-43f7-9775-2468ce262aff" />
-
-## What we use Use Cases for
-
-* GetProfileUseCase — fetch the current user profile.
-* UpdateProfileUseCase — validate & persist profile edits.
-* UploadAvatarUseCase — upload a local image and return a public URL.
-
-## Why this matters
-
-* **Separation of concerns:** UI doesn’t know about Firebase/Storage.
-* **Testable & reusable:** business rules live in small, single-purpose classes.
-* **Thin ViewModels:** they orchestrate calls and expose `ProfileUiState`.
-* **Swappable data sources:** repository impl can be Fake or Firebase with no UI change.
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/07f5efe1-6005-43f7-9775-2468ce262aff" />
+Use Cases encapsulate single business actions—GetProfileUseCase (fetch the current user profile), UpdateProfileUseCase (validate and persist edits), and UploadAvatarUseCase (upload a local image and return a public URL). This keeps the UI independent from Firebase/Storage, concentrates business rules in small, reusable classes, and leaves ViewModels thin, focused on orchestration and exposing ProfileUiState
 
 ### DTO / mappers in Kotlin App:
 
@@ -161,7 +149,7 @@ The architectural pattern of Data Transfer Object (DTO) is a container of data s
 
 ### Singleton / Auth in Kotlin App:
 
-<img width="351" height="211" alt="DiagramaSingeltonFinal drawio" src="https://github.com/user-attachments/assets/b6fa76f6-7dae-4a41-a88b-9d6b6aec384f" />
+<img width="500" height="500" alt="DiagramaSingeltonFinal drawio" src="https://github.com/user-attachments/assets/b6fa76f6-7dae-4a41-a88b-9d6b6aec384f" />
 
 The diagram illustrates the use of the Singleton pattern through the AuthManager class, which centralizes all Firebase authentication and database operations. By defining AuthManager as a singleton, the application ensures there is only one shared instance managing access to FirebaseAuth and FirebaseFirestore. This design promotes consistency, as all authentication and user-related actions (like registerUser() or logUserToFirestore()) are executed through the same instance. Both LoginScreen and CreateAccountScreen depend on this singleton, avoiding code duplication and maintaining a single source of truth for user authentication and data handling across the app.
 
@@ -169,7 +157,7 @@ The diagram illustrates the use of the Singleton pattern through the AuthManager
 
 ### Observer for Context Awareness (Connectivity)
 
-<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/af3a447d-7c8e-4b60-b4b9-cabb064b361c" />
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/af3a447d-7c8e-4b60-b4b9-cabb064b361c" />
 
 We applied the Observer pattern to make the app context-aware of connectivity without coupling the UI to Android APIs. A small domain interface, ConnectivityObserver, exposes isConnected: Flow<Boolean>. Its Android implementation, AndroidConnectivityObserver, wraps ConnectivityManager and emits true when the network is validated/available and false when it’s lost or unavailable. The ConnectivityViewModel converts that flow to a StateFlow, so Compose simply collects it and reacts (showing a snackbar/dialog) while remaining oblivious to platform details.
 
