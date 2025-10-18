@@ -26,11 +26,11 @@ The app ships a pre-cached shell (critical JS/bytecode, icons, logos), localized
 
 ## 5. What is going the happen the first time the user opens the app?
 
-On first open, the client initializes offline persistence, generates a session identifier, loads minimal config. The user sees a short onboarding (what the app does, privacy stance, analytics consent), then chooses between signing in (Firebase Auth) or exploring without an account in a restricted, read-only mode seeded with a tiny featured set if online (or an empty yet navigable state if offline). Permissions are strictly just-in-time—camera access is requested only when the user adds a photo—so the cold start is fast and non-blocking.
+On first open, the client will be greeted with a sign up view. It is necessary for they to create a profile in order to use the app. Once they've signed up, they will be able to log in and start using the app. They will be greeted with the main feed, which lists some of the projects that might be of their interest. They also may modify their profile, in which they can add their information, skills, CV, profile pic and more.
 
 ## 6. Data expiration policy
 
-We use SWR semantics: cached data is shown immediately and quietly revalidated. Configuration/feature flags refresh at most every 24 hours; projects and search results expire after 24 hours; student and project-owner profiles refresh on open if older than 7 days; avatars/thumbnails keep a 30-day TTL with LRU eviction under pressure; and high-volatility signals (e.g., recommendation notifications) are considered stale after 6–12 hours. Outbox entries (user actions) retry with exponential backoff for up to 48 hours and then surface a visible “retry” control; buffered analytics/events attempt delivery as soon as connectivity returns and are discarded after 7 days to bound storage.
+We are planning to use SWR semantics: cached data is shown immediately and quietly revalidated. Configuration/feature flags refresh at most every 24 hours; projects and search results expire after 24 hours; student and project-owner profiles refresh on open if older than 7 days; avatars/thumbnails keep a 30-day TTL with LRU eviction under pressure; and high-volatility signals (e.g., recommendation notifications) are considered stale after 6–12 hours. 
 
 ## 7. How are you going to detect eventual connectivity events? On demand? With a background service?
 
