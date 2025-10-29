@@ -1,4 +1,102 @@
-### 6. Business questions
+# List of all features and design details implemented in sprint 3
+
+# Flutter
+
+## Daniel Triviño
+### Local Storage
++ **Save a Project**: When clicking on the save button of a project in the main feed, the project is saved to a local SQLite database. 
++ **See saved Projects**: On the main feed, it is possible to navigate to a view of the saved local projects.
++ **Delete a saved project**: It is possible to delete a saved project from the saved projects view. Deleting it removes it from the local DB and from the UI.
++ **Keep profile data in local storage**: The profile data of the user is always synced from the server into de local SQLite database. It is possible to see this data on the "My Profile View",
++ **Keep profile picture in local storage**: The profile picture is always kept on the app's local documents folder after being taken.
+### Caching
+
++ **Cached images for projects**: The images for each project are stored in Firebase Storage. When they are pulled into the app, they are cached with the CachedNetworkImage widget.
+	+ **Take picture for project**: In the create project view, it is now possible to select a photo from the gallery that will be sent to the server.
+
+### Concurrency
++ **Stream - Connectivity Stream**: 
+	+ The Connectivity().onConnectivityChanged stream is used in a NotifierProvider in order to listen for connectivity state changes and try pending uploads of profile images. 
+	+ On a diferent Notifier, the stream is listened to to refresh the user's profile data upon regaining connection.
++ **Stream - Firebase message stream**: The FirebaseMessaging.onMessage stream is listened to in a NotifierProvider in order to react to incoming notification messages. If the app is foregrounded, a bottom snackbar with the title of the notification will be shown. 
++ **Stream / Async generator - Firebase FCM token change stream**: The firebase messaging onTokenRefresh stream is listened to in a Stream Provider in order to react to changes of the FCM token. When a new token is detected, it is sent to the server so that notifications can arrive correctly to the app.
++ **Stream - Auth State changes for profile data**: The FirebaseAuthentication authStateChanges stream is listened to to refresh the user profile data so the profile view is up to date.
++ **Stream - Firebase document snapshot stream**: The document snapshots stream of the firestore entry for the current user's profile data is listened to keep the local storage version of the data up to date when possible.
++ **Async/Await Future - Get local profile picture**: When the profile view is built, the local path for the profile picture is obtained asynchronously
++ **Async/Await Future - Get remote profile picture**: If possible, when the profile view is built, the download url for the firebase storage object containing the profile picture is obtained asynchronously. 
++ **Async/Await Future - Save profile picture locally**: After taking it, the profile picture is saved asynchronously to the application documents directory.
++ **Async/Await Future - Save profile picture remotely:** After the image has been saved locally, it is saved asynchronously to the server using the firebase storage package.
++ **Async/await Future - Pick image for project**: An image for a project can be picked asynchronously from the gallery or filesystem using the Image Picker package. 
++ **Async/await Future - Save project to server**: A new project's data is uploaded to firestore asynchronously and its optional image is uploaded to firebase storage asynchronously. 
++ **Future W/out handler - Messaging ask for notification permissions and get FCM token**: Upon app startup, an async method without a handler is invoked. It first asks the user for permission to receive notifications and then obtains the FCM token. Finally, it uploads the FCM token to the server, storing it as an attribute of the user's document.
+
+### Eventual Connectivity
++ **Local then remote -Maintain session, even offline**: Upon app startup, the firebase auth sdk is used to determine if a user session is cached. If so, the user is sent to the homepage. Else, it is sent to the login page.
++ **Local then remote - Always keep user profile data locally**: The user's profile data is always available locally in the SQLite database, and is updated whenever possible.
++ **Local, fallback to remote - Always keep user profile picture locally**: The user's profile picture is always kept locally. If not available, it falls back to the remote url. 
++ **Queue upload - Profile picture**: If a new profile picture is taken without internet connection, it is queued to be uploaded as soon as connection is regained. It is indicated by a little icon under the profile picture. 
+
+### Business Question
++ How Often do users open the app through a notification?
+	+ When a user A applies to a project created to a user B, a notification is sent to user B saying "Someone applied to your project!".
+	+ The notification is sent by a firebase Function triggered by a change in firestore.
+	+ For user B, if the app is foregrounded, it will show a snackbar. Else, a notification will arrive to the phone, from which the app can be opened.
+	+ When the app is opened through the notification, a firebase analytics event is logged. 
+
+## Mariana Ortega
+
+### Local Storage
+
+### Caching
+
+### Concurrency
+
+### Eventual connectivity strategies
+
+## David Fuquen
+
+### Local Storage
+
+### Caching
+
+### Concurrency
+
+### Eventual connectivity strategies
+
+# Kotlin
+
+## Maria Paula Murillo
+
+### Local Storage
+
+### Caching
+
+### Concurrency
+
+### Eventual connectivity strategies
+
+## Juan Diego Lozano
+
+### Local Storage
+
+### Caching
+
+### Concurrency
+
+### Eventual connectivity strategies
+
+## Manuela Lizcano
+
+### Local Storage
+
+### Caching
+
+### Concurrency
+
+### Eventual connectivity strategies
+
+# 6. Business questions
+
 ## Type 1 (2)
 Using the data of the last 1
 1. (Type 1) Using the data of the last 10 days, how long does the app take to open for users with Android phones with 3 GB RAM o less and which of the screens caused most often for the app to close? (not implemented) (M-H)
