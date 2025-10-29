@@ -1,3 +1,17 @@
+# Competences
+
+| Item | Max points | Notes | Wiki / Viva Voce |
+|-----------|-----------|-----------|-----------|
+| He/she is able to explain local storage, EvC, caching, multithreading strategies implemented by any of the other team members working on the same platform | 20 |  | Viva Voce |
+| Answer business questions relying on an analytic pipeline, which is connected to the mobile app | 10 |  | Viva Voce |
+| Implement multi-threading/asynchronous strategies | 20 | Implement one of each type for each platform to get all points | Viva Voce |
+| Implement strategies for managing local storage | 20 |  | Viva Voce |
+| Implement strategies for eventual connectivity | 20 |  | Viva Voce |
+| Implement strategies for caching | 20 |  | Viva Voce |
+| Design solutions with eventual connectivity strategies and argue your choices. | 15 |  | Wiki |
+| List all features | 0 | Mandatory | Wiki |
+| Send APK of apps | 0 |  | Teams |
+
 # List of all features and design details implemented in sprint 3
 
 # Flutter
