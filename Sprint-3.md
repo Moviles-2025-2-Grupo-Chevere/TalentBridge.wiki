@@ -106,6 +106,7 @@
 ### Eventual connectivity strategies
 
 ## Manuela Lizcano
+### Features from Sprint 2
 
 ### Local Storage
 
