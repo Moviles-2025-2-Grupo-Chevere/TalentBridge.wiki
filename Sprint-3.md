@@ -17,6 +17,8 @@
 # Flutter
 
 ## Daniel Triviño
+### Features from Sprint 2
+
 ### Local Storage
 + **Save a Project**: When clicking on the save button of a project in the main feed, the project is saved to a local SQLite database. 
 + **See saved Projects**: On the main feed, it is possible to navigate to a view of the saved local projects.
@@ -58,6 +60,7 @@
 	+ When the app is opened through the notification, a firebase analytics event is logged. 
 
 ## Mariana Ortega
+### Features from Sprint 2
 
 ### Local Storage
 
@@ -68,6 +71,7 @@
 ### Eventual connectivity strategies
 
 ## David Fuquen
+### Features from Sprint 2
 
 ### Local Storage
 
@@ -80,6 +84,7 @@
 # Kotlin
 
 ## Maria Paula Murillo
+### Features from Sprint 2
 
 ### Local Storage
 
@@ -90,6 +95,7 @@
 ### Eventual connectivity strategies
 
 ## Juan Diego Lozano
+### Features from Sprint 2
 
 ### Local Storage
 
