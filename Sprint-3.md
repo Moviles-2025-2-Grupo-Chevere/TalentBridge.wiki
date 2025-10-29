@@ -25,10 +25,14 @@
 + **Delete a saved project**: It is possible to delete a saved project from the saved projects view. Deleting it removes it from the local DB and from the UI.
 + **Keep profile data in local storage**: The profile data of the user is always synced from the server into de local SQLite database. It is possible to see this data on the "My Profile View",
 + **Keep profile picture in local storage**: The profile picture is always kept on the app's local documents folder after being taken.
++ **Cache project image urls in shared preferences**: Download urls for project images are cached on shared preferences.
++ **Cache skill image icon urls in shared preferences**: Download urls for skill image icons are cached on shared preferences.
+
 ### Caching
 
 + **Cached images for projects**: The images for each project are stored in Firebase Storage. When they are pulled into the app, they are cached with the CachedNetworkImage widget.
 	+ **Take picture for project**: In the create project view, it is now possible to select a photo from the gallery that will be sent to the server.
++ **Cached images for skill icons**: When Skills are pulled from firestore, they include a label and an icon name. This icon name is the name of an image in firebase storage. On the select skills view, for each icon name a download url is obtained from firebase storage. This is used to display a cached image using Cached Network Image.
 
 ### Concurrency
 + **Stream - Connectivity Stream**: 
@@ -45,12 +49,27 @@
 + **Async/await Future - Pick image for project**: An image for a project can be picked asynchronously from the gallery or filesystem using the Image Picker package. 
 + **Async/await Future - Save project to server**: A new project's data is uploaded to firestore asynchronously and its optional image is uploaded to firebase storage asynchronously. 
 + **Future W/out handler - Messaging ask for notification permissions and get FCM token**: Upon app startup, an async method without a handler is invoked. It first asks the user for permission to receive notifications and then obtains the FCM token. Finally, it uploads the FCM token to the server, storing it as an attribute of the user's document.
++ **Future with Future chaining (pipelining) - getting a download url with timeout and saving to shared preferences**: A future with then and  timeout is used for getting the download urls of project images and skill image icon images.
+```
+final remoteUrl = await storage
+          .ref()
+          .child('project_images/$imgKey')
+          .getDownloadURL()
+          .then(
+            (value) {
+              shared.setString(imgKey, value);
+              return value;
+            },
+          )
+```
 
 ### Eventual Connectivity
 + **Local then remote -Maintain session, even offline**: Upon app startup, the firebase auth sdk is used to determine if a user session is cached. If so, the user is sent to the homepage. Else, it is sent to the login page.
 + **Local then remote - Always keep user profile data locally**: The user's profile data is always available locally in the SQLite database, and is updated whenever possible.
 + **Local, fallback to remote - Always keep user profile picture locally**: The user's profile picture is always kept locally. If not available, it falls back to the remote url. 
 + **Queue upload - Profile picture**: If a new profile picture is taken without internet connection, it is queued to be uploaded as soon as connection is regained. It is indicated by a little icon under the profile picture. 
++ **Local, fallback to remote - Project images**: In the main feed of the app, images for each project are obtained by checking the cache first and falling back to a network request.
++ **Local, fallback to remote - Skill icon Images**: In the select skills view of the app, images icons for each skill are obtained by checking the cache first and falling back to a network request.
 
 ### Business Question
 + How Often do users open the app through a notification?
