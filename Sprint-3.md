@@ -19,7 +19,7 @@ Youtube Video:
 
 Canva Project:
 
-[https://www.canva.com/design/DAG1z6ci-08/1oBpG_xL9CH_FJKT7cgDKA/edit?utm_content=DAG1z6ci-08&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton] (https://www.canva.com/design/DAG1z6ci-08/1oBpG_xL9CH_FJKT7cgDKA/edit?utm_content=DAG1z6ci-08&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+[https://www.canva.com/design/DAG1z6ci-08/1oBpG_xL9CH_FJKT7cgDKA/edit?utm_content=DAG1z6ci-08&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton](https://www.canva.com/design/DAG1z6ci-08/1oBpG_xL9CH_FJKT7cgDKA/edit?utm_content=DAG1z6ci-08&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 
 # List of all features and design details implemented in sprint 3
