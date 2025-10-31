@@ -169,6 +169,32 @@ final remoteUrl = await storage
 - **Persistent scroll state (`rememberLazyListState`)**: Keeps the user’s scroll position across recompositions or connectivity changes to ensure UI stability.
 
 
+### Business Question
++ (Type 4) By semester, which majors appear most frequently in the projects that receive applications?
+
+### Overview
+This Business Question analyzes the majors that appear most frequently in the projects receiving student applications over time.  
+The goal is to identify which academic areas generate the highest level of engagement and participation in project applications.
+
+### Implementation Summary
+Firebase Analytics was integrated into the application to automatically track every time a user applies to a project.  
+Each application triggers an Analytics event named `project_application`, which includes the relevant contextual information for later analysis.
+
+This implementation allows the question *"Which majors appear most frequently in the projects that receive applications?"* to be answered by aggregating analytics data grouped by **major** and **time period** (semesters or 6-month windows).
+
+### Event Tracking Details
+
+**Event name:**  
+`project_application`
+
+**Parameters sent to Firebase Analytics:**
+| Parameter | Description |
+|------------|-------------|
+| `major` | The major of the user who applied to the project. |
+| `project_id` | The unique ID of the project. |
+| `project_title` | The title of the project, sent for readability in analytics reports. |
+
+
 ## Manuela Lizcano
 ### Features from Sprint 2
 
