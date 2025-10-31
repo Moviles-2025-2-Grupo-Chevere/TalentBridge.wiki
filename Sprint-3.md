@@ -90,6 +90,21 @@ final remoteUrl = await storage
 
 ## Mariana Ortega 
 ### Features from Sprint 2  
+
+| No. | **Feature Description** | **Type of Feature** | **Technical/Analytical Contribution** | **View or Module Implemented In** |
+|-----|--------------------------|---------------------|--------------------------------------|----------------------------------|
+| 1 | **Login into the app** | Authentication / General App Component | Implemented secure login using **Firebase Authentication**, validating user credentials and updating `lastLoginAt` timestamp in Firestore. Supports analytic events for user engagement tracking. | Login Screen |
+| 2 | **Sign up into the app** | Authentication / General App Component | Enables new account creation via **Firebase Authentication**, creating a Firestore document in the `users` collection with default fields and linking to analytics events (`signup`). | Sign Up Screen |
+| 3 | **Creation of users and events in Firestore database** | External Service / Business Question | Integrated **Firebase Firestore** as an external cloud backend to store user profiles and analytics events (`login`, `signup`, `portfolio_update`). These events feed the analytic pipeline answering Type-2 questions. | FirebaseService (Facade) |
+| 4 | **Credits view of the app** | General App Component | Designed and implemented a simple **Credits** screen displaying team and project information following the app’s visual identity. | Credits Screen |
+| 5 | **Search view (UI)** | General App Component / Smart Feature | Implemented a **semantic search** system allowing project leaders to find students based on skills similarity. Uses fuzzy matching to rank users dynamically and runs ranking logic concurrently to maintain smooth UI. | Search Screen |
+| 6 | **Analytic Pipeline (Events, Users, Analytics)** | Type-2 Business Question / External Service | Built an **Analytics Pipeline** using Firebase Analytics + Firestore. It records events, links them with authenticated users, and answers business questions such as: <br> *“How many students haven’t logged into the app in the last 30 days, and what majors do they belong to?”* | Analytics Dashboard / Login Screen |
+| 7 | **Firebase Services integrated into a Façade pattern** | Design Pattern / Architectural | Implemented the **Façade pattern** (`firebase_service.dart`) to centralize Firebase interactions (Auth, Firestore, Analytics). This abstraction hides SDK complexity from UI components and enforces a clean architecture. | Service Layer |
+| 8 | **Profile picture upload (Camera sensor)** | Sensor / Repository Pattern | Integrated device **camera** to let users upload a profile picture in the “My Profile” view. The image path is managed through a repository layer (`ProfileStorage`) decoupled from UI logic. | My Profile Screen |
+| 9 | **Connectivity awareness** | Context-Aware / Observer Pattern | Implemented an observer system using connectivity checks to alert users when offline. Prevents actions like project creation when there’s no connection, ensuring reliable sync with Firestore. | Global (App Level) |
+| 10 | **Event Logging System** | Smart Feature / Type-2 Analytics | Added centralized logging of user events into Firestore’s `events` collection (`uid`, `type`, `timestamp`). These logs enable behavioral analytics and time-based queries across users. | FirebaseService / Analytics Pipeline |
+| 11 | **Business Question: “How many students haven’t logged into the app in the last 30 days, and what majors do they belong to?”** | Type-2 Business Question | Implemented analytic tracking for login events (`users.lastLoginAt`). Data stored in Firestore allows grouping inactive users by major and identifying low-engagement academic groups. | Analytics Dashboard / Login Screen |
+
 ### Local Storage  
 - **Offline Project Creation (Outbox System):**  
   When creating a project without internet connection, the project data is saved locally using Hive/SQLite.  
