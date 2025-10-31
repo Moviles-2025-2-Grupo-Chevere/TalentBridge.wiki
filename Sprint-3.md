@@ -87,17 +87,57 @@ final remoteUrl = await storage
 	+ The notification is sent by a firebase Function triggered by a change in firestore.
 	+ For user B, if the app is foregrounded, it will show a snackbar. Else, a notification will arrive to the phone, from which the app can be opened.
 	+ When the app is opened through the notification, a firebase analytics event is logged. 
+### Features from Sprint 2  
 
-## Mariana Ortega
-### Features from Sprint 2
+### Local Storage  
+- **Create Project – Offline Outbox:**  
+  When a user creates a project without internet, the project data is temporarily stored in local storage (Hive or SQLite).  
+  Once connectivity returns, the app automatically uploads the project to Firestore using an idempotent client-generated ID to avoid duplicates.  
+  Ensures that project creation works seamlessly offline and synchronizes later.  
 
-### Local Storage
+- **Keep Profile Data Cached in Memory:**  
+  Basic user data (name and photo) is cached for quick access across the app, so the same profiles are instantly available in **Search** and **Explore Users**.  
 
-### Caching
+---
 
-### Concurrency
+### Caching  
+- **Shared Profile Snippet Cache (RAM):**  
+  Each user’s `(name, photoUrl)` pair is cached for 5 minutes via `getProfileSnippetCacheFirst(uid)` and reused by both **Search** and **Feed** views.  
+  Reduces redundant Firestore calls and improves load performance.  
 
-### Eventual connectivity strategies
+- **Disk Cache for Other Users’ Avatars:**  
+  Profile pictures for other users are cached locally using `cached_network_image`.  
+  Cached avatars appear instantly—even after app restarts or when offline—ensuring smooth browsing in Search and Feed.  
+
+---
+
+### Concurrency  
+- **Background Search Ranking (Isolate):**  
+  The filtering and ranking logic for user search runs on a background isolate using `compute(...)`.  
+  This prevents UI lag and keeps the typing and scrolling smooth when the app handles large datasets.  
+
+---
+
+### Eventual Connectivity Strategies  
+- **Queued Uploads for Offline Projects:**  
+  When a project is created offline, it’s added to an upload queue.  
+  The app automatically retries sending it to Firestore when the connection is restored (using `connectivity_plus`).  
+  The UI indicates this transition as **“Queued → Sent”**, maintaining user feedback.  
+
+---
+
+### Business Question  
+This Business Question focused on measuring **how long it takes users to see the first visible content (TTFC – Time To First Content)** across the main sections of the TalentBridge app — specifically **Projects**, **People**, and **Search**.  
+
+To achieve this, we integrated **Firebase Performance Monitoring** with **custom traces** that capture loading and rendering time for key screens:  
+- `ttfc_projects` → measures the time from opening the feed until the project list is first displayed.  
+- `ttfc_people` → tracks loading performance of the Explore Users section.  
+- `nav_search` → records the time it takes to navigate and render the Search screen.  
+
+Each trace starts when the respective screen begins loading and stops as soon as the first frame of content is rendered.  
+These traces appear under **Custom Traces** in the Firebase Performance dashboard, where we can monitor, compare, and analyze app performance across sessions.  
+
+This implementation helps evaluate **how efficiently the app delivers initial visible content** and provides valuable data for ongoing **performance optimization and user experience improvement**.
 
 ## David Fuquen
 ### Features from Sprint 2
