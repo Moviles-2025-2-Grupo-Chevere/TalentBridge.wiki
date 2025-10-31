@@ -185,7 +185,7 @@ final remoteUrl = await storage
 ## Type 1 (2)
 Using the data of the last 1
 1. (Type 1) Using the data of the last 10 days, how long does the app take to open for users with Android phones with 3 GB RAM o less and which of the screens caused most often for the app to close? (not implemented) (M-H)
-2. (Type 1) How long does the app take to show the first content on the Home screen, the Projects list, the People list, and the User Profile screen? (not implemented) (M , Largo) (Mariana) (como hacer perfilamiento con FB analytics)
+2. (Type 1) How long does the app take to show the first content on the Home screen, the Projects list, the People list, and the Search screen? (not implemented) (M , Largo) (Mariana) 
 
 
 ## Type 2 (4)
