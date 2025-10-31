@@ -151,7 +151,7 @@ This feature ensures that users can work productively even without an internet c
 This approach demonstrates a **robust eventual consistency model**, maintaining both **data integrity and user trust** even in unstable network conditions.  
 It represents a practical and user-driven design choice that strengthens the app’s reliability during everyday use.
 
----## David Fuquen
+## David Fuquen
 ### Features from Sprint 2
 
 ### Local Storage
