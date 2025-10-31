@@ -126,13 +126,48 @@ final remoteUrl = await storage
 ## Juan Diego Lozano
 ### Features from Sprint 2
 
-### Local Storage
+## Local Storage
 
-### Caching
+- **FeedProjectEntity + FeedProjectDao + AppDatabase**: Implements persistent local storage using Room for the project feed. Keeps project data available offline and reduces Firestore reads.
+- **FeedStudentEntity + FeedStudentDao**: Defines a local cache table for the student feed, ensuring that user profiles can be displayed when offline.
+- **Save cached Projects (limit 5)**: When connected, all projects are fetched from Firestore, and only 5 are stored locally in Room for offline use.
+- **Save cached Students (limit 5)**: When connected, all public users are downloaded, and only 5 are saved locally in Room for offline access.
+- **Queue of pending Applications**: Applications submitted without an internet connection are stored locally in a queue. When connectivity is regained, they are automatically synchronized with Firestore.
+- **Saved / Favorite Projects**: Projects marked as favorites are stored locally, remaining accessible even when offline.
+- **Applied Projects cache (appliedProjectIds)**: Maintains an in-memory list (StateFlow) of applied project IDs to display real-time “Apply / Applied” states without requiring additional Firestore reads. Loaded at startup and updated reactively.
 
-### Concurrency
+---
 
-### Eventual connectivity strategies
+## Caching
+
+- **Network First with fallback to cache (Projects and Students)**: The app tries to fetch data from Firestore when online (showing all projects/students) and falls back to cached data when offline. This improves responsiveness when connected and ensures offline availability.
+- **Fallback to cache when offline**: If Firestore requests fail or no internet connection is available, cached data is displayed instead. Ensures usability under unstable network conditions.
+- **Controlled refresh**: Synchronization occurs only when the connection transitions from offline → online, preventing redundant reads.
+- **Cache of applied Projects**: Stores the applied project states in memory (StateFlow) to avoid multiple queries and provide instant feedback.
+- **Refresh synchronization**: When reconnected, cached projects and students are updated from Firestore to keep the local database consistent.
+
+---
+
+## Concurrency
+
+- **Coroutines in ViewModels**: `ProjectsViewModel` and `StudentsViewModel` use structured coroutines to execute data loading, caching, and connectivity observation in parallel without blocking the main thread.
+- **Flows for reactive state management**: Both ViewModels use Flows (`projects`, `students`, `loading`, `error`, `isOffline`) to emit real-time updates to the UI.
+- **Dispatchers.IO for I/O work**: All Firestore and Room operations are executed in background threads using `withContext(Dispatchers.IO)` to prevent UI blocking.
+- **Concurrent coroutines for Apply / Unapply actions**: Application toggles run in independent coroutines, allowing smooth user interactions even with multiple asynchronous operations.
+- **ConnectivityObserver stream**: Observes network changes and triggers data refresh and queue synchronization reactively.
+- **Flow applicationEvent**: Emits “queued” and “synced” UI events in real time for user feedback.
+- **Parallel observation of connectivity and cache**: Connectivity status and cached updates are observed concurrently to maintain synchronized UI states.
+
+---
+
+## Eventual Connectivity
+
+- **Reactive Connectivity Observer**: Detects online/offline transitions and triggers controlled refresh operations only when necessary.
+- **Network when online, Cache when offline policy**: The UI shows Firestore data when connected and local data when offline.
+- **Queued Application Sync**: Offline applications are queued and uploaded automatically to Firestore when the connection is restored.
+- **Network first, fallback to local (Projects and Students)**: Both feeds display Firestore data when online and cached data when offline.
+- **Persistent scroll state (`rememberLazyListState`)**: Keeps the user’s scroll position across recompositions or connectivity changes to ensure UI stability.
+
 
 ## Manuela Lizcano
 ### Features from Sprint 2
