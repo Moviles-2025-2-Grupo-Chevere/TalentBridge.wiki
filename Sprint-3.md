@@ -233,7 +233,7 @@ Using the data of the last 1
 
 ## Type 4 (2)
 
-1. (Type 4) By semester, what are the top 3 missing skills in each major? (not implemented) (H) (Juan Diego)
+1. (Type 4) By semester, which majors appear most frequently in the projects that receive applications? (Juan Diego)
 2. (Type 4)  Which project skills / topics led to the most accepted matches this semester? (David implemented in SP2)
 
 ## Type 5 (2)
