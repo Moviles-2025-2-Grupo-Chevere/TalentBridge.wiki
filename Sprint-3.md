@@ -87,13 +87,14 @@ final remoteUrl = await storage
 	+ The notification is sent by a firebase Function triggered by a change in firestore.
 	+ For user B, if the app is foregrounded, it will show a snackbar. Else, a notification will arrive to the phone, from which the app can be opened.
 	+ When the app is opened through the notification, a firebase analytics event is logged. 
-### Features from Sprint 2  
 
+## Mariana Ortega 
+### Features from Sprint 2  
 ### Local Storage  
-- **Create Project – Offline Outbox:**  
-  When a user creates a project without internet, the project data is temporarily stored in local storage (Hive or SQLite).  
-  Once connectivity returns, the app automatically uploads the project to Firestore using an idempotent client-generated ID to avoid duplicates.  
-  Ensures that project creation works seamlessly offline and synchronizes later.  
+- **Offline Project Creation (Outbox System):**  
+  When creating a project without internet connection, the project data is saved locally using Hive/SQLite.  
+  Once connectivity returns, the app automatically uploads the project to Firestore using a unique client-generated ID to prevent duplication.  
+  This guarantees that users can still create projects offline and sync them seamlessly once online.  
 
 - **Keep Profile Data Cached in Memory:**  
   Basic user data (name and photo) is cached for quick access across the app, so the same profiles are instantly available in **Search** and **Explore Users**.  
@@ -101,45 +102,56 @@ final remoteUrl = await storage
 ---
 
 ### Caching  
-- **Shared Profile Snippet Cache (RAM):**  
-  Each user’s `(name, photoUrl)` pair is cached for 5 minutes via `getProfileSnippetCacheFirst(uid)` and reused by both **Search** and **Feed** views.  
-  Reduces redundant Firestore calls and improves load performance.  
-
-- **Disk Cache for Other Users’ Avatars:**  
-  Profile pictures for other users are cached locally using `cached_network_image`.  
-  Cached avatars appear instantly—even after app restarts or when offline—ensuring smooth browsing in Search and Feed.  
+- **Shared Profile Snippet Cache (RAM + Disk):**  
+  Implemented a shared cache for user profiles (`getProfileSnippetCacheFirst(uid)`), storing each user's name and photo for 5 minutes.  
+  This cache is reused across the **Search** and **Feed** views, reducing Firestore calls and improving responsiveness.  
+  Profile images are cached locally using `cached_network_image`, allowing avatars to load instantly even offline or after restarting the app.  
 
 ---
 
 ### Concurrency  
 - **Background Search Ranking (Isolate):**  
-  The filtering and ranking logic for user search runs on a background isolate using `compute(...)`.  
-  This prevents UI lag and keeps the typing and scrolling smooth when the app handles large datasets.  
+  The filtering and ranking logic of user search is executed on a background isolate using `compute(...)`.  
+  This keeps the UI smooth while typing or scrolling, even when processing large lists of users.  
 
 ---
 
 ### Eventual Connectivity Strategies  
 - **Queued Uploads for Offline Projects:**  
-  When a project is created offline, it’s added to an upload queue.  
-  The app automatically retries sending it to Firestore when the connection is restored (using `connectivity_plus`).  
-  The UI indicates this transition as **“Queued → Sent”**, maintaining user feedback.  
+  When a project is created offline, it’s added to a local upload queue.  
+  Using `connectivity_plus`, the app automatically detects when the device reconnects and pushes pending uploads to Firestore.  
+  The user sees a “Queued → Sent” state transition as confirmation of successful synchronization.  
 
 ---
 
 ### Business Question  
-This Business Question focused on measuring **how long it takes users to see the first visible content (TTFC – Time To First Content)** across the main sections of the TalentBridge app — specifically **Projects**, **People**, and **Search**.  
+This Business Question focused on measuring **how long it takes users to see the first visible content (TTFC – Time To First Content)** in the main sections of the TalentBridge app — specifically **Projects**, **People**, and **Search**.  
 
-To achieve this, we integrated **Firebase Performance Monitoring** with **custom traces** that capture loading and rendering time for key screens:  
-- `ttfc_projects` → measures the time from opening the feed until the project list is first displayed.  
-- `ttfc_people` → tracks loading performance of the Explore Users section.  
-- `nav_search` → records the time it takes to navigate and render the Search screen.  
+To measure this, **Firebase Performance Monitoring** was integrated with **custom traces**:  
+- `ttfc_projects` → measures how long it takes for projects to appear.  
+- `ttfc_people` → measures how long it takes for users to load.  
+- `nav_search` → tracks navigation and render time for the Search screen.  
 
-Each trace starts when the respective screen begins loading and stops as soon as the first frame of content is rendered.  
-These traces appear under **Custom Traces** in the Firebase Performance dashboard, where we can monitor, compare, and analyze app performance across sessions.  
+Each trace starts when the screen begins loading and stops once the first frame is rendered.  
+These metrics are displayed under **Custom Traces** in Firebase Performance, allowing performance comparisons and supporting optimization decisions.  
 
-This implementation helps evaluate **how efficiently the app delivers initial visible content** and provides valuable data for ongoing **performance optimization and user experience improvement**.
+---
 
-## David Fuquen
+### Design Solutions with Eventual Connectivity Strategies and Argumentation  
+
+The **eventual connectivity design** in TalentBridge is centered on **offline project creation** and **automatic synchronization** when the device reconnects.  
+This feature ensures that users can work productively even without an internet connection and that all actions eventually sync with the backend.  
+
+**Design rationale:**  
+1. **User-Centric Resilience:** Many students use the app in low-connectivity environments; allowing project creation offline prevents frustration and workflow loss.  
+2. **Data Reliability:** Each locally stored project is tagged with a unique client-generated ID to avoid duplicate uploads once synced.  
+3. **Automated Sync:** The app uses the `connectivity_plus` listener to detect when the connection is restored and triggers the upload process automatically.  
+4. **Feedback and Transparency:** A “Queued → Sent” state visually informs users that their project is stored safely and will be sent as soon as possible.  
+
+This approach demonstrates a **robust eventual consistency model**, maintaining both **data integrity and user trust** even in unstable network conditions.  
+It represents a practical and user-driven design choice that strengthens the app’s reliability during everyday use.
+
+---## David Fuquen
 ### Features from Sprint 2
 
 ### Local Storage
