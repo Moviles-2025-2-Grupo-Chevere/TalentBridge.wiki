@@ -267,7 +267,7 @@ This implementation allows the question *"Which majors appear most frequently in
 
 ### Local Storage
 
-- **Project **
+- **Keep profile data in local storage:** All of the user profile is mirro 
 
 ### Caching
 
