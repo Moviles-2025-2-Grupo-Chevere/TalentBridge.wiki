@@ -64,8 +64,6 @@ Canva Project:
 + **Async/await Future - Save project to server**: A new project's data is uploaded to firestore asynchronously and its optional image is uploaded to firebase storage asynchronously. 
 + **Future W/out handler - Messaging ask for notification permissions and get FCM token**: Upon app startup, an async method without a handler is invoked. It first asks the user for permission to receive notifications and then obtains the FCM token. Finally, it uploads the FCM token to the server, storing it as an attribute of the user's document.
 + **Future with Future chaining (pipelining) - getting a download url with timeout and saving to shared preferences**: A future with then and  timeout is used for getting the download urls of project images and skill image icon images.
-+ **Isolate (true flutter multithreading) - Use a separate thread to generate pdf files, compress them into a zip and save them to downloads**: In the my profile -> side drawer -> download files view, it is possible to click a button that spawns a new thread that creates a pdf for each project, zips them and saves them to downloads.
-
 ```
 final remoteUrl = await storage
           .ref()
@@ -78,6 +76,7 @@ final remoteUrl = await storage
             },
           )
 ```
++ **Isolate (true flutter multithreading) - Use a separate thread to generate pdf files, compress them into a zip and save them to downloads**: In the my profile -> side drawer -> download files view, it is possible to click a button that spawns a new thread that creates a pdf for each project, zips them and saves them to downloads.
 
 ### Eventual Connectivity
 + **Local then remote -Maintain session, even offline**: Upon app startup, the firebase auth sdk is used to determine if a user session is cached. If so, the user is sent to the homepage. Else, it is sent to the login page.
