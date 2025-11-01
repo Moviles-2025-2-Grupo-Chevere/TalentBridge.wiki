@@ -32,6 +32,21 @@ Canva Project:
 
 ## Daniel Triviño
 ### Features from Sprint 2
+| Daniel | Description                          | Type of Feature                          |
+|---------|--------------------------------------|-------------------------------------------|
+|         | Smart search of users                | Smart feature / external service          |
+|         | Observer pattern for validating forms| Pattern                                   |
+|         | Avg engagement for new / old users   | Business Question w/ Firebase Analytics   |
+|         | Upload and get profile picture       | External service                          |
+|         | Create a project                     | External service                          |
+|         | Get current user's profile           | External service                          |
+|         | Get all users (for search view)      | External service                          |
+|         | Log Out                              | (part of) Authentication                  |
+|         | Navigation of App                    | General App component                     |
+|         | Projects feed UI                     | General App component                     |
+|         | Users feed UI                        | General App component                     |
+|         | Create a project UI                  | General App component                     |
+
 
 ### Local Storage
 + **Save a Project**: When clicking on the save button of a project in the main feed, the project is saved to a local SQLite database. 
