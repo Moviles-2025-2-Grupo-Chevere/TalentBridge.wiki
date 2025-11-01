@@ -19,7 +19,7 @@
 # Link to Ethics Component Video
 Youtube Video:
 
-[https://youtu.be/zqVh5m_vzTc](https://youtu.be/zqVh5m_vzTc)
+[https://youtu.be/A3NnHFdsx1U](https://youtu.be/A3NnHFdsx1U)
 
 Canva Project:
 
