@@ -330,7 +330,7 @@ To implement this analysis, a new logging function logStudentProfileClick() was 
 
 
 
-SIIII
+
 
 
 ## Juan Diego Lozano
@@ -510,7 +510,7 @@ Using the data of the last 1
 1. (Type 3) Which optional profile fields (LinkedIn link, GPA, skills tags) are left unfilled most often by students? (Juan Diego done in SP2)
 2. (Type 3) Among the active weekly uses, which core features ("Create a project", "Apply project", "Edit a profile") are used less than twicea week?
 3.  (Type 3) Which views of the mobile app represent 80% or more of the usage time weekly. (Maria Paula done in SP2)
-4. (Type 3) Does having a profile picture incresses the profile detail view of an student? (not implemented) (M-H) (Maria paula SP3)
+4. (Type 3) Does having a profile picture incresses the profile detail view of an student? (Maria paula SP3)
 
 
 ## Type 4 (2)
