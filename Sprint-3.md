@@ -12,6 +12,10 @@
 | List all features | 0 | Mandatory | Wiki |
 | Send APK of apps | 0 |  | Teams |
 
+# Link to Firebase app distribution testers group
+
+[Flutter app](https://appdistribution.firebase.dev/i/9c5b2680e27e4784)
+
 # Link to Ethics Component Video
 Youtube Video:
 
