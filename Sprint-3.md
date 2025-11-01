@@ -169,14 +169,44 @@ It represents a practical and user-driven design choice that strengthens the app
 ## David Fuquen
 ### Features from Sprint 2
 
+| Description                                                                 | Type of feature              |
+|------------------------------------------------------------------------------|-------------------------------|
+| Taking picture with camera for profile                                       | Feature that uses a sensor    |
+| Notifies the user when connectivity is lost                                  | Context aware feature         |
+| Shows the real projects from the DB in the main feed                         | External service              |
+| The user is able to apply to a project                                       | External service              |
+| A project manager is able to accept the application of a user or student     | External service              |
+| By using firebase and firestore, we are able to see the skills of accepted projects in any given period of time | Business Question |
+
+### BQ for this Sprint
+As allowed by the Professor, this is a new BQ, different from those stated in Sprint 1.
+
+BQ: What Majors apply to the most amount of Projects for a given Semester?
+
+
 ### Local Storage
 
+- Local Files: For changing the app icon from the standard Flutter Icon to our very own, personalized "Talent Bridge" icon, said icon is stored as a local file.
+- Hive: This key-value DB is used to store the project applications that must be sent once connectivity is regained. This is part of the connectivity strategies.
+- Relational DB: Possible majors for project creation are stored in an SQLite Relational DB. 
+
 ### Caching
+- By using the CachedNetworkImag, the profile picture of the users are cached in the main feed.
+- By using the CachedNetworkImag, the credit pictures are cached in the credits view.
+- By using LRU Cache, the information of the Credits View is cached.
 
 ### Concurrency
+- Isolates: By using Isolates, we are able to download all the CV's in a single .zip file.
+- Future with handler + Future with async await: By using Future with handler + Future with async await, we are able to send multiple CV's to be stored in our firestore firebase.
+- Future with handler: By using Future with handler, we are able to download any of the CVs from the Firebase Firestore.
+- Stream: By using Stream, we are able to automatically respond to the connectivity state changes without manually polling the network status. This is part of the eventual connectivity strategy.
+- Future: By using future, we are able to delete Project Applications from the Applications Queue. This is also part of the eventual connectivity strategies.
 
 ### Eventual connectivity strategies
-
+- Main Feed: The user is able to see the projects in its main feed even without internet. This work was done hand by hand with Daniel Triviño. In my particular case, I contributing by caching the profile images of the project's creators so that the user can still see it even without internet connection. The actual information of the projects (skills, name, etc.) is handled by Firebase's caching.
+- Sending Project Application funcionality: The eventual connectivity handling works through a combination of queueing and reactive monitoring. When a user submits a project application, the system first attempts an immediate upload via enqueueProjectApplyUpload(). If it fails (due to no internet), the application is stored in both the in-memory state and persisted to a Hive database for durability. A StreamSubscription continuously monitors connectivity changes using the connectivity_plus package. When the device regains internet connection, the stream automatically triggers processQueue(), which iterates through all pending applications and attempts to upload them. Successfully uploaded applications are removed from the queue, while failures halt processing (assuming connection was lost again). This approach ensures no data is lost during offline periods, and uploads resume automatically without user intervention once connectivity is restored.
+- Sending CVs: When a user selects CVs via _pickAndUploadCVs(), instead of directly calling fb.uploadMultipleCVs(), the files would be enqueued into a Hive-persisted upload queue managed by a CVUploadNotifier (similar to ProjectApplyUploadNotifier). The notifier would store the local file paths, attempt immediate upload, and queue any failures due to connectivity issues. A StreamSubscription would monitor connectivity changes via connectivity_plus, and automatically trigger processQueue() when internet is restored. Each CV would be uploaded sequentially from the queue, with successful uploads removed from both the in-memory state and Hive storage. This ensures CVs are never lost due to temporary network issues and automatically sync when connectivity returns, providing the same resilient user experience as the project application feature.
+- Credits View: By caching the images and information of the Credits View, the user is able to see it even after losing connection to internet. 
 # Kotlin
 
 ## Maria Paula Murillo
