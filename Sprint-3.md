@@ -292,6 +292,44 @@ BQ: What Majors apply to the most amount of Projects for a given Semester?
 
 ### Business Question
 
++ (Type 3) Does having a profile picture incresses the profile detail view of an student? 
+
+### Overview
+
+To explore whether having a profile picture increases the number of profile detail views for a student, I instrumented the app with Firebase Analytics events. Each time a user clicked on a student profile, a custom event (student_profile_click) was logged, including metadata such as the sender UID, recipient UID, and a flag indicating whether the viewed profile had an avatar. This setup allowed us to collect reliable, real-time interaction data directly from user behavior rather than assumptions. By analyzing these events in Firebase, we could compare click frequencies between profiles with and without pictures, effectively quantifying how visual identity impacts engagement and discoverability within the Talent Bridge network.
+
+### Implementation Summary
+
+To implement this analysis, a new logging function logStudentProfileClick() was added to the AnalyticsManager. This function records a custom Firebase Analytics event named student_profile_click, including parameters such as the student’s UID (student_id), the viewer’s UID (viewer_id), the student’s name, and a boolean field (has_avatar) indicating whether the profile has a picture. This function is called inside the StudentCard component in both the LeaderFeedScreen and SearchScreen, triggering every time a user taps on a student profile. Each event is sent asynchronously through Firebase Analytics, ensuring minimal UI impact and enabling later segmentation and correlation of data (e.g., comparing click counts for profiles with and without avatars).
+
+### Event Tracking Details
+
+**Event name:**  
+`student_profile_click`
+
+**Parameters sent to Firebase Analytics:**
+
+| Parameter | Description |
+|------------|-------------|
+| `viewer_id` | The UID of the user who clicked on another student’s profile. |
+| `student_id` | The UID of the student whose profile was opened. |
+| `student_name` | The display name of the student, included for readability in analytics reports. |
+| `has_avatar` | Boolean (`true`/`false`) indicating whether the student has a profile picture. |
+| `source_screen` | Identifies from which screen (`LeaderFeed`, `Search`, etc.) the profile was accessed. |
+
+
+### Concurrency Implementation Summary
+
+| # | Concurrency Type | Implementation | Description |
+|---|------------------|----------------|--------------|
+| 1 | **Structured Concurrency (Coroutines in ViewModels)** | `ProjectsViewModel`, `StudentsViewModel`, `SearchViewModel` | Used `viewModelScope.launch` to perform Firestore reads, Room caching, and network synchronization without blocking the main thread. All asynchronous operations are automatically canceled when the ViewModel is cleared. |
+| 2 | **Flows for Reactive State Management** | `projects`, `students`, `loading`, `error`, `isOffline`, `termProgress` | State variables were implemented as `MutableStateFlow` and collected in the UI using `collectAsState()`, enabling real-time UI updates when data changes or connectivity transitions occur. |
+| 3 | **Parallel Coroutines for Search and Sync** | `SearchViewModel` | Used multiple coroutines in parallel to handle simultaneous operations: Firestore search, local cache fallback, and progress tracking (`searchParallel`). This allows searches to continue smoothly even if the user types multiple terms quickly. |
+| 4 | **Concurrent Observation of Connectivity and Cache** | `StudentsViewModel` | Runs two concurrent coroutines: one observes `AndroidConnectivityObserver` to detect network changes, while the other listens to local Room cache updates. When the connection is restored, both flows synchronize automatically, refreshing Firestore data without freezing the UI. |
+
+
+
+
 
 
 
