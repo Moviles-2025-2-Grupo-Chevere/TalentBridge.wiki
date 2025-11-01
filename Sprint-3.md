@@ -232,15 +232,68 @@ BQ: What Majors apply to the most amount of Projects for a given Semester?
 # Kotlin
 
 ## Maria Paula Murillo
-### Features from Sprint 2
+---
 
-### Local Storage
+## **Features from Sprint 2 and 3**
 
-### Caching
+| # | Feature | Description |
+|---|----------|--------------|
+| 1 | *Search by Skills and Names* | Implements a dynamic search bar that parses comma- or space-separated input and supports both “any” (partial match) and “all” (strict match) modes to query student profiles. |
+| 2 | *Offline Search* | Enables offline search by filtering cached student data from Room (`FeedStudentDao`), matching both skills and names without requiring connectivity. |
+| 3 | *Student Feed (Online)* | Displays public student profiles retrieved from Firestore with reactive UI states (`loading`, `error`, `isOffline`). |
+| 4 | *Student Feed (Offline)* | When no internet connection is available, the app loads the last cached student profiles from Room to ensure offline functionality. |
+| 5 | *Automatic Refresh after Reconnection* | When connectivity is restored, the ViewModel automatically re-fetches data from Firestore if the last load was offline, ensuring up-to-date results. |
+| 6 | *Firebase Analytics – Profile Click Events* | Logs custom events (`student_profile_click`) when a user opens another student’s profile, including sender UID, recipient UID, and avatar presence. |
+| 7 | *Reactive Connectivity Dialog* | Displays a visual dialog when the user loses connectivity and dismisses it automatically once internet access is restored. |
+| 8 | *Skill Progress Tracking in Search* | Shows per-term progress indicators for search queries using `FirestoreSearchRepository.TermSearchProgress` updates in real time. |
 
-### Concurrency
+---
 
-### Eventual connectivity strategies
+## **Local Storage**
+
+- **FeedStudentEntity + FeedStudentDao + AppDatabase**: Implements persistent local storage for student profiles using Room to ensure offline access and reduced Firestore reads.  
+- **Full Cache Sync (limit 200)**: When online, all student profiles are downloaded and stored locally for future offline sessions.  
+- **Offline-first Initialization**: On app startup, if there is no connection, Room is used as the initial data source instead of Firestore.  
+- **Local Query Execution**: Search queries executed offline use cached Room data to return relevant matches.  
+- **Domain Model Mapping**: Cached entities are converted into domain-level `User` objects via a mapping extension (`toUser()`), maintaining data consistency.  
+
+---
+
+## **Caching**
+
+- **ProfileMemoryCache (in-memory)**: Stores lightweight profile summaries (name, avatar) in memory using a `ConcurrentHashMap` with a 5-minute TTL for faster repeated lookups.  
+- **Room Cache (persistent)**: Stores complete student profiles retrieved from Firestore for offline access.  
+- **Network-first with Local Fallback**: Online results are preferred; if unavailable, the app automatically retrieves data from cache.  
+- **Offline Query Matching**: Local cache queries match skills and names even when offline, ensuring relevant results.  
+- **Background Cache Writes**: Firestore data is written to Room asynchronously using background coroutines to avoid UI delays.  
+
+---
+
+## **Concurrency**
+
+- **Structured Coroutines (`viewModelScope`)**: All Firestore and Room operations run concurrently without blocking the main thread.  
+- **Reactive Flows (`MutableStateFlow`)**: UI states (`uiState`, `students`, `loading`) emit live updates to Compose in real time.  
+- **`Dispatchers.IO` for I/O-bound Work**: Heavy data operations execute on background threads for improved performance.  
+- **Concurrent Search Flow**: Search input leverages `debounce(300)` and `flatMapLatest` to cancel outdated coroutines as the user types.  
+- **Automatic Refresh after Connectivity Return**: When network connectivity is restored, a concurrent coroutine automatically triggers a data refresh.  
+- **Parallel Connectivity and Cache Observation**: Network changes and cached data updates are observed simultaneously to keep the UI synchronized.  
+
+---
+
+## **Eventual Connectivity**
+
+- **Reactive Connectivity Observer**: Uses `AndroidConnectivityObserver.observe()` to continuously monitor network changes and react to online/offline transitions.  
+- **Online-first, Offline-fallback Strategy**: Displays Firestore data when connected and seamlessly falls back to cached Room data when offline.  
+- **Automatic Re-synchronization**: If the last operation was offline, the app re-executes the same request automatically once internet access returns.  
+- **Self-Healing Behavior**: Ensures the UI transitions smoothly from cached data to live Firestore data without user input.  
+- **Event Logging Queue**: Firebase Analytics events are queued locally when offline and synchronized automatically once reconnected.  
+
+---
+
+### Business Question
+
+
+
 
 ## Juan Diego Lozano
 
