@@ -221,7 +221,25 @@ BQ: What Majors apply to the most amount of Projects for a given Semester?
 ### Eventual connectivity strategies
 
 ## Juan Diego Lozano
-### Features from Sprint 2
+
+
+## Features from Sprint 2 and 3
+
+| # | Feature | Description |
+|---|----------|--------------|
+| 1 | *Apply to a Project* | Allows a user to apply to a project directly from the feed. The app updates the project’s application list in Firestore and shows immediate UI feedback (“Applied”). |
+| 2 | *Apply to a Project Offline* | If the user is offline, the application is queued locally in Room. When connectivity is restored, queued applications are automatically synchronized with Firestore. |
+| 3 | *View Project Feed* | Displays all available projects retrieved from Firestore. Supports live updates and reactive UI states (loading, error, isOffline). |
+| 4 | *View Project Feed Offline* | When the device has no internet connection, the app loads the last 5 cached projects from Room, ensuring the feed remains functional offline. |
+| 5 | *View Student Feed* | Displays the public student profiles retrieved from Firestore, allowing users to explore potential collaborators. |
+| 6 | *View Student Feed Offline* | When offline, the app loads the last 5 cached student profiles stored locally in Room, keeping the UI consistent. |
+| 7 | *Save Projects as Favorites* | Users can save or unsave projects. Favorite projects are stored locally in Room and remain accessible offline. |
+| 8 | *Take Profile Picture* | Integrates the device’s camera to capture a new profile picture and upload it to Firebase Storage. The image URL is updated in the user’s Firestore profile. |
+| 9 | *Upload and Get Profile Picture* | Retrieves the user’s profile picture from Firebase Storage and displays it in the app. The image is stored locally to reduce load times. |
+| 10 | *Get Current User’s Profile* | Fetches and displays the user’s personal data (name, major, contact info) from Firestore in the profile section. |
+| 11 | *Connectivity Status Notification* | Uses a reactive connectivity observer to detect when the internet connection is lost or restored, notifying the user with a visual message. |
+| 12 | *Business Question – Empty Fields in Profiles* | Identifies users with incomplete profiles by tracking which profile fields are empty. Helps evaluate data completeness in the user base. |
+| 13 | *Business Question – Majors in Applied Projects* | Tracks which majors most frequently appear in projects receiving applications. Implemented via Firebase Analytics (project_application event). |
 
 ## Local Storage
 
@@ -293,17 +311,71 @@ This implementation allows the question *"Which majors appear most frequently in
 
 
 ## Manuela Lizcano
-### Features from Sprint 2
+### Features from Sprint 2 and 3
+
+| # | Feature | Description |
+|---|----------|--------------|
+| 1 | *Upload multiple CV for a student* | Allows attaching several resumes (e.g., EN/ES) and stores metadata; uploads are queued if offline. |
+| 2 | *Delete a CV from a user* | Removes a selected resume and enqueues the delete to Firestore/Storage when connectivity returns. |
+| 3 | *Pop up while working offline* | Shows an offline dialog informing edits are saved locally and will auto-sync on reconnect. |
+| 4 | * Search of students based on their skills* | Multi-term reactive search (parallel per term) with LRU cache and case-insensitive matching. |
+| 5 | *Get profile information of student with external service* | Fetches a student’s public profile from Firestore and refreshes the local cache when online. |
+| 6 | *Get profile information of certain students based of certain students based on the skills* | Queries Firestore for students matching given skills and merges results across terms. |
+| 7 | *(Type 2) On average, how many days have passes since students last updated their portfolios in the app?* | Firebase Analytics |
+| 8 | (Type 3) Among the active weekly uses, which core features ("Create a project", "Apply project", "Edit a profile") are used less than twicea week?  | Firebase analytics |
+| 9 | *Define sets of rules of external service* | Firestore |
+| 10 | *Creation of UI* | Composable screens of the app |
+| 11 | *Persistence of profile of students with strategies of Sprint 3* | Local storage, cache |
+| 12 | *Persistence of CVs of students with strategies of Sprint 3* | Multithreating, local storage, cache  |
+
+
 
 ### Local Storage
 
-- **Keep profile data in local storage:** All of the user profile is mirro 
+- **Keep profile data in local storage:** All of the user profile is mirrored in DataStore as JSON. And there is a buffer for offline edits, in order so that the profile is always readable offline. 
+- **Keep profile picture in local storage:** Avatars of photos are saved to app files and the local file URI, the new changes to upload are queued. 
+- **Offline CV list and operations:** Thre resume of the studen is persisted with DataStore. The edits over the new CV or the deletes are enqueued in FIFO JSON queues in order to eventual sync. 
+- **Verifie cold-start offline:** profile load from DataSotre without network. 
+
+
+
 
 ### Caching
+- **Image cache:** Use of Coil (AsyncImage) provides automatic memory+disk caching for local file URIs and remore URLS, the photo of the user is showed instantly and stays cached offiline.
+- **Management of profile:** All the data is persisted offlie, this uses the SparseArray, DataStore and Firestore, in order to maintain updated the profile data of the student.
+- **Search results:** LRU in memory cache stores normalized queries in order to return instant results based on the skills search by the students in the search. 
+
+
+
 
 ### Concurrency
 
+- **Flow Connectivity stream:** Exposes online/offline as a Flow this helps in order to coller to reach to changes
+- **Async/Await for user photo:** All profile and photos of users are captures as local files and then offline, and this are switch back based on the state of the connectivity of the app. 
+- **Parallel multi-term seach:** If there is a search of multiple terms, a single coroutine is created for each one of the terms. 
+- **Coalesced request in search:** The search is normalized and searches are reuses in case of having the same normalized query. 
+- **Bounded concurrent uploads (Semaphore):** Batch CV uploads run in parallel, this prevents UI janks, timeouts and improving storage usage. 
+
+
+
 ### Eventual connectivity strategies
+- **Local then remote - Profile:** The profile of the student is fully usable offline using DataStore/SparseArrya and it refreshes from Firestore when online. 
+- **Queue upload - User image:** If the photo is captured offiline, the photo is stored locally, flagged as pendient, and then this is uploaded to the firebase storage, when the connection is restablished in firestore is updated afterward. 
+- **Repository of profile:** repository offline-first for the profile
+- **Local then remote - CV - edit:** Rename/language changes and apply locally first and are queued using DataStore, and sync automatically when is reconnected. 
+- **Local then remote - CV - delete:** Delete the CV using a queued for deleting with JSON, the delete is made in the Firestore and Firebase Storage when the connection is restablished. 
+
+
+### Business Question
++ (Type 3) Among the active weekly uses, which core features ("Create a project", "Apply project", "Edit a profile") are used less than twicea week?
+
+### Overview
+This Business Question analyzes the are the ones with less usage amoung the students. This analyses which functions are the ones that generate the most value to the app and the usage that the users have with the app. 
+
+### Implementation Summary
+We used Firebase Analytics in order to analyse the usage of the users. In order to implement this BQ, the strategy used was based on events for each one of the functions, in order to register the level of usage of each funcionality. This information is later used to calculate relevant analytics and statistics that show contextual information that help for analysis. 
+
+
 
 # 6. Business questions
 
@@ -323,7 +395,7 @@ Using the data of the last 1
 ## Type 3 (4)
 
 1. (Type 3) Which optional profile fields (LinkedIn link, GPA, skills tags) are left unfilled most often by students? (Juan Diego done in SP2)
-2. (Type 3) Among active weekly users, which core features (“Join team,” “Request mentorship,” “Upload portfolio,” “Get certificate”) are used less than twice a week? (not implemented) (T(rivial)) (Manu)
+2. (Type 3) Among the active weekly uses, which core features ("Create a project", "Apply project", "Edit a profile") are used less than twicea week?
 3.  (Type 3) Which views of the mobile app represent 80% or more of the usage time weekly. (Maria Paula done in SP2)
 4. (Type 3) Does having a profile picture incresses the profile detail view of an student? (not implemented) (M-H) (Maria paula SP3)
 
