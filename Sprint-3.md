@@ -47,6 +47,7 @@ Canva Project:
 + **Cached images for projects**: The images for each project are stored in Firebase Storage. When they are pulled into the app, they are cached with the CachedNetworkImage widget.
 	+ **Take picture for project**: In the create project view, it is now possible to select a photo from the gallery that will be sent to the server.
 + **Cached images for skill icons**: When Skills are pulled from firestore, they include a label and an icon name. This icon name is the name of an image in firebase storage. On the select skills view, for each icon name a download url is obtained from firebase storage. This is used to display a cached image using Cached Network Image.
++ **Cached profile banner image**: The profile banner image (the wide one at the top of the my-profile view) is obtained by getting and caching the download url and displaying the cached image using the cached network image widget.
 
 ### Concurrency
 + **Stream - Connectivity Stream**: 
@@ -63,6 +64,7 @@ Canva Project:
 + **Async/await Future - Pick image for project**: An image for a project can be picked asynchronously from the gallery or filesystem using the Image Picker package. 
 + **Async/await Future - Save project to server**: A new project's data is uploaded to firestore asynchronously and its optional image is uploaded to firebase storage asynchronously. 
 + **Future W/out handler - Messaging ask for notification permissions and get FCM token**: Upon app startup, an async method without a handler is invoked. It first asks the user for permission to receive notifications and then obtains the FCM token. Finally, it uploads the FCM token to the server, storing it as an attribute of the user's document.
++ **Async / Await Futures - Pick image from gallery for profile banner**: The user can click on the banner on the top of its own profile page, pick a picture from the gallery and upload it to firebase storage. Then it obtains a download url asynchronously to display it.
 + **Future with Future chaining (pipelining) - getting a download url with timeout and saving to shared preferences**: A future with then and  timeout is used for getting the download urls of project images and skill image icon images.
 ```
 final remoteUrl = await storage
