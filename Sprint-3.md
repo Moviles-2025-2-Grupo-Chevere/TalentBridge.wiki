@@ -369,11 +369,11 @@ This implementation allows the question *"Which majors appear most frequently in
 ### Business Question
 + (Type 3) Among the active weekly uses, which core features ("Create a project", "Apply project", "Edit a profile") are used less than twicea week?
 
-### Overview
-This Business Question analyzes the are the ones with less usage amoung the students. This analyses which functions are the ones that generate the most value to the app and the usage that the users have with the app. 
+#### Overview
+ + This Business Question analyzes the activiy of the users in the app. This BQ helps us analyse the functionalities in the app that generate the least maount of value for the users. 
 
-### Implementation Summary
-We used Firebase Analytics in order to analyse the usage of the users. In order to implement this BQ, the strategy used was based on events for each one of the functions, in order to register the level of usage of each funcionality. This information is later used to calculate relevant analytics and statistics that show contextual information that help for analysis. 
+#### Implementation Summary
+ + Firebase Analytics was used in order to analyse the usage of the users. The strategy used to implement the BQ is based on events for each one of the functions, in order to register the level of usage of each one of the funcionalities. This information is later used to calculate relevant analytics and statistics that show contextual information of the app. 
 
 
 
