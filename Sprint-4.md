@@ -41,7 +41,7 @@ As for proposed revenue, the app will remain free to ensure accessibility for bo
 TODO
 
 ### 3.2 David
-TODO
+What is the average time it takes for a Professor/Leader to change an application status from "Received" to "Accepted"?
 
 ### 3.3 Mariana
 TODO
