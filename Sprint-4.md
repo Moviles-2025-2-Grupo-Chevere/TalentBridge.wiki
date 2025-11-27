@@ -44,7 +44,8 @@ TODO
 What is the average time it takes for a Professor/Leader to change an application status from "Received" to "Accepted"?
 
 ### 3.3 Mariana
-TODO
+## What is the percentage of search queries that return "0 results," and what are the specific keywords associated with those dead ends?
+
 
 ### 3.4 Juan Diego
 TODO
