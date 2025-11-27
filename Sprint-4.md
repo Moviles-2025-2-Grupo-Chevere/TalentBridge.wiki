@@ -3,7 +3,14 @@
 ## 1. Value Proposition
 Propose and justify the value proposition of your app basing on your implemented features, implemented business questions, proposed revenue model, and collected data.
 
-TODO: DAVID
+TalentBridge is an intelligent collaboration platform designed to connect students with the right academic and extracurricular projects through advanced skill-based matching. By combining semantic search, ranked filtering, and rich media profiles (including multiple CVs, banners, and cached images), the app allows students to showcase their talent while enabling project managers to quickly find qualified candidates. Its resilient architecture ensures that all key actions (creating projects, editing profiles, uploading CVs, and applying to opportunities) function even with unstable or intermittent internet connectivity, thanks to robust local caching, outbox queues, and automatic synchronization on reconnect.
+
+Beyond facilitating collaboration, TalentBridge offers universities and project leaders a powerful analytics layer that transforms activity data into actionable insights. The platform tracks engagement patterns, skill demand trends, inactive users, feature usage frequency, and application behaviors across majors. These insights support informed academic decisions, optimize opportunity distribution, and strengthen institutional oversight. By merging reliable offline access, smart talent matching, and real-time engagement analytics, TalentBridge delivers a modern, data-driven solution for improving student collaboration and visibility.
+
+As for proposed revenue, the app will remain free to ensure accessibility for both students and professors, while generating revenue through targeted ads and sponsorships from companies offering courses, internships, or tools relevant to students, as well as through voluntary donations from users and institutions who value the platform’s role in connecting talent with opportunities.
+
+
+
 
 ## 2 Micro-optimizations
 
