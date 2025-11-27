@@ -61,7 +61,37 @@ TODO
 TODO
 
 ### 4.2 David
-TODO
+
+Previous implemented feaures:
+
+| Description | Type of feature |
+|-------------|------------------|
+| Taking picture with camera for profile | Feature that uses a sensor |
+| Notifies the user when connectivity is lost | Context aware feature • Eventual Connectivity |
+| Shows the real projects from the DB in the main feed | External service • Caching • Eventual Connectivity |
+| The user is able to apply to a project | External service • Eventual Connectivity • Local Storage • Concurrency |
+| A project manager is able to accept the application of a user or student | External service |
+| By using Firebase and Firestore, we are able to see the skills of accepted projects in any given period of time | Business Question |
+| BQ: What Majors apply to the most amount of Projects for a given Semester? | Business Question |
+| Local Files: App icon stored locally | Local Storage |
+| Hive: Stores project applications to send when connectivity returns | Local Storage • Eventual Connectivity |
+| Relational DB: Majors stored in SQLite | Local Storage |
+| CachedNetworkImage for profile pictures in main feed | Caching |
+| CachedNetworkImage for credit pictures | Caching |
+| LRU Cache for credits view information | Caching |
+| Isolates: Download all CVs in a single ZIP | Concurrency |
+| Future (handler + async/await) to send multiple CVs to Firestore | Concurrency |
+| Future with handler to download any CV | Concurrency |
+| Stream to respond to connectivity changes | Concurrency • Eventual Connectivity |
+| Future to delete project applications from queue | Concurrency • Eventual Connectivity |
+| Main Feed works offline through Firebase caching + image caching | Eventual Connectivity • Caching |
+| Sending project application with queue + Hive + stream monitoring | Eventual Connectivity • Local Storage • Concurrency |
+| Sending CVs via queue + Hive + stream monitoring | Eventual Connectivity • Local Storage • Concurrency |
+| Credits View cached to work offline | Eventual Connectivity • Caching |
+
+Feature implemented for this Sprint:
+
+In order to use Concurrency, Local Storage and Eventual connectivity, the new feature will allow the user to upload Portfolios into Firebase. It will use Hive (Local Storage) to create a queue of portfolios to send when connectivity is regained (Eventual Connectivity) for them to be sent asynchronously (Concurrency). 
 
 ### 4.3 Mariana
 TODO
