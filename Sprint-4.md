@@ -30,14 +30,124 @@ As for proposed revenue, the app will remain free to ensure accessibility for bo
 
 ### 2.2 Kotlin Micro-optimizations:
 
-##### 2.2.1 Profiling Before Micro-optimizations:
-Analisis with track memory consumption: 
-<img width="2932" height="1734" alt="image" src="https://github.com/user-attachments/assets/cd898e26-e040-4f09-ba94-076d5ea97cf4" />
+## 2.2.1 Profiling Before Micro-optimizations
 
-<img width="2860" height="1732" alt="image" src="https://github.com/user-attachments/assets/7b90e6c5-b5f1-4cc3-8cfd-ea8e37b25424" />
+This section documents the baseline performance of the *Talent Bridge* application before applying any micro-optimizations. Two main Android Studio Profiler tools were used:
 
-Analisis with View Live Telemetry:
+- **Track Memory Consumption (Java/Kotlin Allocations)**
+- **View Live Telemetry (real-time CPU, memory and thread activity)**
 
+The goal of this profiling session is to identify memory usage patterns, CPU load behavior, and internal component activity to establish a measurable baseline for comparison after the optimization phase.
+
+---
+
+## Evidence – Profiling Screenshots
+
+### **Track Memory Consumption Analysis**
+
+#### **Memory Usage Timeline**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/cd898e26-e040-4f09-ba94-076d5ea97cf4" width="85%">
+</p>
+
+#### **Allocation Size Tree Visualization**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7b90e6c5-b5f1-4cc3-8cfd-ea8e37b25424" width="85%">
+</p>
+
+---
+
+### **View Live Telemetry Analysis**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5c55ae09-5ea5-4412-8bdd-6ff07c484e1a" width="85%">
+</p>
+
+---
+
+## A. Memory Profiling – Track Memory Consumption
+
+Memory behavior aligns with what is typically expected in Jetpack Compose applications, where a significant portion of memory is used by internal UI tree structures. Several relevant insights were identified:
+
+### 1. Total Memory Usage
+- **Total Memory:** ~431–436 MB  
+- **Java Heap:** ~27–37 MB  
+- **Native Heap:** ~217–254 MB  
+- **Graphics:** ~79–103 MB  
+
+Native memory is the largest contributor to overall usage, primarily due to Compose’s rendering and graphics pipeline.
+
+### 2. Classes With the Highest Allocation Counts
+Most frequent allocations come from internal Compose structures:
+
+- `SemanticsNode`
+- `LayoutNode`
+- `InnerNodeCoordinator`
+- `MeasurePassDelegate`
+- `MutableVector`
+- `ArrayList` / `LinkedHashMap$Entry`
+
+These patterns indicate:
+- Frequent recompositions,
+- Continuous layout measurement,
+- Dynamic updates in Compose’s UI tree.
+
+### 3. Allocation / Deallocation Behavior
+- No evidence of memory leaks.
+- Deallocations scale proportionally with allocations.
+- Timeline shows recurring peaks—consistent with intensive UI interactions such as scrolling or screen changes.
+
+
+---
+
+## B. Live Telemetry – CPU & Thread Activity
+
+Real-time telemetry helps illustrate how the app behaves under normal usage.
+
+### 1. CPU Usage
+- CPU fluctuates between **20% and 70%**, with short spikes approaching **100%**.
+- Spikes align with:
+  - UI transitions,
+  - rendering phases,
+  - asynchronous data operations.
+
+Most active threads include:
+- `MainActivity`,
+- `FirestoreWorker`,
+- Compose runtime threads (e.g., `FrameClock`, `Choreographer`).
+
+### 2. Thread Activity
+More than **90 active threads** were recorded. These include:
+- rendering threads,
+- background workers,
+- GC and JIT compiler threads.
+
+While normal for a reactive UI + Firestore app, this highlights potential areas for optimization in background operations.
+
+### 3. Real-Time Memory Behavior
+- The graph displays a typical “sawtooth” GC pattern—healthy memory cleanup cycles.
+- Graphics memory (~100 MB) constitutes a major part of usage, reinforcing the rendering-intensive nature of the app.
+
+---
+
+## C. Baseline Conclusions
+
+1. **No memory leaks detected**, but the app exhibits high allocation activity due to Compose’s rendering pipeline.
+2. **Native and graphics memory dominate usage**, showing the UI layer is the main performance driver.
+3. **CPU usage spikes** suggest possible inefficiencies during navigation, scrolling, and dynamic content updates.
+4. **Compose internal structures produce most allocations**, expected but improvable via:
+   - reducing unnecessary recompositions,
+   - stabilizing state,
+   - optimizing list rendering.
+5. Overall, **the app is stable but has clear optimization opportunities**:
+   - Improve recomposition efficiency,
+   - Minimize heavy work on the main thread,
+   - Optimize Firestore and ViewModel operations,
+   - Reduce graphical overhead where possible.
+
+This baseline will serve as the reference point for evaluating the effectiveness of the micro-optimizations applied in the next phase.
+
+
+### 2.2.2 Micro-optimizations
 
 - TODO
 - TODO
