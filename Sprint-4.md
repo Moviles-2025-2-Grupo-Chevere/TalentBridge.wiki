@@ -30,6 +30,15 @@ As for proposed revenue, the app will remain free to ensure accessibility for bo
 
 ### 2.2 Kotlin Micro-optimizations:
 
+##### 2.2.1 Profiling Before Micro-optimizations:
+Analisis with track memory consumption: 
+<img width="2932" height="1734" alt="image" src="https://github.com/user-attachments/assets/cd898e26-e040-4f09-ba94-076d5ea97cf4" />
+
+<img width="2860" height="1732" alt="image" src="https://github.com/user-attachments/assets/7b90e6c5-b5f1-4cc3-8cfd-ea8e37b25424" />
+
+Analisis with View Live Telemetry:
+
+
 - TODO
 - TODO
 - TODO
