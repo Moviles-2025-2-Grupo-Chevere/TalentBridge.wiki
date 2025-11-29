@@ -151,7 +151,7 @@ This baseline will serve as the reference point for evaluating the effectiveness
 
 
 
-### **FirestoreSearchRepository.kt – Code Before Micro-optimizations**
+### **FirestoreSearchRepository.kt – Code Before Micro-optimizations** ( Juan Diego Lozano)
 
 #### **Part 1**
 <p align="center">
