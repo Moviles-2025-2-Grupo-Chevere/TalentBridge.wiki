@@ -560,11 +560,55 @@ In order to use Concurrency, Local Storage and Eventual connectivity, the new fe
 | 23 | Debounce processing for heavy search + comments retrieval | **Micro-Optimization** | Implemented `Timer(Duration(milliseconds: 300))` debounce to delay full search execution until typing stabilizes, lowering CPU load and avoiding rebuild cost spikes. | `Search` → `_onQueryChanged()` |
 
 
-### 4.4 Juan Diego
-TODO
+### 4.4 Juan Diego Lozano
+
+## Features from Sprint 2, 3 and 4
+
+| # | Feature | Description |
+|---|---------|-------------|
+| 1 | Apply to a Project | Allows a user to apply to a project directly from the feed. The app updates the project’s application list in Firestore and shows immediate UI feedback (“Applied”). |
+| 2 | Apply to a Project Offline | If the user is offline, the application is queued locally in Room. When connectivity is restored, queued applications are automatically synchronized with Firestore. |
+| 3 | View Project Feed | Displays all available projects retrieved from Firestore. Supports live updates and reactive UI states (loading, error, isOffline). |
+| 4 | View Project Feed Offline | When the device has no internet connection, the app loads the last 5 cached projects from Room, ensuring the feed remains functional offline. |
+| 5 | View Student Feed | Displays the public student profiles retrieved from Firestore, allowing users to explore potential collaborators. |
+| 6 | View Student Feed Offline | When offline, the app loads the last 5 cached student profiles stored locally in Room, keeping the UI consistent. |
+| 7 | Save Projects as Favorites | Users can save or unsave projects. Favorite projects are stored locally in Room and remain accessible offline. |
+| 8 | Take Profile Picture | Integrates the device’s camera to capture a new profile picture and upload it to Firebase Storage. The image URL is updated in the user’s Firestore profile. |
+| 9 | Upload and Get Profile Picture | Retrieves the user’s profile picture from Firebase Storage and displays it in the app. The image is stored locally to reduce load times. |
+| 10 | Get Current User’s Profile | Fetches and displays the user’s personal data (name, major, contact info) from Firestore in the profile section. |
+| 11 | Connectivity Status Notification | Uses a reactive connectivity observer to detect when the internet connection is lost or restored, notifying the user with a visual message. |
+| 12 | Business Question – Empty Fields in Profiles | Identifies users with incomplete profiles by tracking which profile fields are empty. Helps evaluate data completeness in the user base. |
+| 13 | Business Question – Majors in Applied Projects | Tracks which majors most frequently appear in projects receiving applications. Implemented via Firebase Analytics (`project_application` event). |
+| 14 | Comment Functionality | Enables users to add and view comments on projects. Comments are stored in Firestore and can be refreshed in real time to foster discussion around each project. |
+| 15 | Business Question – Saved vs. Applied | “Saved vs. Applied: What is the conversion rate of the ‘Save for Later’ bookmark feature?” Measures how often students who bookmark a project later return to submit an application. |
+| 16 | Comment Bottom Sheet | Implements a bottom-sheet UI for comments, displaying the comment list and an input field without leaving the current screen, improving usability and focus. |
+| 17 | Micro-optimization | Applied a micro-optimization using local storage. |
+
 
 ### 4.5 Manuela
-TODO
+
+## Manuela Lizcano
+### Features from Sprint 2, 3 and 4
+
+| # | Feature | Description |
+|---|---------|-------------|
+| 1 | Upload Multiple CVs for a Student | Allows attaching several resumes (e.g., EN/ES) per student and stores metadata; uploads are queued if offline. |
+| 2 | Delete a CV from a User | Removes a selected resume and enqueues the delete to Firestore/Storage when connectivity returns. |
+| 3 | Pop-up While Working Offline | Shows an offline dialog informing that edits are saved locally and will auto-sync on reconnect. |
+| 4 | Search Students Based on Their Skills | Multi-term reactive search (parallel per term) with LRU cache and case-insensitive matching. |
+| 5 | Get Profile Information of Student via External Service | Fetches a student’s public profile from Firestore and refreshes the local cache when online. |
+| 6 | Get Profiles of Students Based on Skills | Queries Firestore for students matching given skills and merges results across terms. |
+| 7 | (Type 2) Days Since Last Portfolio Update | On average, how many days have passed since students last updated their portfolios in the app? Implemented with Firebase Analytics. |
+| 8 | (Type 3) Weekly Usage of Core Features | Among active weekly users, which core features ("Create a project", "Apply project", "Edit a profile") are used less than twice a week? Implemented with Firebase Analytics. |
+| 9 | Define Sets of Rules for External Service | Defines and stores rule sets in Firestore to control how the external service behaves. |
+| 10 | Creation of UI | Composable screens of the app using Jetpack Compose. |
+| 11 | Persistence of Student Profiles with Sprint 3 Strategies | Local storage and cache strategies to persist profile data offline and keep it in sync when online. |
+| 12 | Persistence of Student CVs with Sprint 3 Strategies | Multithreading, local storage, and caching strategies to persist CVs and synchronize them with Firestore/Storage. |
+| 13 | Upload Portfolio | Allows students to upload a portfolio (e.g., PDF or URL) associated with their profile; supports offline queuing and later synchronization with Firestore/Storage. |
+| 14 | Business Question – Editing profile | “What percentage of users who tap “Edit profile” successfully save their changes?" |
+| 15 | Portfolio Bottom Sheet / Form | Bottom sheet or form to upload the portfolio and fill additional fields (title, description, URL, tags), improving the UX for adding portfolios. |
+| 16 | Micro-optimization |  Applied a micro-optimization using multithreading |
+
 
 ### 4.6 Maria Paula
 TODO
