@@ -305,28 +305,6 @@ This baseline will serve as the reference point for evaluating the effectiveness
   <img src="https://github.com/user-attachments/assets/f50808fa-ecbe-4849-bc56-8cd1242735dd" width="70%">
 </p>
 
-### **studentFeedScreen.kt – Code Before Micro-optimizations** ( María Paula Murillo )
-
-#### **Part 1** 
-<p align="center">
-  <img width="787" height="210" alt="image" src="https://github.com/user-attachments/assets/6da1659d-9be9-4203-a040-5f8fb577eb2b" />
-</p>
-
-#### **Part 2**
-Did not existed before
-
-#### **Part 3**
-<p align="center">
-  <img width="1060" height="586" alt="image" src="https://github.com/user-attachments/assets/e2098764-2da6-486c-8215-0af863653419" />
-</p>
-
-### **Part 4**
-Did not existed before
-
-### **Part 5**
-Did not existed before
-
-
 ### Performance Optimizations
 
 1. **Eliminated unnecessary object instantiation in loops**
@@ -404,6 +382,28 @@ Did not existed before
 
 5. **Search filtering**
    Replaced a sequence chain with an explicit loop, removing iterator overhead and intermediate collections.
+
+### **studentFeedScreen.kt – Code Before Micro-optimizations** ( María Paula Murillo )
+
+#### **Part 1** 
+<p align="center">
+  <img width="787" height="210" alt="image" src="https://github.com/user-attachments/assets/6da1659d-9be9-4203-a040-5f8fb577eb2b" />
+</p>
+
+#### **Part 2**
+Did not existed before
+
+#### **Part 3**
+<p align="center">
+  <img width="1060" height="586" alt="image" src="https://github.com/user-attachments/assets/e2098764-2da6-486c-8215-0af863653419" />
+</p>
+
+### **Part 4**
+Did not existed before
+
+### **Part 5**
+Did not existed before
+
 
 ### **studentFeedScreen.kt – Code After Micro-optimizations** ( María Paula Murillo )
 
