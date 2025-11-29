@@ -149,7 +149,35 @@ This baseline will serve as the reference point for evaluating the effectiveness
 
 ### 2.2.2 Micro-optimizations
 
-- TODO
+
+
+### **FirestoreSearchRepository.kt – Code Before Micro-optimizations**
+
+#### **Part 1**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4d2e3f8c-4306-43e7-98a0-12478939a6ab" width="70%">
+</p>
+
+#### **Part 2**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d5d94702-aad0-48f9-9f4e-bdb0d83e41ed" width="70%">
+</p>
+
+#### **Part 3**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4e24f9e1-52d6-4c15-ae6b-e687249e755c" width="70%">
+</p>
+
+#### **Part 4**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9f4c4913-002d-4c31-89e3-51c4052b55f3" width="70%">
+</p>
+
+#### **Part 5**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/67fcd6c0-c4cd-4796-a574-7232498690d3" width="70%">
+</p>
+
 - TODO
 - TODO
 - TODO
