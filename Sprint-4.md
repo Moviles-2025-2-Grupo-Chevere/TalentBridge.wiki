@@ -647,10 +647,10 @@ In order to use Concurrency, Local Storage and Eventual connectivity, the new fe
 | 11 | Connectivity Status Notification | Uses a reactive connectivity observer to detect when the internet connection is lost or restored, notifying the user with a visual message. |
 | 12 | Business Question – Empty Fields in Profiles | Identifies users with incomplete profiles by tracking which profile fields are empty. Helps evaluate data completeness in the user base. |
 | 13 | Business Question – Majors in Applied Projects | Tracks which majors most frequently appear in projects receiving applications. Implemented via Firebase Analytics (`project_application` event). |
-| 14 | Comment Functionality | Enables users to add and view comments on projects. Comments are stored in Firestore and can be refreshed in real time to foster discussion around each project. |
+| 14 | Comment Functionality | Enables users to add and view comments on projects. Comments are stored in Firestore and can be refreshed in real time to foster discussion around each project. This was implemented using local storage.  |
 | 15 | Business Question – Saved vs. Applied | “Saved vs. Applied: What is the conversion rate of the ‘Save for Later’ bookmark feature?” Measures how often students who bookmark a project later return to submit an application. |
 | 16 | Comment Bottom Sheet | Implements a bottom-sheet UI for comments, displaying the comment list and an input field without leaving the current screen, improving usability and focus. |
-| 17 | Micro-optimization | Applied a micro-optimization using local storage. |
+| 17 | Micro-optimization | Applied a micro-optimization.  |
 
 
 ### 4.5 Manuela 
@@ -672,10 +672,10 @@ In order to use Concurrency, Local Storage and Eventual connectivity, the new fe
 | 10 | Creation of UI | Composable screens of the app using Jetpack Compose. |
 | 11 | Persistence of Student Profiles with Sprint 3 Strategies | Local storage and cache strategies to persist profile data offline and keep it in sync when online. |
 | 12 | Persistence of Student CVs with Sprint 3 Strategies | Multithreading, local storage, and caching strategies to persist CVs and synchronize them with Firestore/Storage. |
-| 13 | Upload Portfolio | Allows students to upload a portfolio (e.g., PDF or URL) associated with their profile; supports offline queuing and later synchronization with Firestore/Storage. |
+| 13 | Upload Portfolio | Allows students to upload a portfolio (e.g., PDF or URL) associated with their profile; supports offline queuing and later synchronization with Firestore/Storage. This was implemented using multithreating.  |
 | 14 | Business Question – Editing profile | “What percentage of users who tap “Edit profile” successfully save their changes?" |
 | 15 | Portfolio Bottom Sheet / Form | Bottom sheet or form to upload the portfolio and fill additional fields (title, description, URL, tags), improving the UX for adding portfolios. |
-| 16 | Micro-optimization |  Applied a micro-optimization using multithreading |
+| 16 | Micro-optimization |  Applied a micro-optimization.  |
 
 
 ### 4.6 Maria Paula
