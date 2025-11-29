@@ -558,7 +558,9 @@ Saved vs. Applied: What is the conversion rate of the "Save for Later" bookmark 
 What percentage of users who tap “Edit profile” successfully save their changes?
 
 ### 3.6 Maria Paula
-TODO
+How long does it take a user to mark a contact request as reviewed?
+
+Using the contactRequest event in Firestore, implemented for the last sprint, we save the information for the creation of the petition and the review of it.
 
 ## 4. List of all features (including those implemented in this Sprint)
 
