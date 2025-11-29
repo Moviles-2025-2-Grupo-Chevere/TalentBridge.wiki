@@ -680,7 +680,26 @@ In order to use Concurrency, Local Storage and Eventual connectivity, the new fe
 
 
 ### 4.6 Maria Paula
-TODO
+| # | Feature | Description |
+|---|---------|-------------|
+| 1 | *Login into the app* | Authentication flow allowing users to log into the application. |
+| 2 | *Sign up into the app* | User registration flow for account creation. |
+| 3 | *Generation of sign-in and log-in events in Firestore* | Creates analytics and tracking events in Firestore documenting authentication behavior. |
+| 4 | *Authentication with Singleton Pattern* | Implements authentication using a singleton architecture to ensure a single shared instance across the app. |
+| 5 | *Screen View By Major* | Feature supporting Type 2 Business Question by filtering initiatives or users based on academic major. |
+| 6 | *Log out and Credits Navigation* | Navigation logic enabling logout and access to credits screen. |
+| 7 | *Student and Leader Feed – Initiative Detail UI* | Displays the combined student and leader feed with detailed initiative UI views. |
+| 8 | *Offline Search* | Enables offline search by filtering cached student data from Room (`FeedStudentDao`), matching both skills and names without requiring connectivity. |
+| 9 | *Student Feed (Offline)* | When no internet connection is available, the app loads the last cached student profiles from Room to ensure offline functionality. |
+| 10 | *Automatic Refresh after Reconnection* | When connectivity is restored, the ViewModel automatically re-fetches data from Firestore if the last load was offline, ensuring up-to-date results. |
+| 11 | *Firebase Analytics – Profile Click Events* | Logs custom events (`student_profile_click`) when a user opens another student’s profile, including sender UID, recipient UID, and avatar presence. |
+| 12 | *Skill Progress Tracking in Search* | Shows per-term progress indicators for search queries using `FirestoreSearchRepository.TermSearchProgress` updates in real time. |
+| 13 | *Skill Filtering in Leader Feed* | Implements a filter dropdown that allows filtering students by skills, compatible with both Firestore online data and offline cached Room data. |
+| 14 | *Contact Center View* | A dedicated screen accessible from the user profile that displays contact requests in two tabs: "Received" and "Sent". Each request shows sender/recipient, email, status, and time elapsed. |
+| 15 | *Contact Request Review System* | Allows users to mark received contact requests as reviewed. This updates the `reviewed` flag and `reviewTime` in Firestore with visible status updates. |
+| 16 | *Offline Contact Review Queue* | When reviewing requests offline, changes are stored locally in Room and synced to Firestore once connectivity is restored, with user notifications. |
+| 17 | *Micro-Optimizations in Student Feed* | Performance improvements: hoisting Flow collection, precomputing UI models (`ProjectCardUi`), eliminating redundant checks, and reducing recomposition for better performance. |
+
 
 
 
