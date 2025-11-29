@@ -408,17 +408,17 @@ This baseline will serve as the reference point for evaluating the effectiveness
 
 The profiling results collected after applying the micro-optimizations show clear and measurable improvements in CPU behavior, memory stability, and allocation pressure. Overall, the performance of the Talent Bridge application became more predictable, more efficient, and significantly less resource-intensive during intensive operations such as search, filtering, and Firestore data processing.
 
-###CPU Behavior
+### CPU Behavior
 
 -After the optimizations, CPU usage became substantially more stable. The CPU timeline now remains mostly within the 20–40% range, with far fewer spikes approaching 80–100%. This improvement indicates that expensive operations were successfully removed from critical paths—especially within loops previously using chained functional operations (map, filter, sortedWith).
 The main application thread shows noticeably fewer activity blocks, meaning the UI thread is performing less work and avoiding unnecessary recompositions. This translates to smoother UI interactions, faster screen transitions, and reduced jank during operations involving large datasets.
 
-###Memory Consumption
+### Memory Consumption
 
 -Memory usage also shows meaningful improvement. Before optimization, total memory usage fluctuated between 431–568 MB, with significant portions attributed to native memory and graphics memory due to Compose rendering and object churn. After optimization, memory usage became more stable, and the baseline decreased by approximately 40–60 MB.
 The memory graph now displays smoother curves and fewer abrupt jumps, which indicates that the application is generating fewer short-lived objects and placing less pressure on the garbage collector. Graphics memory also grew at a slower rate, reflecting reduced UI invalidations and recomposition cycles.
 
-###Memory Allocations and Heap Analysis
+### Memory Allocations and Heap Analysis
 
 The number of Java/Kotlin allocations dropped significantly. Previously, the profiler recorded large counts such as:
 
@@ -432,12 +432,12 @@ After optimization, the allocation timeline became much lighter, and the overall
 
 The allocation tree visualization confirms that fewer methods contribute disproportionately to memory churn, and heavy hotspots (especially from Compose and Firestore workloads) are now noticeably reduced.
 
-###Stability of Runtime Behavior
+### Stability of Runtime Behavior
 
 Overall, the memory and CPU timelines after optimization show a much more stable runtime environment. The application maintains a consistent memory footprint and avoids aggressive garbage collection cycles. CPU load is smoother and remains within an optimal band during user interactions and search operations.
 This improvement reflects a substantial reduction in object churn, iterator overhead, and unnecessary recomposition work in the UI layer. The optimizations successfully transformed the search and ranking workflows into more efficient, loop-based algorithms that minimize allocations and reduce computational cost.
 
-###Conclusion
+### Conclusion
 
 The micro-optimizations produced significant performance gains across CPU usage, memory stability, and allocation efficiency. The application now behaves more predictably under load, with reduced overhead in both the UI layer and repository logic. These results validate the effectiveness of replacing chained functional operations with low-allocation loops, pre-allocating data structures, eliminating repeated conversions, and reducing iteration costs through early termination.
 
@@ -487,7 +487,7 @@ Finally, the approach ensures durability of analytics signals without disrupting
 Saved vs. Applied: What is the conversion rate of the "Save for Later" bookmark feature? (i.e., Do students actually come back to apply, or is it a graveyard for projects?) 
 
 ### 3.5 Manuela
-TODO
+What percentage of users who tap “Edit profile” successfully save their changes?
 
 ### 3.6 Maria Paula
 TODO
