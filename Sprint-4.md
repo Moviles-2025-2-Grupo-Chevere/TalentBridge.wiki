@@ -56,9 +56,40 @@ As shown in the image below, The ref.onDispose() callback ensures that when the 
 <img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/35854b55-f9ae-4cfb-a611-dac9717e5872" />
 </div>
 
+Now, to try and visualize the impact these micro-optimizations had in the performance of the application, we will show a before and after of the Profiling.
+
+Before implementing the micro-optimizations:
+
+- GUI rendering and general App Performance
+
+IMG1
+
+- Memory allocation 
+
+IMG2
+
+- Build time when changing views
+
+IMG3 
 
 
-### 2.2 Kotlin Micro-optimizations:
+After implementing the micro-optimizations:
+
+- GUI rendering and general App Performance
+
+IMG4
+
+- Memory allocation 
+
+IMG5
+- Build time when changing views
+
+IMG6 
+
+As we see in the images above, the micro-optimizations had a huge impact in the performance of our app, particularly in the GUI rendering and build time.
+
+
+# 2.2 Kotlin Micro-optimizations:
 
 ## 2.2.1 Profiling Before Micro-optimizations
 
