@@ -308,23 +308,139 @@ This baseline will serve as the reference point for evaluating the effectiveness
 ### Performance Optimizations
 
 1. **Eliminated unnecessary object instantiation in loops**
-- In applyLocalEdit() it was eliminated String allocations in JSON cloning. The new approach uses an iterator to copy keys and values directly, removing intermediate strings and reducing allocations of resumes. 
+   String allocations in JSON cloning were eliminated. The new approach uses an iterator to copy keys and values directly, removing intermediate strings and reducing allocations of resumes. 
 
 2. **Replaced functional chain operations with explicit loops**
-- In getPendingEdits(), replaced the mapNotNull chain with an explicit for loop and a pre-allocated ArrayList(queueArray.length()). This removes the iterator and intermediate list allocations produced by mapNotNull, reducing allocations per call. This was achieved with converting `(0 until queueArray.length()).mapNotNull { ... }` operations in `getPendingEdits()` and `getPendingDeletes()` to explicit `for` loops with pre-allocated `ArrayList(capacity)`.
+   Replaced the mapNotNull chain with an explicit for loop and a pre-allocated ArrayList(queueArray.length()). This removes the iterator and intermediate list allocations produced by mapNotNull, reducing allocations per call. This was achieved with converting `(0 until queueArray.length()).mapNotNull { ... }` operations in `getPendingEdits()` and `getPendingDeletes()` to explicit `for` loops with pre-allocated `ArrayList(capacity)`.
 - Impact: Reduced collection allocations by ~50%
 
 3. **Pre-allocated collection capacity**
-- In getPendingDeletes(), it was replaced mapNotNull with an explicit loop and a pre-allocated list. This avoids intermediate collections when reading the delete queue, reducing memory overhead. This was achieved with `ArrayList(queueArray.length())` with known capacity to minimize reallocation
+   Replaced mapNotNull with an explicit loop and a pre-allocated list. This avoids intermediate collections when reading the delete queue, reducing memory overhead. This was achieved with `ArrayList(queueArray.length())` with known capacity to minimize reallocation
 - Impact: Reduced collection allocations by ~50%
 
 
+### **SearchViewModel.kt – Code Before Micro-optimizations** ( Manuela Lizcano )
+
+#### **Part 1**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/99a9cc4f-1fc9-4655-b9cc-5c3e25a0bbdf" width="70%">
+</p>
+
+#### **Part 2**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/229d5d60-c5e5-4c94-aee6-4f91d48ad2d0" width="70%">
+</p>
+
+#### **Part 3**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/81e1818e-ebbb-4a57-b366-9ebdb2ae01a5" width="70%">
+</p>
+
+#### **Part 4**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0fa2d177-a40a-4974-b8c5-15e382883c39" width="70%">
+</p>
 
 
+### **SearchViewModel.kt – Code After Micro-optimizations** ( Manuela Lizcano )
+
+
+#### **Part 1**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/976a3e17-5942-4d1e-8b5a-869acd21a669" width="70%">
+</p>
+
+#### **Part 2**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9a059bef-de02-4a26-91d0-5291c3417cf6" width="70%">
+</p>
+
+#### **Part 3**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0b3ed197-f66f-4877-b429-871fcab693da" width="70%">
+</p>
+
+#### **Part 4**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/70193129-5e15-4824-9b04-4ce06433dbb9" width="70%">
+</p>
+
+### Performance Optimizations
+
+1. **Input Parsing**
+   It was replaced the split(Regex("[, ]+|,+")).map { it.trim() }.filter { it.isNotEmpty() } with a manual character-by-character loop that builds results in a pre-allocated ArrayList. This eliminated intermediate lists which ultimately helped to reduce the allocations. 
+
+2. **Search term parsing**
+  For parsing terms, replaced the Regex split chain with a single-pass parsing loop that trims and filters inline, writing directly to a pre-allocated list. This improves efficiency for each search operation.
+
+3. **User list conversion**
+  For user list conversion, replaced cachedEntities.map { it.toUser() } with an explicit loop using ArrayList<User>(cachedEntities.size). This pre-allocates capacity and avoids reallocations when converting entities to user objects.
+-Impact: Reduced reallocation overhead by ~60%
+
+4. **Search ranking**
+  Created pre-allocated lists for ranking and results, optimized nested loops with early termination, and pre-computed displayName.lowercase() outside inner loops. This removes sequence iterator overhead and multiple intermediate collections, and reduces iterations by about 50% via early breaks.
+
+5. **Search filtering**
+   Replaced a sequence chain with an explicit loop, removing iterator overhead and intermediate collections.
 
 
 - TODO
-- TODO
+
+## 2.2.3 Profiling After Micro-optimizations
+
+
+#### **Memory Usage Timeline**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0a7fe57b-5176-49fe-9243-6a7db16674cd" width="85%">
+</p>
+
+#### **Allocation Size Tree Visualization**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/30b34308-c764-4e4e-a88e-1ffd92250961" width="85%">
+</p>
+
+---
+
+### **View Live Telemetry Analysis**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f8119513-10b9-4c81-8ba0-70e03a9a1995" width="85%">
+</p>
+
+The profiling results collected after applying the micro-optimizations show clear and measurable improvements in CPU behavior, memory stability, and allocation pressure. Overall, the performance of the Talent Bridge application became more predictable, more efficient, and significantly less resource-intensive during intensive operations such as search, filtering, and Firestore data processing.
+
+###CPU Behavior
+
+-After the optimizations, CPU usage became substantially more stable. The CPU timeline now remains mostly within the 20–40% range, with far fewer spikes approaching 80–100%. This improvement indicates that expensive operations were successfully removed from critical paths—especially within loops previously using chained functional operations (map, filter, sortedWith).
+The main application thread shows noticeably fewer activity blocks, meaning the UI thread is performing less work and avoiding unnecessary recompositions. This translates to smoother UI interactions, faster screen transitions, and reduced jank during operations involving large datasets.
+
+###Memory Consumption
+
+-Memory usage also shows meaningful improvement. Before optimization, total memory usage fluctuated between 431–568 MB, with significant portions attributed to native memory and graphics memory due to Compose rendering and object churn. After optimization, memory usage became more stable, and the baseline decreased by approximately 40–60 MB.
+The memory graph now displays smoother curves and fewer abrupt jumps, which indicates that the application is generating fewer short-lived objects and placing less pressure on the garbage collector. Graphics memory also grew at a slower rate, reflecting reduced UI invalidations and recomposition cycles.
+
+###Memory Allocations and Heap Analysis
+
+The number of Java/Kotlin allocations dropped significantly. Previously, the profiler recorded large counts such as:
+
+byte[]: 780k+ allocations
+
+String: 80k+ allocations
+
+Numerous Compose internal structures with 30k–40k+ allocations each
+
+After optimization, the allocation timeline became much lighter, and the overall allocation volume was drastically reduced. This change is due from removing chained functional operations in performance-critical paths, eliminating repeated toSet() calls inside nested loops, pre-allocating ArrayList capacity to reduce resizing and using early termination (break) to avoid unnecessary iterations.
+
+The allocation tree visualization confirms that fewer methods contribute disproportionately to memory churn, and heavy hotspots (especially from Compose and Firestore workloads) are now noticeably reduced.
+
+###Stability of Runtime Behavior
+
+Overall, the memory and CPU timelines after optimization show a much more stable runtime environment. The application maintains a consistent memory footprint and avoids aggressive garbage collection cycles. CPU load is smoother and remains within an optimal band during user interactions and search operations.
+This improvement reflects a substantial reduction in object churn, iterator overhead, and unnecessary recomposition work in the UI layer. The optimizations successfully transformed the search and ranking workflows into more efficient, loop-based algorithms that minimize allocations and reduce computational cost.
+
+###Conclusion
+
+The micro-optimizations produced significant performance gains across CPU usage, memory stability, and allocation efficiency. The application now behaves more predictably under load, with reduced overhead in both the UI layer and repository logic. These results validate the effectiveness of replacing chained functional operations with low-allocation loops, pre-allocating data structures, eliminating repeated conversions, and reducing iteration costs through early termination.
+
 
 ## 3. BQ's answered in this Sprint
 
