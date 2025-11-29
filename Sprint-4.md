@@ -62,29 +62,34 @@ Before implementing the micro-optimizations:
 
 - GUI rendering and general App Performance
 
-IMG1
+![1](https://github.com/user-attachments/assets/fc44e397-f00c-49a4-95ab-a729663ac00a)
+
 
 - Memory allocation 
 
-IMG2
+![2](https://github.com/user-attachments/assets/62a210ec-aee3-40e4-bf45-9305b05d6206)
+
 
 - Build time when changing views
 
-IMG3 
+![3](https://github.com/user-attachments/assets/a41b4cea-e7fd-41e6-b2d2-6484618dbde1)
 
 
 After implementing the micro-optimizations:
 
 - GUI rendering and general App Performance
 
-IMG4
+![4](https://github.com/user-attachments/assets/1352b9ad-e08f-4bb0-9ddf-3cc2978b20f3)
 
 - Memory allocation 
 
-IMG5
+![5](https://github.com/user-attachments/assets/4afc9583-ab9a-43d1-a7db-21c5dbd1ab99)
+
+
 - Build time when changing views
 
-IMG6 
+![6](https://github.com/user-attachments/assets/08ffae37-7ae8-45a6-91fe-2faafd9732bd)
+
 
 As we see in the images above, the micro-optimizations had a huge impact in the performance of our app, particularly in the GUI rendering and build time.
 
