@@ -26,17 +26,33 @@ As for proposed revenue, the app will remain free to ensure accessibility for bo
 
 - SearchDebounceStabilization (CPU Debounce Optimization)
 Micro-optimization designed and implemented within Search state (_onQueryChanged) to reduce redundant filtering and widget rebuilds triggered by rapid keystrokes. A 300 ms Timer.debounce was added to batch state updates, prevent CPU overuse, and avoid excessive event and rebuild execution while preserving existing caching and eventual connectivity support.
-<img width="516" height="480" alt="image" src="https://github.com/user-attachments/assets/1ab7fd6b-9e7a-45ab-a1c4-9c8d0319d1af" />
 
+<div align="center">
+<img width="516" height="480" alt="image" src="https://github.com/user-attachments/assets/1ab7fd6b-9e7a-45ab-a1c4-9c8d0319d1af" />
+</div>
 
 - RecentSearchResultsCache (Local Storage Fallback Optimization)
 Micro-optimization designed and implemented using local storage (SharedPreferences) in SearchLocalCache. This adds resilience when Firestore returns empty results, enabling instant retrieval of the last non-empty search result batch across app sessions without altering backend query structure or thread orchestration logic.
 
+<div align="center">
 <img width="611" height="803" alt="image" src="https://github.com/user-attachments/assets/dbf368b8-8008-4e0f-a2a0-4d48ffc000cc" />
+</div>
+
+<div align="center">
 <img width="473" height="710" alt="image" src="https://github.com/user-attachments/assets/e694efae-79dd-4081-95d8-9c010f75659e" />
+</div>
+
+- Proper use of lifecycle methods
+
+In order to avoid memory and energy leaks that may affect performance, we cancel stream subscriptions and close Hive boxes once they are not longer necessary.
+
+As shown in the image below, The ref.onDispose() callback ensures that when the CVUploadNotifier is no longer needed (e.g., when navigating away or the app closes), it cancels the connectivity stream subscription (_subscription?.cancel()) and closes the Hive box (_box?.close()). Without this cleanup, the stream would continue listening for connectivity changes indefinitely, consuming memory and potentially causing crashes, while the Hive box would remain open, holding onto resources unnecessarily.
+
+<div align="center">
+<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/35854b55-f9ae-4cfb-a611-dac9717e5872" />
+</div>
 
 
-- TODO
 
 ### 2.2 Kotlin Micro-optimizations:
 
@@ -275,9 +291,13 @@ Finally, the approach ensures durability of analytics signals without disrupting
 
 
 
-<img width="1668" height="715" alt="image" src="https://github.com/user-attachments/assets/65b6a3f9-9ed5-4c57-a3e8-79298cec5f70" />
-<img width="378" height="710" alt="image" src="https://github.com/user-attachments/assets/1d779806-947b-4044-9f9e-d58fc11e1e52" />
+<div align="center">
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/c76fb4f6-df84-4343-a9af-15ce1dd88741" />
+</div>
 
+<div align="center">
+<img width="378" height="710" alt="image" src="https://github.com/user-attachments/assets/1d779806-947b-4044-9f9e-d58fc11e1e52" />
+</div>
 
 ### 3.4 Juan Diego
 
