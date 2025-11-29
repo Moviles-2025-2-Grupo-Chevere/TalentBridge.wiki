@@ -455,7 +455,6 @@ Refactored the `LazyColumn items { ... }` block so it simply reads precomputed f
 **Impact:** The item lambda now performs minimal work (no date math, no list transformations, no set lookups), which lowers per-frame CPU usage during fast scrolling and reduces pressure on the Compose runtime.
 
 ## 2.2.3 Profiling After Micro-optimizations
- -TODO
 
 #### **Memory Usage Timeline**
 <p align="center">
