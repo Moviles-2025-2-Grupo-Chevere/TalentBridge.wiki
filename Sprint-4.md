@@ -1,5 +1,9 @@
 # Sprint 4 Wiki
 
+# Link to Firebase app distribution testers group
+
+[ isis3510-14-KT—FL-Sprint4](https://appdistribution.firebase.dev/i/9c5b2680e27e4784)
+
 ## 1. Value Proposition
 Propose and justify the value proposition of your app basing on your implemented features, implemented business questions, proposed revenue model, and collected data.
 
