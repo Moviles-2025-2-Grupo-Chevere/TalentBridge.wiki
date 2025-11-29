@@ -482,7 +482,7 @@ Finally, the approach ensures durability of analytics signals without disrupting
 <img width="378" height="710" alt="image" src="https://github.com/user-attachments/assets/1d779806-947b-4044-9f9e-d58fc11e1e52" />
 </div>
 
-### 3.4 Juan Diego
+### 3.4 Juan Diego 
 
 Saved vs. Applied: What is the conversion rate of the "Save for Later" bookmark feature? (i.e., Do students actually come back to apply, or is it a graveyard for projects?) 
 
@@ -560,7 +560,7 @@ In order to use Concurrency, Local Storage and Eventual connectivity, the new fe
 | 23 | Debounce processing for heavy search + comments retrieval | **Micro-Optimization** | Implemented `Timer(Duration(milliseconds: 300))` debounce to delay full search execution until typing stabilizes, lowering CPU load and avoiding rebuild cost spikes. | `Search` → `_onQueryChanged()` |
 
 
-### 4.4 Juan Diego Lozano
+### 4.4 Juan Diego
 
 ## Features from Sprint 2, 3 and 4
 
@@ -585,9 +585,9 @@ In order to use Concurrency, Local Storage and Eventual connectivity, the new fe
 | 17 | Micro-optimization | Applied a micro-optimization using local storage. |
 
 
-### 4.5 Manuela
+### 4.5 Manuela 
 
-## Manuela Lizcano
+
 ### Features from Sprint 2, 3 and 4
 
 | # | Feature | Description |
