@@ -178,6 +178,34 @@ This baseline will serve as the reference point for evaluating the effectiveness
   <img src="https://github.com/user-attachments/assets/67fcd6c0-c4cd-4796-a574-7232498690d3" width="70%">
 </p>
 
+### **FirestoreSearchRepository.kt – Code After Micro-optimizations** ( Juan Diego Lozano)
+
+#### **Part 1**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5aa06ea1-2cf0-4f6c-be6f-4a9d7a687fc1" width="70%">
+</p>
+
+#### **Part 2**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fefdcb00-8708-4a9c-811f-79f4df0975ea" width="70%">
+</p>
+
+#### **Part 3**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/493d2f91-77cc-4504-add6-6cbbc563b352" width="70%">
+</p>
+
+#### **Part 4**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a5980096-e8ca-4134-88e8-351b47264729" width="70%">
+</p>
+
+#### **Part 5**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4df44b81-f63e-4473-bb0c-23b9020ceefb" width="70%">
+</p>
+
+
 - TODO
 - TODO
 - TODO
