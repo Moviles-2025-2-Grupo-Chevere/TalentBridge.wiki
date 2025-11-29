@@ -305,6 +305,28 @@ This baseline will serve as the reference point for evaluating the effectiveness
   <img src="https://github.com/user-attachments/assets/f50808fa-ecbe-4849-bc56-8cd1242735dd" width="70%">
 </p>
 
+### **studentFeedScreen.kt – Code Before Micro-optimizations** ( María Paula Murillo )
+
+#### **Part 1** 
+<p align="center">
+  <img width="787" height="210" alt="image" src="https://github.com/user-attachments/assets/6da1659d-9be9-4203-a040-5f8fb577eb2b" />
+</p>
+
+#### **Part 2**
+Did not existed before
+
+#### **Part 3**
+<p align="center">
+  <img width="1060" height="586" alt="image" src="https://github.com/user-attachments/assets/e2098764-2da6-486c-8215-0af863653419" />
+</p>
+
+### **Part 4**
+Did not existed before
+
+### **Part 5**
+Did not existed before
+
+
 ### Performance Optimizations
 
 1. **Eliminated unnecessary object instantiation in loops**
@@ -383,11 +405,57 @@ This baseline will serve as the reference point for evaluating the effectiveness
 5. **Search filtering**
    Replaced a sequence chain with an explicit loop, removing iterator overhead and intermediate collections.
 
+### **studentFeedScreen.kt – Code After Micro-optimizations** ( María Paula Murillo )
 
-- TODO
+#### **Part 1** 
+<p align="center">
+<img width="1073" height="495" alt="image" src="https://github.com/user-attachments/assets/3b832316-8f85-4c6f-b01a-d36297b9d3c2" />
+</p>
+
+#### **Part 2** 
+<p align="center">
+<img width="947" height="507" alt="image" src="https://github.com/user-attachments/assets/bf2da4f1-edaf-4b03-b2bb-b39ae6599ebd" />
+</p>
+
+#### **Part 3** 
+<p align="center">
+<img width="1126" height="719" alt="image" src="https://github.com/user-attachments/assets/55926688-d0f1-4db5-8562-cdcaf0930b5c" />
+</p>
+
+#### **Part 4** 
+<p align="center">
+<img width="1102" height="547" alt="image" src="https://github.com/user-attachments/assets/5813c835-9a2d-4aaa-aaab-2a527a1e394e" />
+</p>
+
+#### **Part 5** 
+<p align="center">
+<img width="809" height="440" alt="image" src="https://github.com/user-attachments/assets/946d4c00-c3cf-4033-824a-7d52733b7c83" />
+</p>
+
+## Optimizations Applied
+
+### Eliminated Repeated Flow Collection Inside Item Rendering
+Removed the per-item collection of `appliedProjectIds` inside the `LazyColumn` item lambda and replaced it with a single `collectAsState()` call at the top-level composable.  
+**Impact:** Avoids creating a new State/collector for every visible project card during recomposition, reducing allocation churn and unnecessary recompositions while scrolling.
+
+### Precomputed Stable UI Models for Project Cards
+Introduced a `ProjectCardUi` data class and a memoized `projectCards` list built with `remember(projects, savedIds, appliedIds)`.  
+**Impact:** Moves string formatting (`prettySince`, `subtitle.orEmpty()`), boolean flag computation (`saved`, `applied`), and ID lookups out of the hot item-rendering path, so these values are calculated once per list update instead of on every recomposition.
+
+### Eliminated Redundant Containment Checks Per Recomposition
+Replaced repeated `savedList.map { it.id }.toSet()` and `appliedProjectIds.contains(...)` calls inside the item body with a single `savedIds` set and `appliedIds` set computed upstream and reused when building `projectCards`.  
+**Impact:** Cuts down on per-item set/collection work, reducing CPU time and intermediate allocation overhead during list updates.
+
+### Improved List Rendering Stability With Explicit Keys
+Kept explicit stable keys (`key = { it.id }`) while switching the `items` block to use `projectCards` rather than the raw `projects` list.  
+**Impact:** Ensures Compose can efficiently reuse LayoutNodes for project cards, minimizing churn in internal UI tree structures (`LayoutNode`, `SemanticsNode`) that were dominating allocation counts in the profiler.
+
+### Reduced Work Inside the LazyColumn Lambda
+Refactored the `LazyColumn items { ... }` block so it simply reads precomputed fields from `ProjectCardUi` and delegates actions to the ViewModel.  
+**Impact:** The item lambda now performs minimal work (no date math, no list transformations, no set lookups), which lowers per-frame CPU usage during fast scrolling and reduces pressure on the Compose runtime.
 
 ## 2.2.3 Profiling After Micro-optimizations
-
+ -TODO
 
 #### **Memory Usage Timeline**
 <p align="center">
