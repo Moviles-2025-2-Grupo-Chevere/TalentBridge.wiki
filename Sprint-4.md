@@ -369,9 +369,12 @@ TODO
 
 
 ## 5. Link to Ethics Video
+
+[Link to Youtube](https://youtu.be/TEDR1ohXACE)
+
+
 [Link to Canva](https://www.canva.com/design/DAG51RMmFiQ/DBtsYqpTH4rGhBB0RWpJLA/view?utm_content=DAG51RMmFiQ&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hc0e5787986)
 
-[Link to Youtube TODOOOOO](TODOOOOOOO!!)
 
 
 
