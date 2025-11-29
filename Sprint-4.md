@@ -204,7 +204,7 @@ This baseline will serve as the reference point for evaluating the effectiveness
   <img src="https://github.com/user-attachments/assets/67fcd6c0-c4cd-4796-a574-7232498690d3" width="70%">
 </p>
 
-### **FirestoreSearchRepository.kt – Code After Micro-optimizations** ( Juan Diego Lozano)
+### **FirestoreSearchRepository.kt – Code After Micro-optimizations** ( Juan Diego Lozano )
 
 #### **Part 1**
 <p align="center">
@@ -255,7 +255,15 @@ This baseline will serve as the reference point for evaluating the effectiveness
    Added `break` statements to exit loops immediately when conditions are met, reducing average iteration count by ~50%.
 
 
-- TODO
+### **ResumeStoreEdit.kt – Code Before Micro-optimizations** ( Manuela Lizcano )
+
+#### **Part 1**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fe4c1e8d-8618-4eff-895d-fb980fa2adaa" width="70%">
+</p>
+
+
+
 - TODO
 - TODO
 
