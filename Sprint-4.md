@@ -262,6 +262,65 @@ This baseline will serve as the reference point for evaluating the effectiveness
   <img src="https://github.com/user-attachments/assets/fe4c1e8d-8618-4eff-895d-fb980fa2adaa" width="70%">
 </p>
 
+#### **Part 1**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fe4c1e8d-8618-4eff-895d-fb980fa2adaa" width="70%">
+</p>
+
+#### **Part 2**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f34b52fd-39ab-4b5d-a874-613dff83d65c" width="70%">
+</p>
+
+#### **Part 3**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e55df52d-c2ee-4410-b9e1-019a4434f298" width="70%">
+</p>
+
+#### **Part 4**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7885fb98-4c52-4584-b54f-2584bf7cc124" width="70%">
+</p>
+
+
+### **ResumeStoreEdit.kt – Code After Micro-optimizations** ( Manuela Lizcano )
+
+#### **Part 1**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b3695e02-3ff6-4d4d-a74e-f501f7e7c32b" width="70%">
+</p>
+
+#### **Part 2**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b72aa7c6-7b04-42c1-a78f-fa9f20d8b576" width="70%">
+</p>
+
+#### **Part 3**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/42ef5f14-519c-4f61-b3bd-316a9cc9eb01" width="70%">
+</p>
+
+#### **Part 4**
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f50808fa-ecbe-4849-bc56-8cd1242735dd" width="70%">
+</p>
+
+### Performance Optimizations
+
+1. **Eliminated unnecessary object instantiation in loops**
+- In applyLocalEdit() it was eliminated String allocations in JSON cloning. The new approach uses an iterator to copy keys and values directly, removing intermediate strings and reducing allocations of resumes. 
+
+2. **Replaced functional chain operations with explicit loops**
+- In getPendingEdits(), replaced the mapNotNull chain with an explicit for loop and a pre-allocated ArrayList(queueArray.length()). This removes the iterator and intermediate list allocations produced by mapNotNull, reducing allocations per call. This was achieved with converting `(0 until queueArray.length()).mapNotNull { ... }` operations in `getPendingEdits()` and `getPendingDeletes()` to explicit `for` loops with pre-allocated `ArrayList(capacity)`.
+- Impact: Reduced collection allocations by ~50%
+
+3. **Pre-allocated collection capacity**
+- In getPendingDeletes(), it was replaced mapNotNull with an explicit loop and a pre-allocated list. This avoids intermediate collections when reading the delete queue, reducing memory overhead. This was achieved with `ArrayList(queueArray.length())` with known capacity to minimize reallocation
+- Impact: Reduced collection allocations by ~50%
+
+
+
+
 
 
 - TODO
